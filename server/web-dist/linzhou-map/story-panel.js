@@ -51,17 +51,52 @@ export function createStoryPanel({ host, onChoose }) {
   castHead.append(seal, castMeta);
   cast.append(castHead, castDesc);
 
+  // 叙述区可滚动，输入条固定在面板底部
+  const scroll = el("div", "wg-story-scroll");
   const body = el("div", "wg-story-body");
   const quote = el("blockquote", "wg-story-quote", "");
   const choices = el("ol", "wg-story-choices");
   const empty = el("p", "wg-story-empty", "这一回合还没有可读的记录。");
+  scroll.append(body, quote, choices, empty);
 
   const foot = el("footer", "wg-story-foot");
   const rule = el("span", "wg-story-rule", "");
   const footText = el("p", "wg-story-foot-text", "Esc 菜单 · Tab 目标 · 点击选项直接发送");
   foot.append(rule, footText);
 
-  root.append(head, cast, body, quote, choices, empty, foot);
+  // 玩家自己的输入条：应用自带的 textarea 被隐藏，但它仍在 DOM 里，
+  // onChoose 会通过 submitAction() 把这句话写进去并点发送。
+  const composer = el("form", "wg-composer");
+  const composerInput = el("textarea", "wg-composer-input");
+  composerInput.rows = 2;
+  composerInput.placeholder = "写下你要做的事，例如「把旧船票递给她」…";
+  composerInput.setAttribute("aria-label", "输入行动");
+  const composerSend = el("button", "wg-composer-send", "发送");
+  composerSend.type = "submit";
+  composer.append(composerInput, composerSend);
+  composer.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const text = composerInput.value.trim();
+    if (!text) return;
+    composerSend.disabled = true;
+    try {
+      const ok = await onChoose(text);
+      if (ok !== false) composerInput.value = "";
+    } finally {
+      composerSend.disabled = false;
+    }
+  });
+  composerInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      composer.requestSubmit();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      composerInput.value = "";
+    }
+  });
+
+  root.append(head, cast, scroll, foot, composer);
   host.append(root);
 
   let lastGuideTurn = "";

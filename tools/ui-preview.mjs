@@ -38,6 +38,7 @@ const PROBE = args.includes("--probe");
 const PRESET = argOf("--preset", "");
 const KEEP_SETUP = args.includes("--keep-setup");
 const NO_STORY = args.includes("--no-story");
+const SUBMIT = argOf("--submit", "");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -145,9 +146,16 @@ async function screenshot(url, outPath, cookies) {
   });
 
   let nextId = 1;
+  const pageErrors = [];
   const pending = new Map();
   ws.addEventListener("message", (event) => {
     const message = JSON.parse(event.data);
+    if (message.method === "Runtime.exceptionThrown") {
+      pageErrors.push(message.params?.exceptionDetails?.exception?.description ?? "exception");
+    }
+    if (message.method === "Runtime.consoleAPICalled" && message.params?.type === "error") {
+      pageErrors.push((message.params.args ?? []).map((arg) => arg.value ?? arg.description ?? "").join(" "));
+    }
     if (message.id && pending.has(message.id)) {
       const { resolve: ok, reject } = pending.get(message.id);
       pending.delete(message.id);
@@ -169,6 +177,7 @@ async function screenshot(url, outPath, cookies) {
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   await send("Page.enable", {}, sessionId);
   await send("Network.enable", {}, sessionId);
+  await send("Runtime.enable", {}, sessionId);
   // 避免 Chrome 复用上一轮的模块/样式缓存（预览必须看到磁盘上的最新文件）
   await send("Network.setCacheDisabled", { cacheDisabled: true }, sessionId);
   await send(
@@ -234,6 +243,36 @@ async function screenshot(url, outPath, cookies) {
     }
   }
 
+  if (SUBMIT) {
+    await send("Runtime.enable", {}, sessionId);
+    const result = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const input = document.querySelector(".wg-composer-input");
+          const send = document.querySelector(".wg-composer-send");
+          if (!input || !send) return { error: "composer missing" };
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
+          setter.call(input, ${JSON.stringify("__TEXT__")});
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          send.click();
+          await new Promise((r) => setTimeout(r, 900));
+          const appInput = document.querySelector('[data-testid="stage-decision-input"]');
+          return {
+            appValue: appInput ? appInput.value : null,
+            appDisabled: appInput ? appInput.disabled : null,
+            composerValue: input.value,
+          };
+        })()`.replace(JSON.stringify("__TEXT__"), JSON.stringify(SUBMIT)),
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("提交测试:", JSON.stringify(result.result?.value));
+    await sleep(600);
+  }
+
   if (KEYS.length) {
     await send("Runtime.enable", {}, sessionId);
     for (const key of KEYS) {
@@ -267,6 +306,9 @@ async function screenshot(url, outPath, cookies) {
           "    toolbar: toolbar ? toolbar.innerText : null,",
           "    buttons: toolbar ? [...toolbar.querySelectorAll('button')].map((b) => b.textContent) : [],",
           "    floatSettings: !!document.querySelector('.wg-float-settings'),",
+          "    immersive: document.documentElement.classList.contains('wg-immersive'),",
+          "    debug: window.__wgDebug ?? null,",
+          "    rightPanelDisplay: (() => { const e = document.querySelector('[data-testid=\"right-panel\"]'); return e ? getComputedStyle(e).display : null; })(),",
           "    hudButtons: [...document.querySelectorAll('[data-testid=\"stage-hud\"] button')].map((b) => ({ label: b.getAttribute('aria-label'), title: b.getAttribute('title'), text: b.textContent.trim().slice(0, 10) })),",
           "    stageIds: [...document.querySelectorAll('[data-testid]')].map((e) => e.getAttribute('data-testid')).slice(0, 60),",
           "    stageHtml: (() => { const s = document.querySelector('[data-testid=\"stage-view\"]'); return s ? s.innerHTML.slice(0, 2500) : null; })(),",
@@ -274,7 +316,7 @@ async function screenshot(url, outPath, cookies) {
           "    dialogs: [...document.querySelectorAll('dialog')].map((d) => ({ cls: d.className, open: d.open, title: d.querySelector('h2') ? d.querySelector('h2').textContent : '' })),",
           "    dialogButtons: [...document.querySelectorAll('dialog button')].map((b) => b.textContent.trim()).slice(0, 40),",
           "    storageKeys: Object.keys(localStorage).slice(0, 40),",
-          "    rects: (() => { const t = document.querySelector('.wg-map-tools'); const f = document.querySelector('.wg-field'); const c = document.querySelector('.wg-field canvas'); const r = (e) => e ? e.getBoundingClientRect() : null; const cst = f ? getComputedStyle(f) : null; return { toolbar: r(t), field: r(f), canvas: r(c), fieldInset: cst ? { top: cst.top, right: cst.right, bottom: cst.bottom, left: cst.left } : null, rootFont: getComputedStyle(document.documentElement).fontSize }; })(),",
+          "    rects: (() => { const t = document.querySelector('.wg-map-tools'); const f = document.querySelector('.wg-field'); const fr = document.querySelector('.wg-frame'); const st = document.querySelector('.wg-story'); const q = document.querySelector('.wg-quest-card'); const r = (e) => e ? e.getBoundingClientRect() : null; const cst = f ? getComputedStyle(f) : null; return { toolbar: r(t), field: r(f), frame: r(fr), story: r(st), quest: r(q), fieldInset: cst ? { top: cst.top, right: cst.right, bottom: cst.bottom, left: cst.left } : null, rootFont: getComputedStyle(document.documentElement).fontSize, viewport: { w: innerWidth, h: innerHeight } }; })(),",
           "  });",
           "})()",
         ].join("\n"),
@@ -296,6 +338,9 @@ async function screenshot(url, outPath, cookies) {
     await sleep(300);
   }
 
+  if (pageErrors.length) {
+    console.log("页面错误:", pageErrors.slice(0, 6).join(" | ").slice(0, 1200));
+  }
   const shot = await send("Page.captureScreenshot", { format: "png" }, sessionId);
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, Buffer.from(shot.data, "base64"));

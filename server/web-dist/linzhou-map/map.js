@@ -96,6 +96,10 @@ function applySettings() {
     "wg-immersive",
     Boolean(stage) && mapSettings.immersive,
   );
+  // 同时把标记挂在 stage 自己身上：应用可能重写 <html> 的 class，
+  // 用 :has() 从 stage 反向隐藏两侧栏更稳。
+  stage?.classList.toggle("wg-immersive", mapSettings.immersive);
+
   updateObjective();
 }
 
@@ -104,6 +108,7 @@ let toolbar;
 let objectiveEl;
 let questCard;
 let storyPanel;
+let toolbarResize;
 let field;
 let fieldId;
 let detailDialog;
@@ -150,10 +155,34 @@ function updateNotice(message) {
  * 固定 inset 会压住画面顶部。这里把实测的 top + height 写成 CSS 变量，
  * 由 `.wg-field { top: ... }` 使用；提示收起/目标隐藏/窗口尺寸变化时都要重算。
  */
+/**
+ * 让任务卡/右栏跟着画框走：画面在宽屏上居中后，任务卡应贴在画框左上角，
+ * 右栏尽量贴近画框右侧（空间不够时退化为贴右边距，参考稿也是叠加构图）。
+ */
+function syncStageComposition() {
+  if (!stage) return;
+  const frameEl = stage.querySelector(".wg-frame");
+  if (!frameEl) return;
+  const stageRect = stage.getBoundingClientRect();
+  const frameRect = frameEl.getBoundingClientRect();
+  if (questCard && frameRect.width > 0) {
+    const left = Math.max(14, frameRect.left - stageRect.left + 10);
+    questCard.style.left = Math.round(left) + "px";
+  }
+  if (storyPanel?.root && frameRect.width > 0) {
+    const panelWidth = storyPanel.root.offsetWidth || 0;
+    const idealRight =
+      stageRect.right - (frameRect.right + 24 + panelWidth);
+    storyPanel.root.style.right =
+      Math.max(14, Math.round(idealRight)) + "px";
+  }
+}
+
 function syncToolbarMetrics() {
   if (!toolbar || !stage) return;
   stage.style.setProperty("--wg-tools-top", toolbar.offsetTop + "px");
   stage.style.setProperty("--wg-tools-height", toolbar.offsetHeight + "px");
+  syncStageComposition();
 }
 
 // 没有舞台视图（开场遮罩 / 文本模式）时的界面设置入口。
@@ -1243,6 +1272,8 @@ function mount() {
   }
   if (nextStage === stage) return;
   const oldNotice = toolbar?.querySelector("output")?.textContent;
+  toolbarResize?.disconnect();
+  toolbarResize = undefined;
   toolbar?.remove();
   questCard?.remove();
   questCard = undefined;
@@ -1285,13 +1316,22 @@ function mount() {
   const questList = el("ul", "wg-quest-list");
   questCard.append(questKicker, questList);
   stage.append(questCard);
+  // 工具栏换行/字体加载后高度会变，用 ResizeObserver 重新计算画面让位。
+  if (typeof ResizeObserver === "function") {
+    toolbarResize?.disconnect();
+    toolbarResize = new ResizeObserver(() => syncToolbarMetrics());
+    toolbarResize.observe(toolbar);
+  }
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => syncToolbarMetrics()).catch(() => {});
+  }
   // 右侧「现场记录」：人物卡 + 叙述 + 决策 + 选项
   storyPanel = createStoryPanel({
     host: stage,
     onChoose: async (text) => {
-      if (await submitAction(text)) {
-        updateNotice("已发送：" + text.slice(0, 18));
-      }
+      const sent = await submitAction(text);
+      if (sent) updateNotice("已发送：" + text.slice(0, 18));
+      return sent;
     },
   });
   installStageKeys();
@@ -1307,10 +1347,12 @@ function mount() {
     }, 12000);
   }
   paintStage();
+  syncStageComposition();
   queueMicrotask(refresh);
 }
 
 window.addEventListener("resize", () => syncToolbarMetrics());
+window.addEventListener("resize", () => syncStageComposition());
 const observer = new MutationObserver(mount);
 observer.observe(document.querySelector("#root"), {
   childList: true,
