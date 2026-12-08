@@ -1390,3 +1390,31 @@ html.wg-immersive [data-testid="left-panel"],
 .wg-field {
   align-content: start;
 }
+/* ── 3D 探索启动按钮 ─────────────────────────────────────────── */
+.wg-explore-btn {
+  position: fixed;
+  left: 50%;
+  bottom: 0.8rem;
+  transform: translateX(-50%);
+  z-index: 58;
+  padding: 0.6rem 1.4rem;
+  color: #1a140d;
+  background: linear-gradient(180deg, #e0c084, #b8914f);
+  border: 1px solid #e2c68d;
+  border-radius: 3px;
+  box-shadow: 0 6px 20px #000000a0;
+  font-family: var(--wg-serif);
+  font-size: calc(0.92rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+.wg-explore-btn:hover:not(:disabled) { filter: brightness(1.08); }
+.wg-explore-btn:disabled { opacity: 0.8; cursor: default; }
+.wg-explore-btn[hidden] { display: none; }
+@media (max-width: 640px) {
+  .wg-explore-btn {
+    bottom: calc(50dvh + 0.7rem);
+    padding: 0.5rem 1rem;
+    font-size: calc(0.82rem * var(--wg-ui-scale, 1));
+  }
+}

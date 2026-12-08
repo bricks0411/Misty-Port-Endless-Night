@@ -40,6 +40,7 @@ const KEEP_SETUP = args.includes("--keep-setup");
 const NO_STORY = args.includes("--no-story");
 const SUBMIT = argOf("--submit", "");
 const INJECT_TOP = Number(argOf("--inject-top", "0"));
+const SETTLE = Number(argOf("--settle", "0"));
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -316,6 +317,11 @@ async function screenshot(url, outPath, cookies) {
     }
   }
 
+  if (SETTLE > 0) {
+    console.log("等待 " + SETTLE + "ms 让状态收敛…");
+    await sleep(SETTLE);
+  }
+
   if (PROBE) {
     await send("Runtime.enable", {}, sessionId);
     const probe = await send(
@@ -328,6 +334,8 @@ async function screenshot(url, outPath, cookies) {
           "    toolbar: toolbar ? toolbar.innerText : null,",
           "    buttons: toolbar ? [...toolbar.querySelectorAll('button')].map((b) => b.textContent) : [],",
           "    floatSettings: !!document.querySelector('.wg-float-settings'),",
+          "    questItems: [...document.querySelectorAll('.wg-quest-item')].map((el) => el.textContent),",
+          "    exploreButtonText: document.querySelector('.wg-explore-btn')?.textContent ?? null,",
           "    immersive: document.documentElement.classList.contains('wg-immersive'),",
           "    debug: window.__wgDebug ?? null,",
           "    rightPanelDisplay: (() => { const e = document.querySelector('[data-testid=\"right-panel\"]'); return e ? getComputedStyle(e).display : null; })(),",

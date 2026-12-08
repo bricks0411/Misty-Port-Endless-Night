@@ -28,6 +28,7 @@ const sceneState = {
   speakers: [],
   cast: [],
   guide: null,
+  explore: null,
 };
 
 // ── 玩家可调设置（存在浏览器本地，进设置面板改）─────────────────────
@@ -108,6 +109,8 @@ let toolbar;
 let objectiveEl;
 let questCard;
 let storyPanel;
+let exploreButton;
+const exploreApplied = new Set();
 let toolbarResize;
 let stageResize;
 let field;
@@ -1186,6 +1189,102 @@ async function openRecovery() {
   detailDialog.showModal();
 }
 
+/** 3D 探索启动桥：状态（含是否有可用片段、是否运行中、退出结果）。 */
+async function readExploreStatus(session) {
+  const response = await fetch(
+    "/api/sessions/" + encodeURIComponent(session) + "/explore3d/status",
+    { cache: "no-store" },
+  );
+  if (!response.ok) return null;
+  return response.json();
+}
+
+/** 拉起配置里的 3D 程序（只由本地服务执行，网页不传路径）。 */
+async function launchExplore(session) {
+  const response = await fetch(
+    "/api/sessions/" + encodeURIComponent(session) + "/explore3d/launch",
+    { method: "POST", headers: { "content-type": "application/json" }, body: "{}" },
+  );
+  const body = await response.json().catch(() => null);
+  if (!response.ok || !body?.launched) {
+    updateNotice("3D 探索启动失败：" + (body?.reason ?? response.status));
+    return false;
+  }
+  return true;
+}
+
+/** 3D 退出后按 evidenceId 映射，把对应任务目标标记完成（与自救同一条写路径）。 */
+async function applyExploreResult(status) {
+  if (!status?.objectiveId || !status.result?.completed || status.running) return;
+  const objectiveId = status.objectiveId;
+  if (exploreApplied.has(objectiveId)) return;
+  const objective = sceneState.objectives.find((item) => item.id === objectiveId);
+  if (!objective || objective.done) {
+    exploreApplied.add(objectiveId);
+    return;
+  }
+  try {
+    const quest = await readPlugin(
+      sceneState.session,
+      "core-quest/quests/missing-clerk",
+    );
+    if (!quest || !Array.isArray(quest.objectives)) return;
+    const lastTurn = quest.objectives.reduce(
+      (max, item) => Math.max(max, Number(item.completedTurn ?? 0)),
+      0,
+    );
+    const next = {
+      ...quest,
+      objectives: quest.objectives.map((item) =>
+        item.id === objectiveId
+          ? { ...item, done: true, completedTurn: Math.max(1, lastTurn + 1) }
+          : item,
+      ),
+      updatedAt: new Date().toISOString(),
+    };
+    await writeQuestState(sceneState.session, next);
+    exploreApplied.add(objectiveId);
+    updateNotice("3D 探索完成：" + (objective.text ?? objectiveId) + "（已记录）");
+    await refresh();
+  } catch {
+    /* 写入失败时保持按钮，下一轮轮询会重试 */
+  }
+}
+
+/** 显示/更新「进入 3D 探索」按钮（没有可用片段时隐藏）。 */
+function updateExploreButton() {
+  const status = sceneState.explore;
+  const available = Boolean(status?.enabled && status.available && stage);
+  if (!available) {
+    exploreButton?.remove();
+    exploreButton = undefined;
+    return;
+  }
+  if (!exploreButton) {
+    exploreButton = document.createElement("button");
+    exploreButton.type = "button";
+    exploreButton.className = "wg-explore-btn";
+    exploreButton.addEventListener("click", async () => {
+      if (exploreButton?.disabled) return;
+      exploreButton.disabled = true;
+      exploreButton.textContent = "正在启动 3D 场景…";
+      if (await launchExplore(sceneState.session)) {
+        updateNotice("3D 场景已启动，关闭游戏窗口后自动返回。");
+      }
+      await refresh();
+    });
+    document.body.append(exploreButton);
+  }
+  exploreButton.hidden = false;
+  if (status.running) {
+    exploreButton.disabled = true;
+    exploreButton.textContent = "3D 探索进行中…（关闭游戏窗口后自动返回）";
+  } else {
+    exploreButton.disabled = false;
+    exploreButton.textContent = status.segment?.label ?? "进入 3D 探索";
+  }
+}
+
 /** 读取一个命名空间（返回 `{key: value}` 的对象）。 */
 async function readPluginNamespace(session, path) {
   const response = await fetch(
@@ -1254,9 +1353,12 @@ async function refresh() {
     sceneState.speakers = Array.isArray(dialogue?.paragraphSpeakers)
       ? dialogue.paragraphSpeakers
       : [];
+    sceneState.explore = await readExploreStatus(session).catch(() => null);
     paintStage();
     updateObjective();
     updateStoryPanel();
+    updateExploreButton();
+    if (sceneState.explore) await applyExploreResult(sceneState.explore);
     syncStageComposition();
   } catch {
     // A refresh failure leaves the last confirmed location visible.
@@ -1283,6 +1385,9 @@ function mount() {
     fieldId = undefined;
     storyPanel?.destroy();
     storyPanel = undefined;
+    exploreButton?.remove();
+    exploreButton = undefined;
+    exploreApplied.clear();
     sceneState.session = session;
     sceneState.location = "";
     sceneState.completed = new Set();

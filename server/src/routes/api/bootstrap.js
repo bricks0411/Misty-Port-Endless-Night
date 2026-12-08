@@ -1,4 +1,4 @@
-import { publicIncarnationTag } from "./session/session-guard.js";
+﻿import { publicIncarnationTag } from "./session/session-guard.js";
 import { scopeSessionEvents } from "./session/session-events.js";
 import { runtimeJobIncarnation } from "./plugin-rpc/runtime-job-worker.js";
 import {
@@ -66,6 +66,7 @@ import { turnControlRoutes } from "./turn-control-routes.js";
 import { sessionTurnRoutes } from "./session-turns.js";
 import { wugangMemoryRoutes } from "./wugang-memory.js";
 import { wugangRecapRoutes } from "./wugang-recap.js";
+import { explore3dRoutes } from "./explore3d.js";
 import { setupRuntimeControlRoutes } from "./setup-runtime-control.js";
 import { subscribeRoutes } from "./subscribe.js";
 import { pluginDataRoutes } from "./plugin-data.js";
@@ -575,6 +576,7 @@ async function assembleApi(config, eventBus, owned) {
   app.route("/api/sessions", sessionTurnRoutes);
   app.route("/api/sessions", wugangMemoryRoutes);
   app.route("/api/sessions", wugangRecapRoutes);
+  app.route("/api/sessions", explore3dRoutes);
   app.route("/api/sessions", setupRuntimeControlRoutes);
   app.route("/api/sessions", sessionApprovalRoutes);
   app.route(
