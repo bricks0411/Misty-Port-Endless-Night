@@ -8,6 +8,7 @@ import {
 } from "./views/contract.js";
 import { createField2dView } from "./views/field2d.js";
 import { createPlaceholderView } from "./views/placeholder.js";
+import { createStoryPanel } from "./story-panel.js";
 
 // 场景视图注册表。将来加 3D 探索地图时，在这里多注册一个 `world3d` 即可，
 // 其余代码（状态轮询、工具栏、地点表、行动提交）都不需要改。
@@ -21,6 +22,12 @@ const sceneState = {
   location: "",
   completed: new Set(),
   objectives: [],
+  questName: "",
+  // 右侧「现场记录」面板的数据（全部来自插件数据/消息，不依赖预构建前端）
+  narrative: "",
+  speakers: [],
+  cast: [],
+  guide: null,
 };
 
 // ── 玩家可调设置（存在浏览器本地，进设置面板改）─────────────────────
@@ -36,6 +43,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   fieldFill: "contain",// 场景画面：contain=按比例居中，fill=尽量填满可用区域
   walkSpeed: 100,      // 行走速度（60–160）
   showHotspots: true,  // 靠近时高亮可互动点
+  immersive: true,     // 沉浸模式：舞台视图下隐藏应用侧栏，构图更接近单屏游戏
 });
 let mapSettings = loadSettings();
 
@@ -54,6 +62,7 @@ function loadSettings() {
     merged.markerScale = clampNumber(merged.markerScale, 80, 150);
     merged.walkSpeed = clampNumber(merged.walkSpeed, 60, 160);
     if (!["contain", "fill"].includes(merged.fieldFill)) merged.fieldFill = "contain";
+    merged.immersive = merged.immersive !== false;
     return merged;
   } catch {
     return { ...DEFAULT_SETTINGS };
@@ -83,12 +92,18 @@ function applySettings() {
     toolbar.classList.toggle("wg-hide-tips", !mapSettings.showTips);
   }
   if (objectiveEl && !mapSettings.showObjective) objectiveEl.hidden = true;
+  document.documentElement.classList.toggle(
+    "wg-immersive",
+    Boolean(stage) && mapSettings.immersive,
+  );
   updateObjective();
 }
 
 let stage;
 let toolbar;
 let objectiveEl;
+let questCard;
+let storyPanel;
 let field;
 let fieldId;
 let detailDialog;
@@ -159,24 +174,87 @@ function removeFloatingSettings() {
   floatingSettings = undefined;
 }
 
-// 引导整改：把「当前目标」常驻在舞台左上角，让玩家随时知道这一阶段要做什么。
-// 数据来自 core-quest 的任务目标（map.js 本来就在轮询它）。
+// 左上角「主线」任务卡：参考稿里的任务板。
+// 数据来自 core-quest 的任务记录（map.js 本来就在轮询它）。
 function updateObjective() {
-  if (!objectiveEl) return;
-  if (!mapSettings.showObjective) {
+  if (objectiveEl) {
     objectiveEl.hidden = true;
-    return;
   }
-  const text = sceneState.objectives.length
-    ? sceneState.objectives.every((item) => item.done)
-      ? "当前目标 · 本阶段已完成"
-      : "当前目标 · " +
-        (sceneState.objectives.find((item) => !item.done)?.text ?? "")
-    : "";
-  objectiveEl.textContent = text;
-  objectiveEl.hidden = !text;
-  objectiveEl.title = text;
+  if (!questCard) return;
+  questCard.hidden = !mapSettings.showObjective;
+  if (!mapSettings.showObjective) return;
+  const kicker = questCard.querySelector(".wg-quest-kicker");
+  const list = questCard.querySelector(".wg-quest-list");
+  if (kicker) {
+    kicker.textContent =
+      "主线" + (sceneState.questName ? " · " + sceneState.questName : "");
+  }
+  list.replaceChildren();
+  const shown = sceneState.objectives.slice(0, 4);
+  if (shown.length === 0) {
+    list.append(el("li", "wg-quest-item", "等待剧情给出目标"));
+  }
+  for (const objective of shown) {
+    const item = document.createElement("li");
+    item.className =
+      "wg-quest-item" + (objective.done ? " wg-quest-item--done" : "");
+    const mark = document.createElement("span");
+    mark.className = "wg-quest-mark";
+    mark.textContent = objective.done ? "☑" : "☐";
+    const text = document.createElement("span");
+    text.className = "wg-quest-text";
+    text.textContent = objective.text;
+    item.append(mark, text);
+    list.append(item);
+  }
   syncToolbarMetrics();
+}
+
+/** 右侧「现场记录」面板：人物卡 + 叙述 + 决策 + 选项。 */
+function updateStoryPanel() {
+  if (!storyPanel) return;
+  storyPanel.update({
+    scene: sceneState.location,
+    narrative: sceneState.narrative,
+    speakers: sceneState.speakers,
+    cast: sceneState.cast,
+    guide: sceneState.guide,
+  });
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/** Tab：显示/隐藏任务卡；Esc：没有打开对话框时打开界面设置。 */
+function installStageKeys() {
+  if (installStageKeys.done) return;
+  installStageKeys.done = true;
+  window.addEventListener("keydown", (event) => {
+    const target = event.target;
+    if (
+      target &&
+      (target.isContentEditable ||
+        /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName ?? ""))
+    ) {
+      return;
+    }
+    const dialogOpen = [detailDialog, map, paper, ticket, comparison, settingsDialog]
+      .some((panel) => panel?.open);
+    if (event.key === "Tab" && !dialogOpen) {
+      event.preventDefault();
+      onSettingChange(() => {
+        mapSettings.showObjective = !mapSettings.showObjective;
+      });
+      return;
+    }
+    if (event.key === "Escape" && !dialogOpen) {
+      openSettings();
+    }
+  });
 }
 
 const howToPlay = [
@@ -381,6 +459,11 @@ function openSettings() {
     settingRow("提示自动收起", "做过一次行动后隐藏提示", checkbox("autoHideTips")),
     settingRow("场景画面填充", "画面偏小或留白太多时可以切换", fieldFill),
     settingRow("高亮可互动点", "靠近时用更亮的标记提示", checkbox("showHotspots")),
+    settingRow(
+      "沉浸模式",
+      "舞台视图下隐藏两侧信息栏，单屏构图更接近参考稿",
+      checkbox("immersive"),
+    ),
   );
 
   const actions = document.createElement("div");
@@ -1049,18 +1132,60 @@ async function openRecovery() {
   detailDialog.showModal();
 }
 
+/** 读取一个命名空间（返回 `{key: value}` 的对象）。 */
+async function readPluginNamespace(session, path) {
+  const response = await fetch(
+    "/api/sessions/" + encodeURIComponent(session) + "/plugin-data/" + path,
+    { cache: "no-store" },
+  );
+  if (response.status === 404) return {};
+  if (!response.ok) throw new Error("读取插件数据失败");
+  const items = (await response.json())?.items ?? [];
+  return Object.fromEntries(items.map((item) => [item.key, item.value]));
+}
+
+/** 最近一条助手正文（叙述）。失败时返回空串，不阻塞其他数据。 */
+async function readNarrative(session) {
+  try {
+    const response = await fetch(
+      "/api/sessions/" + encodeURIComponent(session) + "/messages",
+      { cache: "no-store" },
+    );
+    if (!response.ok) return "";
+    const items = (await response.json())?.items ?? [];
+    for (let index = items.length - 1; index >= 0; index -= 1) {
+      const content = items[index]?.content;
+      if (
+        items[index]?.role === "assistant" &&
+        typeof content === "string" &&
+        content.trim()
+      ) {
+        return content;
+      }
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
 async function refresh() {
   mount();
   if (reading || !sceneState.session || !stage || document.hidden) return;
   reading = true;
   const session = sceneState.session;
   try {
-    const [state, quest] = await Promise.all([
+    const [state, quest, narrative, guide, cast, dialogue] = await Promise.all([
       readPlugin(session, "scene-stage/stage/current"),
       readPlugin(session, "core-quest/quests/missing-clerk"),
+      readNarrative(session),
+      readPluginNamespace(session, "guide/message"),
+      readPlugin(session, "scene-stage/active-cast/current"),
+      readPlugin(session, "scene-stage/dialogue/current"),
     ]);
     if (sceneState.session !== session) return;
     sceneState.location = typeof state?.name === "string" ? state.name : "";
+    sceneState.questName = typeof quest?.name === "string" ? quest.name : "";
     sceneState.objectives = Array.isArray(quest?.objectives)
       ? quest.objectives
           .filter((item) => item && typeof item.text === "string")
@@ -1069,7 +1194,15 @@ async function refresh() {
     sceneState.completed = new Set(
       sceneState.objectives.filter((item) => item.done).map((item) => item.id),
     );
+    sceneState.narrative = narrative;
+    sceneState.guide = guide && Object.keys(guide).length ? guide : null;
+    sceneState.cast = Array.isArray(cast?.speakers) ? cast.speakers : [];
+    sceneState.speakers = Array.isArray(dialogue?.paragraphSpeakers)
+      ? dialogue.paragraphSpeakers
+      : [];
     paintStage();
+    updateObjective();
+    updateStoryPanel();
   } catch {
     // A refresh failure leaves the last confirmed location visible.
   } finally {
@@ -1088,10 +1221,13 @@ function mount() {
   // 为了不让玩家找不到「界面设置」，这两种情况下在左下角放一个固定的悬浮入口。
   if (nextStage || !session) removeFloatingSettings();
   else ensureFloatingSettings();
+  if (!nextStage) document.documentElement.classList.remove("wg-immersive");
   if (session !== sceneState.session) {
     field?.destroy();
     field = undefined;
     fieldId = undefined;
+    storyPanel?.destroy();
+    storyPanel = undefined;
     sceneState.session = session;
     sceneState.location = "";
     sceneState.completed = new Set();
@@ -1108,6 +1244,10 @@ function mount() {
   if (nextStage === stage) return;
   const oldNotice = toolbar?.querySelector("output")?.textContent;
   toolbar?.remove();
+  questCard?.remove();
+  questCard = undefined;
+  storyPanel?.destroy();
+  storyPanel = undefined;
   field?.destroy();
   field = undefined;
   fieldId = undefined;
@@ -1138,6 +1278,23 @@ function mount() {
   settingsButton.className = "wg-tool-secondary";
   toolbar.append(mapButton, helpButton, settingsButton, objectiveEl, notice);
   stage.append(toolbar);
+  // 左上「主线」任务卡（参考稿的任务板样式）
+  questCard = el("aside", "wg-quest-card");
+  questCard.hidden = true;
+  const questKicker = el("span", "wg-quest-kicker", "主线");
+  const questList = el("ul", "wg-quest-list");
+  questCard.append(questKicker, questList);
+  stage.append(questCard);
+  // 右侧「现场记录」：人物卡 + 叙述 + 决策 + 选项
+  storyPanel = createStoryPanel({
+    host: stage,
+    onChoose: async (text) => {
+      if (await submitAction(text)) {
+        updateNotice("已发送：" + text.slice(0, 18));
+      }
+    },
+  });
+  installStageKeys();
   applySettings();
   syncToolbarMetrics();
   // 首次提示：按设置决定是否显示，做过一次行动后自动收起。

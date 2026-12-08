@@ -724,3 +724,516 @@
   outline: 2px solid #ffdc9d;
   outline-offset: 2px;
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   视觉范式升级（参考稿：深色皮革 + 金色描边 + 宋体标题 + 画框场景）
+   只作用于 linzhou-map 自己渲染的节点；应用自带对话区由下方规则隐藏。
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  --wg-ink: #0f0d0b;
+  --wg-leather: #17120d;
+  --wg-leather-2: #241b12;
+  --wg-gold: #c8a25a;
+  --wg-gold-dim: #8a6f3c;
+  --wg-parchment: #eadfc6;
+  --wg-parchment-dim: #bcab89;
+  --wg-serif: "Songti SC", "SimSun", "STSong", "Noto Serif SC", serif;
+  --wg-sans: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+}
+
+/* 画框 ------------------------------------------------------------------ */
+.wg-frame {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc((100dvh - 17rem) * 1.5988));
+  padding: 9px;
+  background:
+    radial-gradient(120% 120% at 50% 0%, #2a2115 0%, #17110c 45%, #0e0a07 100%);
+  border: 1px solid var(--wg-gold-dim);
+  box-shadow:
+    inset 0 0 0 1px #00000080,
+    inset 0 0 0 5px #1b140d,
+    inset 0 0 0 6px #4a3a23,
+    0 22px 48px #000000b0;
+}
+.wg-frame::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #000000a0;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, #00000040, transparent 12%, transparent 88%, #00000040),
+    linear-gradient(0deg, #00000050, transparent 14%, transparent 86%, #00000040);
+}
+.wg-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1586 / 992;
+  background: #0d1214;
+  border-radius: 2px;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.wg-field--fill .wg-frame {
+  width: min(100%, calc((100dvh - 13rem) * 1.5988));
+}
+.wg-corner {
+  position: absolute;
+  z-index: 2;
+  color: var(--wg-gold);
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0.85;
+  pointer-events: none;
+  text-shadow: 0 0 6px #c8a25a55;
+}
+.wg-corner--tl { top: 2px; left: 3px; }
+.wg-corner--tr { top: 2px; right: 3px; }
+.wg-corner--bl { bottom: 2px; left: 3px; }
+.wg-corner--br { bottom: 2px; right: 3px; }
+
+/* 顶部工具条：改成标题式金线页签 -------------------------------------- */
+.wg-map-tools {
+  top: 3.1rem;
+  left: 1rem;
+  align-items: center;
+  gap: 0.25rem;
+}
+.wg-map-tools button {
+  padding: 0.3rem 0.62rem;
+  background: transparent;
+  color: var(--wg-parchment);
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--wg-serif);
+  font-size: calc(0.92rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.12em;
+}
+.wg-map-tools button:hover {
+  color: #f3dfae;
+  border-bottom-color: var(--wg-gold);
+  background: transparent;
+}
+.wg-map-tools button.wg-tool-secondary {
+  background: transparent;
+  color: var(--wg-parchment-dim);
+  border-color: transparent;
+  border-bottom: 1px solid #4a3a23;
+  padding: 0.3rem 0.5rem;
+}
+.wg-map-tools output {
+  max-width: min(24rem, 46vw);
+  padding: 0.28rem 0.2rem;
+  color: var(--wg-parchment-dim);
+  background: transparent;
+  font-family: var(--wg-serif);
+  font-style: italic;
+  font-size: calc(0.78rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.02em;
+}
+.wg-objective { display: none !important; }
+
+/* 左上「主线」任务卡 ---------------------------------------------------- */
+.wg-quest-card {
+  position: absolute;
+  z-index: 46;
+  left: 1rem;
+  top: calc(var(--wg-tools-top, 3.1rem) + var(--wg-tools-height, 3rem) + 0.55rem);
+  width: min(19.5rem, 42vw);
+  padding: 0.7rem 0.9rem 0.75rem;
+  color: var(--wg-parchment);
+  background:
+    linear-gradient(180deg, #20180f 0%, #150f0a 100%);
+  border: 1px solid var(--wg-gold-dim);
+  box-shadow:
+    inset 0 0 0 1px #000000a0,
+    inset 0 0 0 3px #1c150e,
+    0 12px 30px #00000090;
+  pointer-events: auto;
+}
+.wg-quest-card::before,
+.wg-quest-card::after {
+  content: "❖";
+  position: absolute;
+  top: -0.55rem;
+  color: var(--wg-gold);
+  font-size: 0.72rem;
+  background: #120d09;
+  padding: 0 0.2rem;
+}
+.wg-quest-card::before { left: 0.6rem; }
+.wg-quest-card::after { right: 0.6rem; }
+.wg-quest-kicker {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--wg-gold);
+  font-family: var(--wg-serif);
+  font-size: calc(0.72rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.22em;
+}
+.wg-quest-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.28rem;
+}
+.wg-quest-item {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  gap: 0.35rem;
+  align-items: start;
+  color: var(--wg-parchment);
+  font-family: var(--wg-serif);
+  font-size: calc(0.84rem * var(--wg-ui-scale, 1));
+  line-height: 1.55;
+}
+.wg-quest-mark { color: var(--wg-gold); }
+.wg-quest-item--done { color: #8f856d; text-decoration: line-through; }
+.wg-quest-item--done .wg-quest-mark { color: #6f8f6a; }
+
+/* 右侧「现场记录」：人物卡 + 叙述 + 决策 + 选项 -------------------------- */
+.wg-story {
+  position: absolute;
+  z-index: 47;
+  top: calc(var(--wg-tools-top, 3.1rem) + var(--wg-tools-height, 3rem) + 0.55rem);
+  right: 0.9rem;
+  width: clamp(17rem, 26vw, 23rem);
+  max-height: calc(100dvh - 7.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.95rem 1.05rem 1rem;
+  overflow-y: auto;
+  color: var(--wg-parchment);
+  background:
+    radial-gradient(140% 70% at 50% 0%, #241b12 0%, #17110c 55%, #100b08 100%);
+  border: 1px solid var(--wg-gold-dim);
+  box-shadow:
+    inset 0 0 0 1px #000000a0,
+    inset 0 0 0 4px #191209,
+    0 18px 40px #000000a0;
+  scrollbar-width: thin;
+  scrollbar-color: #5b472a transparent;
+}
+.wg-story[hidden] { display: none; }
+.wg-story-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #3d2f1d;
+}
+.wg-story-kicker {
+  color: var(--wg-gold);
+  font-family: var(--wg-sans);
+  font-size: calc(0.62rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.32em;
+}
+.wg-story-title {
+  margin: 0;
+  color: #f2e4c8;
+  font-family: var(--wg-serif);
+  font-size: calc(1.15rem * var(--wg-ui-scale, 1));
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.wg-cast {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.55rem 0.6rem;
+  background: linear-gradient(180deg, #22190f, #171009);
+  border: 1px solid #4a3a23;
+}
+.wg-cast[hidden] { display: none; }
+.wg-cast-head { display: flex; align-items: center; gap: 0.6rem; }
+.wg-cast-seal {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  color: #f0dcb4;
+  font-family: var(--wg-serif);
+  font-size: 1.35rem;
+  background: radial-gradient(circle at 35% 30%, #7d2f2a, #3d1613 70%);
+  border: 1px solid var(--wg-gold-dim);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #1a100c, 0 2px 8px #000000a0;
+}
+.wg-cast-meta { display: flex; flex-direction: column; gap: 0.1rem; }
+.wg-cast-name {
+  color: #f6e7c6;
+  font-family: var(--wg-serif);
+  font-size: calc(1.05rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.1em;
+}
+.wg-cast-role {
+  color: var(--wg-gold);
+  font-family: var(--wg-sans);
+  font-size: calc(0.66rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.16em;
+}
+.wg-cast-desc {
+  margin: 0;
+  color: var(--wg-parchment-dim);
+  font-family: var(--wg-serif);
+  font-size: calc(0.76rem * var(--wg-ui-scale, 1));
+  line-height: 1.7;
+}
+.wg-story-body {
+  display: grid;
+  gap: 0.55rem;
+  color: #e6d8bb;
+  font-family: var(--wg-serif);
+  font-size: calc(0.9rem * var(--wg-ui-scale, 1));
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+}
+.wg-story-line { margin: 0; }
+.wg-story-speaker {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0 0.3rem;
+  color: var(--wg-gold);
+  font-family: var(--wg-sans);
+  font-size: calc(0.62rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.14em;
+  border: 1px solid #5b472a;
+  vertical-align: 0.12em;
+}
+.wg-story-quote {
+  margin: 0.2rem 0;
+  padding: 0.5rem 0 0.5rem 0.8rem;
+  color: #f4e6c8;
+  font-family: var(--wg-serif);
+  font-size: calc(0.95rem * var(--wg-ui-scale, 1));
+  line-height: 1.7;
+  border-left: 2px solid var(--wg-gold);
+  background: linear-gradient(90deg, #2a2013a0, transparent 70%);
+}
+.wg-story-quote[hidden] { display: none; }
+.wg-story-choices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+.wg-story-choices[hidden] { display: none; }
+.wg-choice {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  color: #f3e6ca;
+  text-align: left;
+  font-family: var(--wg-serif);
+  font-size: calc(0.88rem * var(--wg-ui-scale, 1));
+  line-height: 1.5;
+  background: linear-gradient(180deg, #2a2013 0%, #191108 100%);
+  border: 1px solid #5b472a;
+  box-shadow: inset 0 0 0 1px #00000080;
+  cursor: pointer;
+  transition: border-color 120ms, color 120ms, background 120ms;
+}
+.wg-choice:hover,
+.wg-choice:focus-visible {
+  color: #fff3d6;
+  border-color: var(--wg-gold);
+  background: linear-gradient(180deg, #3a2c19 0%, #241809 100%);
+  outline: none;
+}
+.wg-choice-mark { color: var(--wg-gold); font-size: 0.7em; }
+.wg-choice-label {
+  flex: none;
+  color: var(--wg-gold);
+  font-family: var(--wg-sans);
+  font-size: calc(0.6rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.14em;
+  border: 1px solid #5b472a;
+  padding: 0.05rem 0.28rem;
+}
+.wg-choice-text { flex: 1; }
+.wg-story-empty {
+  margin: 0;
+  color: var(--wg-parchment-dim);
+  font-family: var(--wg-serif);
+  font-size: calc(0.8rem * var(--wg-ui-scale, 1));
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* 底部操作行：做成字幕条 -------------------------------------------------- */
+.wg-field-bar {
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  color: var(--wg-parchment-dim);
+  font-family: var(--wg-sans);
+  font-size: calc(0.72rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.08em;
+}
+.wg-field-bar output {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.wg-field-bar .wg-field-actions {
+  flex: none;
+}
+.wg-field-actions button {
+  background: linear-gradient(180deg, #221a12, #171009);
+  color: var(--wg-parchment);
+  border: 1px solid #4a3a23;
+  border-radius: 2px;
+  font-family: var(--wg-sans);
+  font-size: calc(0.72rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.08em;
+}
+.wg-field-actions button:hover { border-color: var(--wg-gold); color: #f6e7c6; }
+
+/* 对话框（地图/设置/互动列表）统一换皮 ------------------------------------ */
+.wg-map-dialog {
+  color: var(--wg-parchment);
+  background:
+    radial-gradient(140% 70% at 50% 0%, #241b12 0%, #17110c 55%, #100b08 100%);
+  border: 1px solid var(--wg-gold-dim);
+  box-shadow: inset 0 0 0 1px #000000a0, 0 24px 60px #000000c0;
+}
+.wg-map-dialog > header { border-bottom: 1px solid #3d2f1d; }
+.wg-map-dialog > header h2 {
+  font-family: var(--wg-serif);
+  letter-spacing: 0.16em;
+  color: #f2e4c8;
+}
+.wg-map-dialog button {
+  font-family: var(--wg-sans);
+  background: linear-gradient(180deg, #221a12, #171009);
+  color: var(--wg-parchment);
+  border: 1px solid #4a3a23;
+}
+.wg-map-dialog button:hover:not(:disabled) {
+  border-color: var(--wg-gold);
+  background: linear-gradient(180deg, #332613, #1d1409);
+  color: #fff3d6;
+}
+.wg-locations { font-family: var(--wg-serif); }
+.wg-city { border: 1px solid #3d2f1d; }
+
+/* 隐藏应用自带的舞台对话/选项/地点胶囊（由右栏面板替代） ------------------ */
+.wg-playing-field [data-testid="stage-dialog"],
+.wg-playing-field [data-testid="stage-choices"] {
+  display: none !important;
+}
+.wg-playing-field [data-testid="stage-hud"] > div:first-child {
+  /* 保留占位但隐藏内容：否则应用的舞台按钮会左移，压住我们的工具条 */
+  visibility: hidden !important;
+}
+
+/* 响应式 ----------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .wg-frame { width: min(100%, calc((100dvh - 13rem) * 0.88)); }
+  .wg-story {
+    top: auto;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: auto;
+    max-height: 40%;
+  }
+  .wg-quest-card { width: min(18rem, 62vw); }
+}
+@media (max-width: 640px) {
+  .wg-frame { width: 100%; padding: 6px; }
+  .wg-map-tools { top: 4.3rem; }
+  .wg-quest-card {
+    top: calc(var(--wg-tools-top, 4.3rem) + var(--wg-tools-height, 6rem) + 0.5rem);
+    width: min(16rem, 78vw);
+  }
+  .wg-story {
+    max-height: 46%;
+    padding: 0.75rem 0.85rem 0.8rem;
+  }
+  .wg-story-title { font-size: calc(1rem * var(--wg-ui-scale, 1)); }
+  .wg-cast-desc { display: none; }
+}
+
+/* 沉浸模式：舞台视图下隐藏两侧信息栏（设置里可关） */
+html.wg-immersive [data-testid="right-panel"],
+html.wg-immersive [data-testid="left-panel"] {
+  display: none !important;
+}
+/* 键帽条 + 右栏页脚 + 移动端收敛 ------------------------------------------ */
+.wg-field-bar output {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.7rem;
+}
+.wg-key-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  color: var(--wg-parchment-dim);
+  letter-spacing: 0.06em;
+}
+.wg-key {
+  padding: 0 0.3rem;
+  color: var(--wg-gold);
+  font-family: var(--wg-sans);
+  font-size: 0.92em;
+  line-height: 1.5;
+  background: #1b140d;
+  border: 1px solid #5b472a;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 #00000080;
+}
+.wg-story-foot {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid #3d2f1d;
+}
+.wg-story-rule {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--wg-gold-dim), transparent);
+}
+.wg-story-foot-text {
+  margin: 0;
+  color: #8f8266;
+  font-family: var(--wg-sans);
+  font-size: calc(0.66rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  /* 手机上任务卡只显示当前进行中的一条，避免盖住画面 */
+  .wg-quest-item:nth-child(n + 2) {
+    display: none;
+  }
+  .wg-quest-card {
+    width: min(15rem, 74vw);
+    padding: 0.55rem 0.7rem 0.6rem;
+  }
+  .wg-quest-kicker {
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.12em;
+  }
+  .wg-story {
+    max-height: 33%;
+    bottom: 0.4rem;
+  }
+  .wg-story-foot-text {
+    display: none;
+  }
+}

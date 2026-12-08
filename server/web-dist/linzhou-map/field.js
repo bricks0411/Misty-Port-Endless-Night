@@ -1,4 +1,4 @@
-import { paintActor } from "./actors.js";
+﻿import { paintActor } from "./actors.js";
 import { fieldScenes } from "./field-scenes.js";
 
 const width = 1586;
@@ -120,12 +120,40 @@ function face(from, to) {
       : "down";
 }
 
+/** 热点小图标：人物用对话气泡，物件用放大镜（参考稿的热点样式）。 */
+function hotspotIcon(ctx, person, x, y, scale, color) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.7 * scale;
+  ctx.beginPath();
+  if (person) {
+    ctx.roundRect(x - 5.5 * scale, y - 4.5 * scale, 11 * scale, 7.5 * scale, 3 * scale);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x - 1.5 * scale, y + 3 * scale);
+    ctx.lineTo(x - 1.5 * scale, y + 6 * scale);
+    ctx.lineTo(x + 2 * scale, y + 3 * scale);
+    ctx.stroke();
+  } else {
+    ctx.arc(x, y - 1 * scale, 4 * scale, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x + 2.6 * scale, y + 1.6 * scale);
+    ctx.lineTo(x + 5.5 * scale, y + 4.5 * scale);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 function badge(ctx, point, near, visited, markerScale = 1, highlight = true) {
   const [x, y] = point.at;
   const top = y - (point.person || point.id === "shen" ? 126 : 30);
   const scale = markerScale;
+  const person = Boolean(point.person) || point.id === "shen";
   ctx.font = `600 ${Math.round(22 * scale)}px system-ui`;
-  const span = ctx.measureText(point.label).width + 36 * scale;
+  const textWidth = ctx.measureText(point.label).width;
+  const iconWidth = 16 * scale;
+  const span = textWidth + iconWidth + 36 * scale;
   const boxH = 32 * scale;
   ctx.beginPath();
   ctx.roundRect(x - span / 2, top - boxH - 2, span, boxH, 9 * scale);
@@ -134,9 +162,11 @@ function badge(ctx, point, near, visited, markerScale = 1, highlight = true) {
   ctx.strokeStyle = "#d9ad69";
   ctx.lineWidth = 1.6;
   ctx.stroke();
-  ctx.fillStyle = near && highlight ? "#20282a" : visited ? "#a2dec1" : "#ffe9bd";
+  const inkColor = near && highlight ? "#20282a" : visited ? "#a2dec1" : "#ffe9bd";
+  hotspotIcon(ctx, person, x - span / 2 + 13 * scale, top - 11 * scale, scale, inkColor);
+  ctx.fillStyle = inkColor;
   ctx.textAlign = "center";
-  ctx.fillText(point.label, x, top - 11 * scale);
+  ctx.fillText(point.label, x + iconWidth / 2, top - 11 * scale);
   ctx.beginPath();
   ctx.moveTo(x, top + 2);
   ctx.lineTo(x + 7, top - 3);
@@ -179,15 +209,40 @@ export function mountField(host, sceneId, asset, options) {
   const pane = document.createElement("section");
   pane.className =
     "wg-field " + (settings.fieldFill === "fill" ? "wg-field--fill" : "wg-field--contain");
+  // 参考稿的「画框」：画布外包一层皮革底 + 金色描边的画框，四角带花饰。
+  const frameEl = document.createElement("div");
+  frameEl.className = "wg-frame";
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   canvas.tabIndex = 0;
   canvas.setAttribute("aria-label", options.name + " · 可行走调查场景");
+  frameEl.append(canvas);
+  for (const corner of ["tl", "tr", "bl", "br"]) {
+    const mark = document.createElement("span");
+    mark.className = "wg-corner wg-corner--" + corner;
+    mark.textContent = "❖";
+    frameEl.append(mark);
+  }
   const bar = document.createElement("div");
   bar.className = "wg-field-bar";
   const hint = document.createElement("output");
-  hint.textContent = "点击地面 / WASD / 方向键";
+  // 参考稿的键位条：每个操作一个键帽 + 说明。
+  for (const [key, label] of [
+    ["WASD", "移动"],
+    ["点击地面", "寻路"],
+    ["E", "互动"],
+    ["Tab", "目标"],
+    ["Esc", "菜单"],
+  ]) {
+    const chip = document.createElement("span");
+    chip.className = "wg-key-hint";
+    const cap = document.createElement("kbd");
+    cap.className = "wg-key";
+    cap.textContent = key;
+    chip.append(cap, document.createTextNode(label));
+    hint.append(chip);
+  }
   const controls = document.createElement("span");
   controls.className = "wg-field-actions";
   const listButton = document.createElement("button");
@@ -201,7 +256,7 @@ export function mountField(host, sceneId, asset, options) {
   action.textContent = "E · 互动";
   controls.append(listButton, action);
   bar.append(hint, controls);
-  pane.append(canvas, bar);
+  pane.append(frameEl, bar);
   host.append(pane);
   host.classList.add("wg-playing-field");
 

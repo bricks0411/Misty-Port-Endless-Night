@@ -37,6 +37,7 @@ const EVAL = argOf("--eval-js", "");
 const PROBE = args.includes("--probe");
 const PRESET = argOf("--preset", "");
 const KEEP_SETUP = args.includes("--keep-setup");
+const NO_STORY = args.includes("--no-story");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -266,6 +267,9 @@ async function screenshot(url, outPath, cookies) {
           "    toolbar: toolbar ? toolbar.innerText : null,",
           "    buttons: toolbar ? [...toolbar.querySelectorAll('button')].map((b) => b.textContent) : [],",
           "    floatSettings: !!document.querySelector('.wg-float-settings'),",
+          "    hudButtons: [...document.querySelectorAll('[data-testid=\"stage-hud\"] button')].map((b) => ({ label: b.getAttribute('aria-label'), title: b.getAttribute('title'), text: b.textContent.trim().slice(0, 10) })),",
+          "    stageIds: [...document.querySelectorAll('[data-testid]')].map((e) => e.getAttribute('data-testid')).slice(0, 60),",
+          "    stageHtml: (() => { const s = document.querySelector('[data-testid=\"stage-view\"]'); return s ? s.innerHTML.slice(0, 2500) : null; })(),",
           "    buttonRects: toolbar ? [...toolbar.querySelectorAll('button')].map((b) => { const r = b.getBoundingClientRect(); return { text: b.textContent, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; }) : [],",
           "    dialogs: [...document.querySelectorAll('dialog')].map((d) => ({ cls: d.className, open: d.open, title: d.querySelector('h2') ? d.querySelector('h2').textContent : '' })),",
           "    dialogButtons: [...document.querySelectorAll('dialog button')].map((b) => b.textContent.trim()).slice(0, 40),",
@@ -359,6 +363,63 @@ try {
       })
     ).status,
   );
+  if (!NO_STORY) {
+    // 预置一份「剧情现场」：guide 决策/选项、在场人物、分段说话人。
+    // 这样截图能验证右侧「现场记录」面板（叙述用 recap 兜底）。
+    const guideItems = {
+      __turnId: "preview-turn",
+      scene: "百乐门后台",
+      recap:
+        "沈曼把玫红耳坠收进镜台的小抽屉，抽屉推上去，声音很轻。她没再问第二遍，只是把身子侧了侧，让灯下的那张票露在你和她中间。",
+      decision: "你要怎么回应她？",
+      prompt1Text: "把旧船票递给她。",
+      prompt1Label: { zh: "递票" },
+      prompt1Icon: "zap",
+      prompt1Color: "green",
+      prompt2Text: "问她昨晚的演出情况。",
+      prompt2Label: { zh: "追问" },
+      prompt2Icon: "lightbulb",
+      prompt2Color: "purple",
+      prompt3Text: "打听百乐门的其他人。",
+      prompt3Label: { zh: "打听" },
+      prompt3Icon: "eye",
+      prompt3Color: "blue",
+      prompt4Text: "暂时离开后台。",
+      prompt4Label: { zh: "离开" },
+      prompt4Icon: "arrow-right",
+      prompt4Color: "amber",
+    };
+    for (const [key, value] of Object.entries(guideItems)) {
+      await http(`/api/sessions/${sessionId}/plugin-data/guide/message/${key}`, {
+        method: "PUT",
+        body: JSON.stringify({ value }),
+      });
+    }
+    await http(`/api/sessions/${sessionId}/plugin-data/scene-stage/active-cast/current`, {
+      method: "PUT",
+      body: JSON.stringify({
+        value: {
+          speakers: [
+            {
+              id: "npc-shen-man",
+              name: "沈曼",
+              type: "npc",
+              description:
+                "百乐门的驻场歌手。她知道码头上往来的人，也记得周砚生最后一次登台时的样子。",
+              fields: { occupation: "百乐门舞女" },
+            },
+          ],
+        },
+      }),
+    });
+    await http(`/api/sessions/${sessionId}/plugin-data/scene-stage/dialogue/current`, {
+      method: "PUT",
+      body: JSON.stringify({
+        value: { schemaVersion: 1, turnId: "preview-turn", paragraphSpeakers: [{ characterId: "npc-shen-man", displayName: "沈曼" }, null] },
+      }),
+    });
+    console.log("剧情面板数据已预置");
+  }
   console.log(
     "写入 quests:",
     (
