@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 一键获取 3D 探索试玩包（UE5「西埠货场 v0.4.0」），下载并解压到固定位置：
  *
  *   玩家数据/3d/
@@ -21,8 +21,12 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
-const DEFAULT_URL =
+// 优先主仓库镜像，失败再回退到原始发布
+const MIRROR_URL =
+  "https://github.com/bricks0411/Misty-Port-Endless-Night/releases/download/3d-explore-v0.4.0/WestWharfYard-v0.4.0-Windows.zip";
+const ORIGIN_URL =
   "https://github.com/Hello-Kitty66/Misty-Port-Endless-Night/releases/download/west-wharf-yard-v0.4.0/WestWharfYard-v0.4.0-Windows.zip";
+const DEFAULT_URL = MIRROR_URL;
 const EXPECTED_SIZE = 471400051;
 const TARGET_DIR = resolve("玩家数据/3d");
 const ZIP_NAME = "WestWharfYard-v0.4.0-Windows.zip";
@@ -71,7 +75,13 @@ if (!force && existing === EXPECTED_SIZE) {
   console.log(`[1/3] 已存在完整 ZIP：${ZIP_PATH}（${existing} bytes）`);
 } else {
   console.log(`[1/3] 下载 ZIP（${(EXPECTED_SIZE / 1024 / 1024).toFixed(0)} MB）...`);
-  const status = curl(["-C", "-", "-o", ZIP_PATH, url]);
+  let status = 1;
+  const candidates = url === DEFAULT_URL ? [MIRROR_URL, ORIGIN_URL] : [url];
+  for (const candidate of candidates) {
+    status = curl(["-C", "-", "-o", ZIP_PATH, candidate]);
+    if (status === 0 && sizeOf(ZIP_PATH) === EXPECTED_SIZE) break;
+    console.log(`该地址未完成（${candidate}），尝试下一个…`);
+  }
   if (status !== 0 || sizeOf(ZIP_PATH) !== EXPECTED_SIZE) {
     console.error(
       `下载失败（curl exit=${status}，当前大小=${sizeOf(ZIP_PATH)}）。` +
@@ -96,12 +106,18 @@ if (extract.status !== 0) {
   process.exit(1);
 }
 
-const exe = resolve(
+const root = resolve(
   TARGET_DIR,
-  "西埠货场 v0.4.0 - Windows试玩版 - 2026-12-07/Wugang3D.exe",
+  "西埠货场 v0.4.0 - Windows试玩版 - 2026-12-07",
 );
+const exe = resolve(root, "Wugang3D/Binaries/Win64/Wugang3D.exe");
+if (!existsSync(exe)) {
+  console.error(`\n解压完成，但没找到真正的游戏 exe：${exe}\n请检查 ${TARGET_DIR} 下的目录名。`);
+  process.exit(1);
+}
 console.log(
-  existsSync(exe)
-    ? `\n完成。exe 位置：${exe}\n把玩家数据/config/explore3d.json 的 exe/resultFile 指向该目录即可。`
-    : `\n解压完成，但没在预期路径找到 Wugang3D.exe，请检查 ${TARGET_DIR} 下的目录名。`,
+  `\n完成。游戏 exe：${exe}\n` +
+    `配置 玩家数据/config/explore3d.json：\n` +
+    `  "exe": "玩家数据/3d/西埠货场 v0.4.0 - Windows试玩版 - 2026-12-07/Wugang3D/Binaries/Win64/Wugang3D.exe",\n` +
+    `  "resultFile": "玩家数据/3d/西埠货场 v0.4.0 - Windows试玩版 - 2026-12-07/Wugang3D/Saved/Investigation/WestWharf.json"`,
 );
