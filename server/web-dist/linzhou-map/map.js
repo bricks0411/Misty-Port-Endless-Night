@@ -109,6 +109,7 @@ let objectiveEl;
 let questCard;
 let storyPanel;
 let toolbarResize;
+let stageResize;
 let field;
 let fieldId;
 let detailDialog;
@@ -164,17 +165,38 @@ function syncStageComposition() {
   const frameEl = stage.querySelector(".wg-frame");
   if (!frameEl) return;
   const stageRect = stage.getBoundingClientRect();
+  // 画面必须同时受舞台宽高约束：上方回顾卡展开会让舞台变矮，
+  // 只按 100dvh 算宽度会让画框溢出并被裁掉。
+  const fieldEl = frameEl.closest(".wg-field");
+  if (fieldEl) {
+    const fieldRect = fieldEl.getBoundingClientRect();
+    const availW = fieldEl.clientWidth;
+    // 同时受「舞台内可用高度」和「视口剩余高度」约束：
+    // 上方回顾卡展开后，舞台底边可能在视口之外，只按容器高度算会被裁掉。
+    const viewportRoom = window.innerHeight - fieldRect.top - 44;
+    const availH = Math.max(160, Math.min(fieldEl.clientHeight - 4, viewportRoom));
+    if (availW > 0) {
+      const width = Math.floor(Math.min(availW, availH * (1586 / 992)));
+      frameEl.style.width = width + "px";
+    }
+  }
   const frameRect = frameEl.getBoundingClientRect();
   if (questCard && frameRect.width > 0) {
     const left = Math.max(14, frameRect.left - stageRect.left + 10);
     questCard.style.left = Math.round(left) + "px";
   }
   if (storyPanel?.root && frameRect.width > 0) {
-    const panelWidth = storyPanel.root.offsetWidth || 0;
-    const idealRight =
-      stageRect.right - (frameRect.right + 24 + panelWidth);
-    storyPanel.root.style.right =
-      Math.max(14, Math.round(idealRight)) + "px";
+    // 右栏固定到视口：上方卡片展开/页面滚动时不会跟着掉出屏幕。
+    const toolsRect = toolbar?.getBoundingClientRect();
+    const top = Math.max(12, Math.round((toolsRect?.bottom ?? 60) + 10));
+    const panelWidth = storyPanel.root.offsetWidth || 368;
+    const right = Math.max(
+      16,
+      Math.round(window.innerWidth - (frameRect.right + 24 + panelWidth)),
+    );
+    storyPanel.root.style.top = top + "px";
+    storyPanel.root.style.right = right + "px";
+    storyPanel.root.style.bottom = "12px";
   }
 }
 
@@ -1030,6 +1052,9 @@ function paintStage() {
           },
         })
       : null;
+    if (field?.bar && field.bar.parentElement !== document.body) {
+      document.body.append(field.bar);
+    }
   }
   if (pendingDestination && current?.id === pendingDestination) {
     pendingDestination = undefined;
@@ -1232,6 +1257,7 @@ async function refresh() {
     paintStage();
     updateObjective();
     updateStoryPanel();
+    syncStageComposition();
   } catch {
     // A refresh failure leaves the last confirmed location visible.
   } finally {
@@ -1274,6 +1300,8 @@ function mount() {
   const oldNotice = toolbar?.querySelector("output")?.textContent;
   toolbarResize?.disconnect();
   toolbarResize = undefined;
+  stageResize?.disconnect();
+  stageResize = undefined;
   toolbar?.remove();
   questCard?.remove();
   questCard = undefined;
@@ -1321,6 +1349,9 @@ function mount() {
     toolbarResize?.disconnect();
     toolbarResize = new ResizeObserver(() => syncToolbarMetrics());
     toolbarResize.observe(toolbar);
+    stageResize?.disconnect();
+    stageResize = new ResizeObserver(() => syncStageComposition());
+    stageResize.observe(stage);
   }
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => syncToolbarMetrics()).catch(() => {});
@@ -1353,6 +1384,25 @@ function mount() {
 
 window.addEventListener("resize", () => syncToolbarMetrics());
 window.addEventListener("resize", () => syncStageComposition());
+let compositionFrame = 0;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (compositionFrame) return;
+    compositionFrame = requestAnimationFrame(() => {
+      compositionFrame = 0;
+      syncStageComposition();
+    });
+  },
+  { passive: true },
+);
+// 上方「离线回顾」卡片是 <details>，展开会改变舞台的视口位置，
+// 但舞台自身尺寸可能不变，所以监听 toggle + body 尺寸变化后重算构图。
+document.addEventListener(
+  "toggle",
+  () => syncStageComposition(),
+  true,
+);
 const observer = new MutationObserver(mount);
 observer.observe(document.querySelector("#root"), {
   childList: true,

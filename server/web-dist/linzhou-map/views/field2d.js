@@ -1,4 +1,4 @@
-/**
+﻿/**
  * `field2d` 视图 —— 现有 2.5D Canvas 走场景的适配层。
  *
  * 它只是把 `mountField()` 包成"视图工厂"契约的形状，行为与整改前完全一致。
@@ -23,6 +23,8 @@ export function createField2dView({ host, sceneId, descriptor, assetUrl, options
   if (!view) return null;
   return {
     kind: "field2d",
+    bar: view.bar,
+    activateNearest: view.activateNearest,
     destroy() {
       view.destroy();
     },

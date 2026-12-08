@@ -1355,3 +1355,38 @@ html.wg-immersive [data-testid="left-panel"],
   }
   .wg-composer-input { min-height: 2.2rem; }
 }
+
+/* ── 视口固定：底部操作条与右栏，不再随舞台下移 ─────────────────── */
+.wg-story {
+  position: fixed;
+}
+.wg-field-bar {
+  position: fixed;
+  left: 0.9rem;
+  bottom: 0.7rem;
+  z-index: 56;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  background: linear-gradient(180deg, #1b140dee, #120d09f2);
+  border: 1px solid #4a3a23;
+  border-radius: 3px;
+  box-shadow: 0 6px 18px #000000a0;
+  pointer-events: auto;
+}
+.wg-field-bar .wg-field-actions button {
+  pointer-events: auto;
+}
+@media (max-width: 640px) {
+  .wg-field-bar {
+    display: none;
+  }
+}
+
+/* 画框宽度由 JS 按可用宽高计算（上方卡片展开时按高度收缩） */
+.wg-field .wg-frame {
+  max-width: 100%;
+}
+/* 画面上缘对齐舞台可用区顶部（配合 JS 计算宽度，避免居中后溢出） */
+.wg-field {
+  align-content: start;
+}

@@ -39,6 +39,7 @@ const PRESET = argOf("--preset", "");
 const KEEP_SETUP = args.includes("--keep-setup");
 const NO_STORY = args.includes("--no-story");
 const SUBMIT = argOf("--submit", "");
+const INJECT_TOP = Number(argOf("--inject-top", "0"));
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -243,6 +244,27 @@ async function screenshot(url, outPath, cookies) {
     }
   }
 
+  if (INJECT_TOP > 0) {
+    await send("Runtime.enable", {}, sessionId);
+    await send(
+      "Runtime.evaluate",
+      {
+        expression: `(() => {
+          const root = document.querySelector("#root");
+          const spacer = document.createElement("div");
+          spacer.style.height = ${INJECT_TOP} + "px";
+          spacer.style.flex = "none";
+          root.prepend(spacer);
+          return true;
+        })()`,
+        returnByValue: true,
+      },
+      sessionId,
+    );
+    console.log("已注入顶部占位:", INJECT_TOP + "px");
+    await sleep(2500);
+  }
+
   if (SUBMIT) {
     await send("Runtime.enable", {}, sessionId);
     const result = await send(
@@ -311,6 +333,7 @@ async function screenshot(url, outPath, cookies) {
           "    rightPanelDisplay: (() => { const e = document.querySelector('[data-testid=\"right-panel\"]'); return e ? getComputedStyle(e).display : null; })(),",
           "    hudButtons: [...document.querySelectorAll('[data-testid=\"stage-hud\"] button')].map((b) => ({ label: b.getAttribute('aria-label'), title: b.getAttribute('title'), text: b.textContent.trim().slice(0, 10) })),",
           "    stageIds: [...document.querySelectorAll('[data-testid]')].map((e) => e.getAttribute('data-testid')).slice(0, 60),",
+          "    fieldHtml: (() => { const f = document.querySelector('.wg-field'); return f ? f.innerHTML.slice(0, 600) : null; })(),",
           "    stageHtml: (() => { const s = document.querySelector('[data-testid=\"stage-view\"]'); return s ? s.innerHTML.slice(0, 2500) : null; })(),",
           "    buttonRects: toolbar ? [...toolbar.querySelectorAll('button')].map((b) => { const r = b.getBoundingClientRect(); return { text: b.textContent, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; }) : [],",
           "    dialogs: [...document.querySelectorAll('dialog')].map((d) => ({ cls: d.className, open: d.open, title: d.querySelector('h2') ? d.querySelector('h2').textContent : '' })),",

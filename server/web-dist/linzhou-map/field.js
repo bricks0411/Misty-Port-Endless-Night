@@ -256,7 +256,8 @@ export function mountField(host, sceneId, asset, options) {
   action.textContent = "E · 互动";
   controls.append(listButton, action);
   bar.append(hint, controls);
-  pane.append(frameEl, bar);
+  // 底栏不放在画布里：由 map.js 挂到 body 上做视口固定条
+  pane.append(frameEl);
   host.append(pane);
   host.classList.add("wg-playing-field");
 
@@ -442,9 +443,14 @@ export function mountField(host, sceneId, asset, options) {
   frame = requestAnimationFrame(paint);
 
   return {
+    bar,
+    activateNearest() {
+      activate(nearest());
+    },
     destroy() {
       cancelAnimationFrame(frame);
       pane.remove();
+      bar.remove();
       host.classList.remove("wg-playing-field");
     },
     /**
