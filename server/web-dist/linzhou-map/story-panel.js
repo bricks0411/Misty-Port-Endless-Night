@@ -55,9 +55,15 @@ export function createStoryPanel({ host, onChoose }) {
   const scroll = el("div", "wg-story-scroll");
   const body = el("div", "wg-story-body");
   const quote = el("blockquote", "wg-story-quote", "");
+  // 卡关提示：服务端“连续 N 回合没进展”后给出的可尝试方向。
+  const hints = el("section", "wg-story-hints");
+  const hintsTitle = el("p", "wg-story-hints-title", "卡住了？可以试试这些方向");
+  const hintList = el("div", "wg-story-hint-list");
+  hints.append(hintsTitle, hintList);
+  hints.hidden = true;
   const choices = el("ol", "wg-story-choices");
   const empty = el("p", "wg-story-empty", "这一回合还没有可读的记录。");
-  scroll.append(body, quote, choices, empty);
+  scroll.append(body, quote, hints, choices, empty);
 
   const foot = el("footer", "wg-story-foot");
   const rule = el("span", "wg-story-rule", "");
@@ -219,6 +225,24 @@ export function createStoryPanel({ host, onChoose }) {
     return true;
   }
 
+  function renderHints(items) {
+    hintList.replaceChildren();
+    const list = Array.isArray(items) ? items : [];
+    for (const item of list) {
+      const text = typeof item?.text === "string" ? item.text.trim() : "";
+      if (!text) continue;
+      const button = el("button", "wg-hint");
+      button.type = "button";
+      button.append(el("span", "wg-hint-mark", "✦"));
+      button.append(el("span", "wg-hint-text", text));
+      button.addEventListener("click", () => {
+        void send(text);
+      });
+      hintList.append(button);
+    }
+    hints.hidden = hintList.childElementCount === 0;
+  }
+
   function renderChoices(prompts) {
     choices.replaceChildren();
     for (const prompt of prompts) {
@@ -254,6 +278,7 @@ export function createStoryPanel({ host, onChoose }) {
       narrative: data?.narrative ?? "",
       speakers: data?.speakers ?? [],
       cast: (data?.cast ?? []).map((row) => row?.id ?? row?.name ?? ""),
+      hints: (data?.hints ?? []).map((item) => item?.text ?? ""),
       guide: guide
         ? [
             guide.__turnId ?? "",
@@ -296,6 +321,7 @@ export function createStoryPanel({ host, onChoose }) {
     const decision = typeof guide?.decision === "string" ? guide.decision.trim() : "";
     quote.textContent = decision ? `“${decision}”` : "";
     quote.hidden = !decision;
+    renderHints(data?.hints);
     renderChoices(prompts);
     choices.hidden = prompts.length === 0;
     empty.hidden = hasAnything;

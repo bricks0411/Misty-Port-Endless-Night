@@ -29,6 +29,7 @@ const sceneState = {
   cast: [],
   guide: null,
   explore: null,
+  hints: [],
   mode: null, // "explore" = 探索模式（无选项） / "story" = 剧情模式 / null = 未选择
 };
 
@@ -48,6 +49,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   showKeys: true,      // 舞台左下角的键位提示条
   showChoices: true,   // 右栏每轮的剧情/提示选项
   showStory: true,     // 右侧「现场记录」面板
+  showHints: true,     // 卡关提示（连续多回合没进展时出现）
   showAppPanel: false, // 显示应用自带的状态侧栏（世界/角色/时间线）
   immersive: true,     // 沉浸模式：舞台视图下隐藏应用侧栏，构图更接近单屏游戏
 });
@@ -113,6 +115,7 @@ function applySettings() {
       "wg-hide-choices",
       !mapSettings.showChoices || sceneState.mode === "explore",
     );
+    storyPanel.root.classList.toggle("wg-hide-hints", !mapSettings.showHints);
   }
   document.documentElement.classList.toggle(
     "wg-show-app-panel",
@@ -448,6 +451,7 @@ function updateStoryPanel() {
     speakers: sceneState.speakers,
     cast: sceneState.cast,
     guide: sceneState.guide,
+    hints: sceneState.hints,
   });
 }
 
@@ -1842,6 +1846,13 @@ async function refresh() {
       ? dialogue.paragraphSpeakers
       : [];
     sceneState.explore = await readExploreStatus(session).catch(() => null);
+    const guidance = await fetch(
+      "/api/sessions/" + encodeURIComponent(session) + "/investigation-guidance",
+      { cache: "no-store" },
+    )
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+    sceneState.hints = Array.isArray(guidance?.choices) ? guidance.choices : [];
     if (!modeResolved) {
       const info = await readMapMode(session).catch(() => null);
       if (info?.mode) applyMapMode(info.mode);

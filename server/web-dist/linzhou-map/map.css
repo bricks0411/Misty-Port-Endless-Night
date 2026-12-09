@@ -1505,3 +1505,51 @@ html.wg-generating [data-testid="game-composer"] button[aria-label="Send"] {
   opacity: 0.45 !important;
   pointer-events: none !important;
 }
+/* 卡关提示（服务端连续 N 回合无进展后给出） */
+.wg-story-hints {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0.55rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px dashed #7a5c2e;
+  background: #1e160ef2;
+}
+.wg-story-hints[hidden] {
+  display: none;
+}
+.wg-story-hints-title {
+  margin: 0;
+  color: #d9b878;
+  font-family: var(--wg-sans);
+  font-size: calc(0.72rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.1em;
+}
+.wg-story-hint-list {
+  display: grid;
+  gap: 0.35rem;
+}
+.wg-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  color: var(--wg-parchment);
+  background: #21170f;
+  border: 1px solid #4a3a23;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.wg-hint:hover {
+  border-color: var(--wg-gold);
+}
+.wg-hint-mark {
+  color: var(--wg-gold);
+}
+.wg-hint-text {
+  font-size: calc(0.8rem * var(--wg-ui-scale, 1));
+  line-height: 1.55;
+}
+.wg-story.wg-hide-hints .wg-story-hints {
+  display: none !important;
+}

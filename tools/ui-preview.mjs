@@ -48,6 +48,7 @@ const MOCK_GAP = args.includes("--mock-gap");
 const MOCK_DIRECT = args.includes("--mock-direct");
 const MOCK_HIDDEN = args.includes("--mock-hidden");
 const MOCK_STATE = args.includes("--mock-state");
+const MOCK_HINTS = args.includes("--mock-hints");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -379,6 +380,38 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_HINTS) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const realFetch = window.fetch;
+          window.fetch = async (url, init) => {
+            if (String(url).includes('/investigation-guidance')) {
+              return new Response(JSON.stringify({ choices: [
+                { id: 'mock:1', text: '去问问阿鬼关于蜡印的事。' },
+                { id: 'mock:2', text: '再回仓库检查那扇侧门。' },
+              ] }), { status: 200, headers: { 'content-type': 'application/json' } });
+            }
+            return realFetch(url, init);
+          };
+          await new Promise((r) => setTimeout(r, 4200));
+          const section = document.querySelector('.wg-story-hints');
+          return {
+            hidden: section ? section.hidden : null,
+            count: document.querySelectorAll('.wg-hint').length,
+            text: (section?.textContent ?? '').trim().slice(0, 120),
+          };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("卡关提示测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_STATE) {
