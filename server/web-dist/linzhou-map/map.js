@@ -1607,7 +1607,7 @@ function mount() {
   const settingsButton = button("设置", openSettings);
   settingsButton.title = "字号、画面填充、提示与行走速度";
   settingsButton.className = "wg-tool-secondary";
-  const appPanelButton = button("侧栏", () => {
+  const appPanelButton = button("世界", () => {
     mapSettings.showAppPanel = !mapSettings.showAppPanel;
     saveSettings();
     applySettings();
@@ -1616,7 +1616,7 @@ function mount() {
       mapSettings.showAppPanel ? "已显示应用侧栏。" : "已收起应用侧栏。",
     );
   });
-  appPanelButton.title = "显示/隐藏应用自带的状态侧栏（世界、角色、时间线）";
+  appPanelButton.title = "显示/隐藏应用自带的世界、角色、世界时间、时间规则、立绘侧栏";
   toolbar.append(
     mapButton,
     helpButton,
