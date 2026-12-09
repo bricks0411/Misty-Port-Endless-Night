@@ -51,6 +51,7 @@ const MOCK_STATE = args.includes("--mock-state");
 const MOCK_HINTS = args.includes("--mock-hints");
 const MOCK_STUCK = args.includes("--mock-stuck");
 const MOCK_STAGE_STUCK = args.includes("--mock-stage-stuck");
+const MOCK_KEYCAPTURE = args.includes("--mock-keycapture");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -585,44 +586,6 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("隐藏键测试:", JSON.stringify(run.result?.value));
-  }
-
-  if (MOCK_DIRECT) {
-    await send("Runtime.enable", {}, sessionId);
-    const run = await send(
-      "Runtime.evaluate",
-      {
-        expression: `(async () => {
-          const calls = [];
-          const realFetch = window.fetch;
-          window.fetch = async (url, init) => {
-            if (String(url).includes('/api/actions')) {
-              calls.push(JSON.parse(init.body));
-              return new Response('data: {"type":"execution.completed","payload":{}}\\n\\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
-            }
-            return realFetch(url, init);
-          };
-          const composer = document.querySelector('.wg-composer-input');
-          const sendButton = document.querySelector('.wg-composer-send');
-          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
-          setter.call(composer, '直接提交的测试行动');
-          composer.dispatchEvent(new Event('input', { bubbles: true }));
-          sendButton.click();
-          await new Promise((r) => setTimeout(r, 8200));
-          return {
-            calls,
-            composerValue: composer.value,
-            notice: document.querySelector('.wg-map-tools output')?.textContent ?? '',
-            pending: document.querySelector('.wg-story')?.dataset.pending ?? null,
-
-          };
-        })()`,
-        returnByValue: true,
-        awaitPromise: true,
-      },
-      sessionId,
-    );
-    console.log("直发测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_GAP) {

@@ -140,6 +140,42 @@ let pendingSawBusy = false;
 // idle = 等待玩家输入（两侧发送键都可点）；generating = 内核生成剧情（两侧都置灰）。
 // 1→2：玩家在任意一侧按下发送；2→1：服务端 SSE 的 execution.completed / *.failed。
 const composerState = { state: "idle", reason: "" };
+
+// 应用把模型 Key 存在浏览器里，通过 X-Provider-Keys 等请求头随请求携带，
+// 服务端不保存 Key。我们的直发兜底必须原样带上这些头，否则会报"缺 Key"。
+const capturedAuthHeaders = Object.create(null);
+const AUTH_HEADER_NAMES = [
+  "X-Provider-Keys",
+  "X-Slot-Overrides",
+  "X-Plugin-User-Settings",
+];
+{
+  const originalFetch = window.fetch.bind(window);
+  window.fetch = function patchedFetch(input, init) {
+    try {
+      const headers = init?.headers;
+      if (headers) {
+        for (const name of AUTH_HEADER_NAMES) {
+          let value;
+          if (typeof Headers !== "undefined" && headers instanceof Headers) {
+            value = headers.get(name);
+          } else {
+            value =
+              headers[name] ??
+              headers[name.toLowerCase()] ??
+              headers[name.toUpperCase()];
+          }
+          if (typeof value === "string" && value) {
+            capturedAuthHeaders[name] = value;
+          }
+        }
+      }
+    } catch {
+      // 头解析失败不影响请求本身
+    }
+    return originalFetch(input, init);
+  };
+}
 let composerEvents;
 let composerBusyTicks = 0;
 let composerIdleTicks = 0;
@@ -787,7 +823,10 @@ async function postActionDirect(sessionId, text) {
   try {
     const response = await fetch("/api/actions", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        ...capturedAuthHeaders,
+      },
       body: JSON.stringify({
         requestId: crypto.randomUUID(),
         type: "send_message",
@@ -872,6 +911,11 @@ async function submitAction(text) {
     input = findInput();
   }
   if (!input || input.disabled || input.readOnly) {
+    if (!hasAuthHeaders) {
+      updateNotice("应用对话栏还没出来，请稍等再点一次发送。");
+      setComposerState("idle", "no-input");
+      return false;
+    }
     updateNotice("应用对话栏未出现，改为直接提交行动…");
     const sent = await postActionDirect(sessionId, text);
     if (!sent) setComposerState("idle", "send-failed");
@@ -955,6 +999,11 @@ async function submitAction(text) {
     await new Promise((resolve) => setTimeout(resolve, 80));
   }
   if (!send) {
+    if (!hasAuthHeaders) {
+      updateNotice("应用发送键暂时不可用，请稍等再点一次发送。");
+      setComposerState("idle", "no-send");
+      return false;
+    }
     updateNotice("应用发送键不可用，改为直接提交行动…");
     return postActionDirect(sessionId, text);
   }
