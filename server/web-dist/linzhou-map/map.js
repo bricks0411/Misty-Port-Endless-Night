@@ -633,12 +633,9 @@ async function submitAction(text) {
   const findInput = () =>
     document.querySelector('[data-testid="stage-decision-input"]');
   let input = findInput();
-  if (!input) {
-    updateNotice("对话栏还没就绪，请等本回合结束后再试。");
-    return false;
-  }
-  // 应用在回合执行中会禁用输入框；最多等 8 秒让它重新可用。
-  const deadline = Date.now() + 8000;
+  // 回合收尾时应用会短暂卸载再重建输入框；此时点击发送不能立刻判失败，
+  // 要等它出现/重新可用（最多 20 秒），否则会出现"按钮已高亮但说未就绪"。
+  const deadline = Date.now() + 20000;
   while (
     (!input || input.disabled || input.readOnly || !input.isConnected) &&
     Date.now() < deadline
@@ -647,7 +644,7 @@ async function submitAction(text) {
     input = findInput();
   }
   if (!input || input.disabled || input.readOnly) {
-    updateNotice("请先读完当前对白或等本回合结束，再从地图操作。");
+    updateNotice("对话栏还没就绪（已等 20 秒），请稍后再试。");
     return false;
   }
   // 写值：优先模拟真实输入。应用的输入框是 React 受控组件，

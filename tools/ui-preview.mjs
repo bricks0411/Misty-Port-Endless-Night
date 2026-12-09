@@ -44,6 +44,7 @@ const SETTLE = Number(argOf("--settle", "0"));
 const SETTINGS_JSON = argOf("--settings", "");
 const MOCK_SUBMIT = argOf("--mock-submit", "");
 const MOCK_CHOICE = args.includes("--mock-choice");
+const MOCK_GAP = args.includes("--mock-gap");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -375,6 +376,49 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_GAP) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          window.__clicks = 0;
+          const composer = document.querySelector('.wg-composer-input');
+          const sendButton = document.querySelector('.wg-composer-send');
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+          setter.call(composer, '输入框短暂消失时提交');
+          composer.dispatchEvent(new Event('input', { bubbles: true }));
+          sendButton.click();
+          // 模拟应用卸载输入框 1.6 秒后再重建
+          setTimeout(() => {
+            const input = document.createElement('textarea');
+            input.setAttribute('data-testid', 'stage-decision-input');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = '发送';
+            button.addEventListener('click', () => {
+              window.__clicks += 1;
+              const setter2 = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+              setter2.call(input, '');
+            });
+            stage.append(input, button);
+          }, 1600);
+          await new Promise((r) => setTimeout(r, 4200));
+          return {
+            clicks: window.__clicks,
+            composerValue: composer.value,
+            notice: document.querySelector('.wg-map-tools output')?.textContent ?? '',
+          };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("间隙测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_CHOICE) {
