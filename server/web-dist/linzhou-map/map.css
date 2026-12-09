@@ -1425,3 +1425,26 @@ html.wg-immersive [data-testid="left-panel"],
 .wg-story.wg-hide-choices .wg-story-choices {
   display: none !important;
 }
+/* 发送后的等待反馈：应用生成需要时间，避免玩家误以为没发出去 */
+.wg-story-pending {
+  margin: 0.1rem 0 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #5a4526;
+  border-radius: 2px;
+  background: #241a10dd;
+  color: #e2c78f;
+  font-family: var(--wg-sans);
+  font-size: calc(0.76rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.wg-story-pending[hidden] {
+  display: none;
+}
+.wg-story[data-pending="1"] .wg-choice {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.wg-story[data-pending="1"] .wg-composer-send:disabled {
+  opacity: 0.6;
+}

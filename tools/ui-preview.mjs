@@ -355,6 +355,14 @@ async function screenshot(url, outPath, cookies) {
           };
           round(1);
           const first = await submit('第一轮测试行动');
+          // 模拟应用回应：更新 guide 的 __turnId，触发面板解除等待态
+          const sid = new URLSearchParams(location.search).get('sid');
+          await fetch('/api/sessions/' + encodeURIComponent(sid) + '/plugin-data/guide/message/__turnId', {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ value: 'mock-turn-2' }),
+          });
+          await new Promise((r) => setTimeout(r, 2600));
           round(2);
           const second = await submit('第二轮测试行动');
           return { first, second };

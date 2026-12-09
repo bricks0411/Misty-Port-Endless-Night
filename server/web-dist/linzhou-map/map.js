@@ -46,6 +46,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   showHotspots: true,  // 靠近时高亮可互动点
   showKeys: true,      // 舞台左下角的键位提示条
   showChoices: true,   // 右栏每轮的剧情/提示选项
+  showStory: true,     // 右侧「现场记录」面板
   immersive: true,     // 沉浸模式：舞台视图下隐藏应用侧栏，构图更接近单屏游戏
 });
 let mapSettings = loadSettings();
@@ -105,10 +106,10 @@ function applySettings() {
 
   // 新增的提示类 UI 严格跟随设置：键位条、右栏提示选项都可以单独关掉。
   field?.bar?.classList.toggle("wg-hide-bar", !mapSettings.showKeys);
-  storyPanel?.root?.classList.toggle(
-    "wg-hide-choices",
-    !mapSettings.showChoices,
-  );
+  if (storyPanel?.root) {
+    storyPanel.root.hidden = !mapSettings.showStory;
+    storyPanel.root.classList.toggle("wg-hide-choices", !mapSettings.showChoices);
+  }
 
   updateObjective();
 }
@@ -1605,6 +1606,27 @@ function mount() {
   questCard.append(questKicker, questList);
   stage.append(questCard);
   // 工具栏换行/字体加载后高度会变，用 ResizeObserver 重新计算画面让位。
+  // 应用自带的「切换故事侧栏」按钮在舞台模式下原本被我们的沉浸样式挡住；
+  // 劫持它的点击，改为开关我们的「现场记录」面板，避免"点了没反应"。
+  for (const toggle of document.querySelectorAll(
+    'button[aria-label="切换故事侧栏"], button[aria-label="Toggle story sidebar"]',
+  )) {
+    if (toggle.dataset.wgStoryToggle === "1") continue;
+    toggle.dataset.wgStoryToggle = "1";
+    toggle.addEventListener(
+      "click",
+      (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        mapSettings.showStory = !mapSettings.showStory;
+        saveSettings();
+        applySettings();
+        syncStageComposition();
+        updateNotice(mapSettings.showStory ? "已打开现场记录。" : "已收起现场记录。");
+      },
+      true,
+    );
+  }
   if (typeof ResizeObserver === "function") {
     toolbarResize?.disconnect();
     toolbarResize = new ResizeObserver(() => syncToolbarMetrics());

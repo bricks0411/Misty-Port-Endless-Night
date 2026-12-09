@@ -66,6 +66,10 @@ export function createStoryPanel({ host, onChoose }) {
 
   // 玩家自己的输入条：应用自带的 textarea 被隐藏，但它仍在 DOM 里，
   // onChoose 会通过 submitAction() 把这句话写进去并点发送。
+  // 发送后的即时反馈：应用生成需要时间，否则玩家会以为没发出去。
+  const pendingNotice = el("p", "wg-story-pending", "");
+  pendingNotice.hidden = true;
+
   const composer = el("form", "wg-composer");
   const composerInput = el("textarea", "wg-composer-input");
   composerInput.rows = 2;
@@ -74,17 +78,42 @@ export function createStoryPanel({ host, onChoose }) {
   const composerSend = el("button", "wg-composer-send", "发送");
   composerSend.type = "submit";
   composer.append(composerInput, composerSend);
+  let pendingTimer = 0;
+  let pendingSignature = "";
+  function setPending(text) {
+    pendingSignature = lastSignature;
+    pendingNotice.textContent = `已发送：${text.slice(0, 24)} · 等待回应…`;
+    pendingNotice.hidden = false;
+    root.dataset.pending = "1";
+    composerSend.disabled = true;
+    window.clearTimeout(pendingTimer);
+    pendingTimer = window.setTimeout(clearPending, 180000);
+  }
+  function clearPending() {
+    window.clearTimeout(pendingTimer);
+    pendingTimer = 0;
+    pendingNotice.hidden = true;
+    delete root.dataset.pending;
+    composerSend.disabled = false;
+  }
+
   composer.addEventListener("submit", async (event) => {
     event.preventDefault();
     const text = composerInput.value.trim();
     if (!text) return;
     composerSend.disabled = true;
+    let ok = false;
     try {
-      const ok = await onChoose(text);
-      if (ok !== false) composerInput.value = "";
-    } finally {
-      composerSend.disabled = false;
+      ok = await onChoose(text);
+    } catch {
+      ok = false;
     }
+    if (ok === false) {
+      composerSend.disabled = false;
+      return;
+    }
+    composerInput.value = "";
+    setPending(text);
   });
   composerInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -96,7 +125,7 @@ export function createStoryPanel({ host, onChoose }) {
     }
   });
 
-  root.append(head, cast, scroll, foot, composer);
+  root.append(head, cast, scroll, foot, pendingNotice, composer);
   host.append(root);
 
   let lastGuideTurn = "";
@@ -192,6 +221,8 @@ export function createStoryPanel({ host, onChoose }) {
         : null,
     });
     if (signature === lastSignature) return;
+    // 有新的内容（新回合的叙述/选项）就说明应用已经回应，解除等待态。
+    if (root.dataset.pending && signature !== pendingSignature) clearPending();
     lastSignature = signature;
     const guideTurn = typeof guide?.__turnId === "string" ? guide.__turnId : "";
     const prompts = [];
@@ -214,9 +245,6 @@ export function createStoryPanel({ host, onChoose }) {
           : "";
     const hasAnything =
       Boolean(narrative.trim()) || prompts.length > 0 || Boolean(data?.cast?.length);
-    root.hidden = !hasAnything;
-    if (!hasAnything) return;
-
     const sceneName = typeof data?.scene === "string" ? data.scene : "";
     title.textContent = sceneName || "现场";
     renderCast(data?.cast);
@@ -228,10 +256,12 @@ export function createStoryPanel({ host, onChoose }) {
     renderChoices(prompts);
     choices.hidden = prompts.length === 0;
     empty.hidden = hasAnything;
+    empty.textContent = "这一回合还没有可读的记录，写完行动后等待回应。";
     if (guideTurn) lastGuideTurn = guideTurn;
   }
 
   function destroy() {
+    window.clearTimeout(pendingTimer);
     root.remove();
   }
 
