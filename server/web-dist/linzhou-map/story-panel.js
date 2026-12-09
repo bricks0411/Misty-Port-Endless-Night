@@ -79,19 +79,33 @@ export function createStoryPanel({ host, onChoose }) {
   composerSend.type = "submit";
   composer.append(composerInput, composerSend);
   let pendingTimer = 0;
+  let pendingTick = 0;
   let pendingSignature = "";
+  let pendingStartedAt = 0;
+  let pendingLabel = "";
+  function renderPending() {
+    if (!root.dataset.pending) return;
+    const seconds = Math.max(0, Math.round((Date.now() - pendingStartedAt) / 1000));
+    pendingNotice.textContent = `已发送：${pendingLabel.slice(0, 24)} · 等待回应 ${seconds}s…`;
+  }
   function setPending(text) {
     pendingSignature = lastSignature;
-    pendingNotice.textContent = `已发送：${text.slice(0, 24)} · 等待回应…`;
+    pendingStartedAt = Date.now();
+    pendingLabel = text;
     pendingNotice.hidden = false;
     root.dataset.pending = "1";
     composerSend.disabled = true;
+    renderPending();
+    window.clearInterval(pendingTick);
+    pendingTick = window.setInterval(renderPending, 1000);
     window.clearTimeout(pendingTimer);
     pendingTimer = window.setTimeout(clearPending, 180000);
   }
   function clearPending() {
     window.clearTimeout(pendingTimer);
+    window.clearInterval(pendingTick);
     pendingTimer = 0;
+    pendingTick = 0;
     pendingNotice.hidden = true;
     delete root.dataset.pending;
     composerSend.disabled = false;
@@ -265,8 +279,23 @@ export function createStoryPanel({ host, onChoose }) {
 
   function destroy() {
     window.clearTimeout(pendingTimer);
+    window.clearInterval(pendingTick);
     root.remove();
   }
 
-  return { root, update, destroy, get turn() { return lastGuideTurn; } };
+  return {
+    root,
+    update,
+    destroy,
+    clearPending,
+    isPending() {
+      return root.dataset.pending === "1";
+    },
+    pendingSince() {
+      return pendingStartedAt;
+    },
+    get turn() {
+      return lastGuideTurn;
+    },
+  };
 }

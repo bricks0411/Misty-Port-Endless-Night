@@ -131,6 +131,7 @@ let exploreButton;
 const exploreApplied = new Set();
 let modeDialog;
 let modeResolved = false;
+let pendingSawBusy = false;
 let toolbarResize;
 let stageResize;
 let field;
@@ -1649,6 +1650,23 @@ async function refresh() {
       if (info?.mode) applyMapMode(info.mode);
       else openModeDialog();
       modeResolved = true;
+    }
+    if (storyPanel?.isPending()) {
+      const appInput = document.querySelector(
+        '[data-testid="stage-decision-input"]',
+      );
+      if (appInput?.disabled) pendingSawBusy = true;
+      const waited = Date.now() - storyPanel.pendingSince();
+      // 应用什么时候算"生成结束"：它自己的输入框重新可用。
+      // 看到过一次禁用（确实开始执行）后恢复，立刻解除等待；
+      // 没观察到禁用但等了 8 秒以上也按空闲处理。
+      if (appInput && !appInput.disabled && (pendingSawBusy || waited > 8000)) {
+        pendingSawBusy = false;
+        storyPanel.clearPending();
+        updateNotice("回应已完成，可以继续行动。");
+      }
+    } else {
+      pendingSawBusy = false;
     }
     paintStage();
     updateObjective();

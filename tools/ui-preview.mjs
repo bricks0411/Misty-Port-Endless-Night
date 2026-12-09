@@ -402,14 +402,12 @@ async function screenshot(url, outPath, cookies) {
           await new Promise((r) => setTimeout(r, 1400));
           const pendingAfterChoice = story.dataset.pending === '1';
           const pendingText = story.querySelector('.wg-story-pending')?.textContent ?? '';
-          const sid = new URLSearchParams(location.search).get('sid');
-          await fetch('/api/sessions/' + encodeURIComponent(sid) + '/plugin-data/guide/message/__turnId', {
-            method: 'PUT',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ value: 'mock-turn-choice' }),
-          });
+          // 模拟应用执行：输入框禁用一段时间后恢复可用（不更新 guide，测试就绪检测）
+          mockInput.disabled = true;
           await new Promise((r) => setTimeout(r, 2600));
-          const pendingAfterTurn = story.dataset.pending === '1';
+          mockInput.disabled = false;
+          await new Promise((r) => setTimeout(r, 4000));
+          const pendingAfterReady = story.dataset.pending === '1';
           const composer = document.querySelector('.wg-composer-input');
           const sendButton = document.querySelector('.wg-composer-send');
           const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
@@ -417,7 +415,7 @@ async function screenshot(url, outPath, cookies) {
           composer.dispatchEvent(new Event('input', { bubbles: true }));
           sendButton.click();
           await new Promise((r) => setTimeout(r, 1200));
-          return { pendingAfterChoice, pendingText, pendingAfterTurn, composerValue: composer.value };
+          return { pendingAfterChoice, pendingText, pendingAfterReady, composerValue: composer.value };
         })()`,
         returnByValue: true,
         awaitPromise: true,
