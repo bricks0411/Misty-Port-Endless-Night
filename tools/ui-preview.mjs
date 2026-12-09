@@ -505,6 +505,16 @@ try {
   const sessionId = created.id;
   console.log("临时会话:", sessionId);
 
+  // 新存档要先选模式（explore/story）；预览默认写成剧情模式，避免弹选择框。
+  const MODE = argOf("--mode", "story");
+  if (MODE !== "none") {
+    await http(`/api/sessions/${sessionId}/map-mode`, {
+      method: "PUT",
+      body: JSON.stringify({ mode: MODE }),
+    });
+    console.log("模式:", MODE);
+  }
+
   // 让临时会话直接进入 playing（否则 UI 停在"准备中/开始冒险"遮罩上，
   // 看不到舞台）。只改这一条我们刚创建的记录，并带上完整的 setup 状态。
   const setupDone = {

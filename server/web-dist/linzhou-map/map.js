@@ -29,6 +29,7 @@ const sceneState = {
   cast: [],
   guide: null,
   explore: null,
+  mode: null, // "explore" = 探索模式（无选项） / "story" = 剧情模式 / null = 未选择
 };
 
 // ── 玩家可调设置（存在浏览器本地，进设置面板改）─────────────────────
@@ -108,7 +109,10 @@ function applySettings() {
   field?.bar?.classList.toggle("wg-hide-bar", !mapSettings.showKeys);
   if (storyPanel?.root) {
     storyPanel.root.hidden = !mapSettings.showStory;
-    storyPanel.root.classList.toggle("wg-hide-choices", !mapSettings.showChoices);
+    storyPanel.root.classList.toggle(
+      "wg-hide-choices",
+      !mapSettings.showChoices || sceneState.mode === "explore",
+    );
   }
   document.documentElement.classList.toggle(
     "wg-show-app-panel",
@@ -125,6 +129,8 @@ let questCard;
 let storyPanel;
 let exploreButton;
 const exploreApplied = new Set();
+let modeDialog;
+let modeResolved = false;
 let toolbarResize;
 let stageResize;
 let field;
@@ -557,8 +563,17 @@ function openSettings() {
   heading.className = "wg-settings-note";
   heading.textContent = "设置只保存在这台设备的浏览器里，可以随时改回来。";
 
+  const modeNote = document.createElement("p");
+  modeNote.className = "wg-settings-note";
+  modeNote.textContent =
+    sceneState.mode === "explore"
+      ? "本存档：探索模式（无剧情选项，只能自由输入）· 选定后不可修改"
+      : sceneState.mode === "story"
+        ? "本存档：剧情模式（保留选项 + 自由输入）· 选定后不可修改"
+        : "本存档尚未选择模式。";
   body.append(
     heading,
+    modeNote,
     settingRow("界面字号", "工具栏与对话框整体缩放", range("uiScale", 80, 140, 5)),
     settingRow("互动点标签", "场景里人物/地点的名字大小", range("markerScale", 80, 150, 5)),
     settingRow("行走速度", "点击地面或方向键移动的快慢", range("walkSpeed", 60, 160, 10)),
@@ -1355,6 +1370,115 @@ async function openRecovery() {
   detailDialog.showModal();
 }
 
+/** 每存档的游玩模式：GET 返回 {mode: "explore"|"story"|null}。 */
+async function readMapMode(session) {
+  const response = await fetch(
+    "/api/sessions/" + encodeURIComponent(session) + "/map-mode",
+    { cache: "no-store" },
+  );
+  if (!response.ok) return null;
+  return response.json();
+}
+
+/** 选择模式；服务端只允许第一次写入，已选过会返回 409 与当前模式。 */
+async function chooseMapMode(session, mode) {
+  const response = await fetch(
+    "/api/sessions/" + encodeURIComponent(session) + "/map-mode",
+    {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ mode }),
+    },
+  );
+  const body = await response.json().catch(() => null);
+  if (!response.ok) return { error: body?.error?.message ?? body?.error ?? "选择失败", mode: body?.mode };
+  return body;
+}
+
+function applyMapMode(mode) {
+  if (mode !== "explore" && mode !== "story") return;
+  sceneState.mode = mode;
+  document.documentElement.classList.toggle("wg-mode-explore", mode === "explore");
+  applySettings();
+  updateNotice(
+    mode === "explore"
+      ? "本存档为探索模式：已关闭选项，可自由输入行动。"
+      : "本存档为剧情模式：保留选项与输入框。",
+  );
+}
+
+function openModeDialog() {
+  if (modeDialog) return;
+  const element = dialog("选择游玩模式");
+  element.querySelector("header button")?.remove();
+  element.addEventListener("cancel", (event) => event.preventDefault());
+  const body = document.createElement("div");
+  body.className = "wg-mode";
+  const lead = document.createElement("p");
+  lead.className = "wg-settings-note";
+  lead.textContent =
+    "每部存档只能选择一次，选定后不能修改；之后可以在设置里看到当前模式。";
+  body.append(lead);
+
+  const makeCard = (mode, title, desc, accent) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "wg-mode-card";
+    card.dataset.mode = mode;
+    card.style.setProperty("--wg-mode-accent", accent);
+    const name = document.createElement("strong");
+    name.className = "wg-mode-name";
+    name.textContent = title;
+    const text = document.createElement("span");
+    text.className = "wg-mode-desc";
+    text.textContent = desc;
+    card.append(name, text);
+    card.addEventListener("click", async () => {
+      card.disabled = true;
+      const result = await chooseMapMode(sceneState.session, mode).catch(() => null);
+      if (result?.mode) {
+        applyMapMode(result.mode);
+        element.close();
+        element.remove();
+        modeDialog = undefined;
+        modeResolved = true;
+        return;
+      }
+      // 409：已被选过（例如另一个标签页选过），读回当前模式并应用。
+      const info = await readMapMode(sceneState.session).catch(() => null);
+      if (info?.mode) {
+        applyMapMode(info.mode);
+        element.close();
+        element.remove();
+        modeDialog = undefined;
+        modeResolved = true;
+        return;
+      }
+      card.disabled = false;
+      updateNotice("模式选择没保存成功，请检查服务后重试。");
+    });
+    return card;
+  };
+
+  body.append(
+    makeCard(
+      "explore",
+      "探索模式",
+      "关闭剧情选项，只保留输入框。自由描述你的行动，适合自己摸索、试玩法。",
+      "#c8a25a",
+    ),
+    makeCard(
+      "story",
+      "剧情模式",
+      "保留每轮的剧情选项，同时也可以用输入框自由发挥。适合作者预设的体验路线。",
+      "#8fb7a0",
+    ),
+  );
+  element.append(body);
+  element.showModal();
+  modeDialog = element;
+}
+
 /** 3D 探索启动桥：状态（含是否有可用片段、是否运行中、退出结果）。 */
 async function readExploreStatus(session) {
   const response = await fetch(
@@ -1520,6 +1644,12 @@ async function refresh() {
       ? dialogue.paragraphSpeakers
       : [];
     sceneState.explore = await readExploreStatus(session).catch(() => null);
+    if (!modeResolved) {
+      const info = await readMapMode(session).catch(() => null);
+      if (info?.mode) applyMapMode(info.mode);
+      else openModeDialog();
+      modeResolved = true;
+    }
     paintStage();
     updateObjective();
     updateStoryPanel();
@@ -1555,6 +1685,11 @@ function mount() {
     exploreButton?.remove();
     exploreButton = undefined;
     exploreApplied.clear();
+    modeDialog?.remove();
+    modeDialog = undefined;
+    modeResolved = false;
+    sceneState.mode = null;
+    document.documentElement.classList.remove("wg-mode-explore");
     sceneState.session = session;
     sceneState.location = "";
     sceneState.completed = new Set();

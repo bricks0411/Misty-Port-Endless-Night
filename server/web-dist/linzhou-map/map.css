@@ -1453,3 +1453,44 @@ html.wg-show-app-panel [data-testid="right-panel"],
 html.wg-show-app-panel [data-testid="left-panel"] {
   display: flex !important;
 }
+/* 新存档的游玩模式选择 */
+.wg-mode {
+  display: grid;
+  gap: 0.8rem;
+  min-width: min(30rem, 76vw);
+}
+.wg-mode-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.95rem 1.1rem;
+  text-align: left;
+  color: var(--wg-parchment);
+  background:
+    linear-gradient(180deg, #1e1710f2, #130e09f6),
+    repeating-linear-gradient(120deg, #00000000 0 6px, #00000018 6px 7px);
+  border: 1px solid #4a3a23;
+  border-left: 3px solid var(--wg-mode-accent, var(--wg-gold));
+  border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.wg-mode-card:hover:not(:disabled) {
+  border-color: var(--wg-mode-accent, var(--wg-gold));
+  transform: translateY(-1px);
+}
+.wg-mode-card:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.wg-mode-name {
+  font-family: var(--wg-serif);
+  font-size: calc(1.05rem * var(--wg-ui-scale, 1));
+  letter-spacing: 0.12em;
+  color: var(--wg-mode-accent, var(--wg-gold));
+}
+.wg-mode-desc {
+  color: var(--wg-parchment-dim);
+  font-family: var(--wg-sans);
+  font-size: calc(0.8rem * var(--wg-ui-scale, 1));
+  line-height: 1.6;
+}

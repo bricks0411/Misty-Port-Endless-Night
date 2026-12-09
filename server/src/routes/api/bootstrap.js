@@ -67,6 +67,7 @@ import { sessionTurnRoutes } from "./session-turns.js";
 import { wugangMemoryRoutes } from "./wugang-memory.js";
 import { wugangRecapRoutes } from "./wugang-recap.js";
 import { explore3dRoutes } from "./explore3d.js";
+import { mapModeRoutes } from "./map-mode.js";
 import { setupRuntimeControlRoutes } from "./setup-runtime-control.js";
 import { subscribeRoutes } from "./subscribe.js";
 import { pluginDataRoutes } from "./plugin-data.js";
@@ -577,6 +578,7 @@ async function assembleApi(config, eventBus, owned) {
   app.route("/api/sessions", wugangMemoryRoutes);
   app.route("/api/sessions", wugangRecapRoutes);
   app.route("/api/sessions", explore3dRoutes);
+  app.route("/api/sessions", mapModeRoutes);
   app.route("/api/sessions", setupRuntimeControlRoutes);
   app.route("/api/sessions", sessionApprovalRoutes);
   app.route(
