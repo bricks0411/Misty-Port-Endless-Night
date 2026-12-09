@@ -1442,8 +1442,7 @@ html.wg-immersive [data-testid="left-panel"],
   display: none;
 }
 .wg-story[data-pending="1"] .wg-choice {
-  opacity: 0.45;
-  pointer-events: none;
+  opacity: 0.5;
 }
 .wg-story[data-pending="1"] .wg-composer-send:disabled {
   opacity: 0.6;
@@ -1495,15 +1494,15 @@ html.wg-show-app-panel [data-testid="left-panel"] {
   line-height: 1.6;
 }
 /* 文本/舞台共用的发送状态机：生成中两侧发送键一起置灰 */
+/* 只做视觉提示，绝不 pointer-events:none：
+   状态机万一残留，禁用点击会导致"点了没反应、也没有请求"的静默卡死。 */
 html.wg-generating .wg-composer-send,
 html.wg-generating .wg-choice {
-  opacity: 0.45 !important;
-  pointer-events: none !important;
+  opacity: 0.55 !important;
 }
 html.wg-generating [data-testid="game-composer"] button[aria-label="发送"],
 html.wg-generating [data-testid="game-composer"] button[aria-label="Send"] {
-  opacity: 0.45 !important;
-  pointer-events: none !important;
+  opacity: 0.55 !important;
 }
 /* 卡关提示（服务端连续 N 回合无进展后给出） */
 .wg-story-hints {

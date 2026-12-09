@@ -289,6 +289,11 @@ export class CDP {
     }
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
     const cdp = new CDP(ws, send, targetId, sessionId);
+    try {
+      await send("Target.activateTarget", { targetId });
+    } catch {
+      /* 旧版 Chrome 可能不支持 */
+    }
     cdp.onMessage = (fn) => listeners.add(fn);
     await cdp.call("Page.enable", {});
     await cdp.call("Runtime.enable", {});

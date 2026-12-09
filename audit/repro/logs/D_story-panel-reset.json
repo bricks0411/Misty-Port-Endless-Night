@@ -1,0 +1,137 @@
+{
+  "sid": "wugang-changye-1c2da030",
+  "injected": true,
+  "writeAt": 1796810707858,
+  "t0": {
+    "t0": 1796810705241,
+    "generating": true
+  },
+  "beforeWrite": {
+    "at": 1796810707857,
+    "generating": true,
+    "injectedViews": 2,
+    "injectedViewStates": [
+      "running",
+      "running"
+    ],
+    "resets": 0
+  },
+  "guideTurnValue": "d-repro-turn-1796810707858",
+  "writes": [
+    {
+      "path": "guide/message/__turnId",
+      "status": 200
+    },
+    {
+      "path": "guide/message/recap",
+      "status": 200
+    },
+    {
+      "path": "guide/message/prompt1Text",
+      "status": 200
+    }
+  ],
+  "page": {
+    "stageView": false,
+    "storyPanel": false,
+    "storyTitle": null,
+    "storyChoices": 0
+  },
+  "firstGuideFetchAt": null,
+  "firstResetAt": null,
+  "firstIdleMutationAt": null,
+  "injectedViewPolls": 6,
+  "resetCount": 0,
+  "timeline": [
+    {
+      "at": 1796810708138,
+      "generating": true,
+      "resets": 0,
+      "views": 2,
+      "choices": 0
+    },
+    {
+      "at": 1796810708666,
+      "generating": true,
+      "resets": 0,
+      "views": 2,
+      "choices": 0
+    },
+    {
+      "at": 1796810709198,
+      "generating": true,
+      "resets": 0,
+      "views": 3,
+      "choices": 0
+    },
+    {
+      "at": 1796810709726,
+      "generating": true,
+      "resets": 0,
+      "views": 3,
+      "choices": 0
+    },
+    {
+      "at": 1796810710255,
+      "generating": true,
+      "resets": 0,
+      "views": 3,
+      "choices": 0
+    },
+    {
+      "at": 1796810710782,
+      "generating": true,
+      "resets": 0,
+      "views": 4,
+      "choices": 0
+    },
+    {
+      "at": 1796810711307,
+      "generating": true,
+      "resets": 0,
+      "views": 4,
+      "choices": 0
+    },
+    {
+      "at": 1796810711835,
+      "generating": true,
+      "resets": 0,
+      "views": 4,
+      "choices": 0
+    },
+    {
+      "at": 1796810712366,
+      "generating": true,
+      "resets": 0,
+      "views": 5,
+      "choices": 0
+    },
+    {
+      "at": 1796810712896,
+      "generating": true,
+      "resets": 0,
+      "views": 5,
+      "choices": 0
+    },
+    {
+      "at": 1796810713422,
+      "generating": true,
+      "resets": 0,
+      "views": 6,
+      "choices": 0
+    },
+    {
+      "at": 1796810713940,
+      "generating": true,
+      "resets": 0,
+      "views": 6,
+      "choices": 0
+    }
+  ],
+  "verdict": {
+    "resetFiredWhileServerRunning": false,
+    "idleWhileServerRunning": false,
+    "delayFromWriteToResetMs": null,
+    "note": "/view 被注入冻结为 running；guide 写入是真实插件数据 API。reset 由 story-panel.js:303 无条件 dispatch 触发。"
+  }
+}

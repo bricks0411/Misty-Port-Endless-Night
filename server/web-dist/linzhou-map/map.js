@@ -942,6 +942,15 @@ async function postActionDirect(sessionId, text) {
 }
 async function submitAction(text) {
   setComposerState("generating", "stage-send");
+  // 已经捕获到应用鉴权头时，直接走 /api/actions：不依赖应用输入框/发送键，
+  // 避免舞台侧 DOM 被卸载或结构变化导致"点了发送但没请求"。
+  if (Object.keys(capturedAuthHeaders).length > 0) {
+    const sessionId = sceneState.session;
+    composerSendAt = Date.now();
+    const sent = await postActionDirect(sessionId, text);
+    if (!sent) setComposerState("idle", "send-failed");
+    return sent;
+  }
   const findInput = () =>
     document.querySelector('[data-testid="stage-decision-input"]');
   const sessionId = sceneState.session;

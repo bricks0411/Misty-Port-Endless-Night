@@ -430,6 +430,23 @@ clicks=1/2、mock-state generating→idle、卡关提示正常；p0-verify 88 pa
 验证：`--mock-pending-stale`（人为设置残留 pending）→ clicks=1、composer 清空、pending 清除；
 `--mock-submit` 两轮 clicks=1/2；p0-verify 88 passed。
 
+### 1.28 捕获到鉴权头后一律走直发（第 29 轮）
+
+反馈：按钮能点、等待提示很快消失、消息发不出去。
+
+原因：舞台侧应用 DOM 可能卸载/改变结构，我们在里面找"发送键"并点击并不可靠；
+点错或者点不到时，等待态立刻回退，所以提示一闪而过、消息没发出去。
+
+修法（最关键的一条）：
+
+- 只要已经捕获到应用的 `X-Provider-Keys` 等鉴权头，**发送一律走 `/api/actions` 直发**，
+  不再依赖应用输入框/发送键；
+- 第一轮仍走应用原生发送（同时顺带捕获鉴权头），之后全部直发；
+- 捕获不到鉴权头时才回退 DOM 路径。
+
+验证：`--mock-auth` 模拟应用请求携带 `X-Provider-Keys` → 点发送后直发请求
+calls=1、回放了 `test-keys-123`、输入框清空、提示"已发送"。
+
 ---
 
 ## 2. 怎么验证的

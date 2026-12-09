@@ -52,12 +52,31 @@ await cdp.addInitScript(`(() => {
 await cdp.navigate(`http://127.0.0.1:17836/session?sid=${encodeURIComponent(sid)}`, 7000);
 
 const page = await cdp.evaluate(`(() => ({
+  url: location.href,
   stageView: !!document.querySelector('[data-testid="stage-view"]'),
   storyPanel: !!document.querySelector(".wg-story"),
   storyTitle: document.querySelector(".wg-story-title")?.textContent ?? null,
   storyChoices: document.querySelectorAll(".wg-choice").length,
+  bodyHead: document.body.innerText.slice(0, 400),
+  viewTabs: [...document.querySelectorAll("button")].filter((b) => /^(文本|舞台)$/.test(b.textContent.trim())).map((b) => ({ text: b.textContent.trim(), pressed: b.getAttribute("aria-pressed") })),
 }))()`);
 console.log("页面:", JSON.stringify(page));
+if (!page.stageView) {
+  const switched = await cdp.evaluate(`(() => {
+    const buttons = [...document.querySelectorAll("button")];
+    const stage = buttons.find((b) => b.textContent.trim() === "舞台");
+    if (stage) { stage.click(); return "clicked"; }
+    return "not-found";
+  })()`);
+  console.log("切到舞台视图:", switched);
+  await sleep(2800);
+  Object.assign(page, await cdp.evaluate(`(() => ({
+    stageView: !!document.querySelector('[data-testid="stage-view"]'),
+    storyPanel: !!document.querySelector(".wg-story"),
+    storyTitle: document.querySelector(".wg-story-title")?.textContent ?? null,
+  }))()`));
+  console.log("切后页面:", JSON.stringify(page));
+}
 
 // 注入构造：/view 冻结 running，合成发送键置 generating
 const setup = await cdp.evaluate(`(async () => {
@@ -90,10 +109,24 @@ console.log("D 注入准备:", JSON.stringify(setup));
 // 置 generating（命中 map.js 全局 text-send 监听）
 const t0 = await cdp.evaluate(`(async () => {
   const t = Date.now();
+  window.__repro.resets.length = 0;
+  window.__repro.classMutations.length = 0;
+  window.__injectedViews.length = 0;
   window.__fakeSend.click();
   return { t0: t, generating: document.documentElement.classList.contains("wg-generating") };
 })()`);
 console.log("D 点击合成发送:", JSON.stringify(t0));
+
+// 先让 map.js 的 syncComposerFromServer 轮询几轮注入的 running（证明"服务端仍在执行"信号在起作用）
+await sleep(2600);
+const beforeWrite = await cdp.evaluate(`(() => ({
+  at: Date.now(),
+  generating: document.documentElement.classList.contains("wg-generating"),
+  injectedViews: window.__injectedViews.length,
+  injectedViewStates: window.__injectedViews.map((v) => v.state),
+  resets: window.__repro.resets.length,
+}))()`);
+console.log("D 写入前（已轮询 running）:", JSON.stringify(beforeWrite));
 
 // 回合"仍在执行"时，真实写入新的 guide 签名（模拟回合中途插件数据更新）
 const writeAt = Date.now();
@@ -126,14 +159,15 @@ for (let i = 0; i < 24; i += 1) {
   await sleep(250);
   samples.push(await sample());
 }
-const firstReset = samples.flatMap((s) => s.resets).sort((a, b) => a.at - b.at)[0] ?? null;
-const firstIdle = samples.flatMap((s) => s.classMutations).filter((m) => !m.generating).sort((a, b) => a.at - b.at)[0] ?? null;
+const firstReset = samples.flatMap((s) => s.resets).filter((r) => r.at >= t0.t0).sort((a, b) => a.at - b.at)[0] ?? null;
+const firstIdle = samples.flatMap((s) => s.classMutations).filter((m) => !m.generating && m.at >= t0.t0).sort((a, b) => a.at - b.at)[0] ?? null;
 const firstGuideFetch = samples.flatMap((s) => s.guideFetches).sort((a, b) => a.at - b.at)[0] ?? null;
 const summary = {
   sid,
   injected: true,
   writeAt,
   t0,
+  beforeWrite: beforeWrite ?? null,
   guideTurnValue: turnIdValue,
   writes,
   page,
