@@ -958,7 +958,7 @@ async function submitAction(text) {
   }
   if (!input || input.disabled || input.readOnly) {
     if (!hasAuthHeaders) {
-      updateNotice("应用对话栏还没出来，请稍等再点一次发送。");
+      updateNotice("应用发送栏还没就绪，请稍等再点一次；若一直不行，切到文本模式发一轮再切回来。");
       setComposerState("idle", "no-input");
       return false;
     }

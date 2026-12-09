@@ -1,16 +1,13 @@
 {
-  "sid": "wugang-changye-be19e859",
+  "sid": "wugang-changye-40d4fc96",
   "pageInfo": {
     "toStage": "already-stage",
     "stageView": true,
     "storyPanel": true,
     "storyComposerInput": true,
     "storyComposerSend": true,
-    "stageDecisionInput": {
-      "disabled": false,
-      "tag": "TEXTAREA"
-    },
-    "wgGenerating": true,
-    "bodyText": "雾港·长夜\n· 返回首页\n记忆回廊\n世界\n\n雾港·长夜 · 第 0 回合\n\n西埠三号仓\n文本\n舞台\n临州地图\n玩法\n设置\n世界\n已发送：第一轮测试行动\n主线 · 寻找周砚生\n☑\n把旧船票出示给沈曼\n☑\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n西埠三号仓\n沈\n沈曼\n百乐门舞女\n\n百乐门的驻场歌手。她知道码头上往来的人，也记得周砚生最后一次登台时的样子。\n\n沈曼沈曼把玫红耳坠收进镜台的小抽屉，抽屉推上去，声音很轻。她没再问第二遍，只是把身子侧了侧，让灯下的那张票露在你和她中间。\n\n“你要怎么回应她？”\n◆\n递票\n把旧船票递给她。\n◆\n追问\n问她昨晚的演出情况。\n◆\n打听\n打听百乐门的其他人。\n◆\n离开\n暂时离开后台。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n已发送：第一轮测试行动 · 等待回应 0s…\n\n发送\n❖\n❖\n❖\n❖\n发送\nWASD\n移动\n点击地面\n寻路\nE\n互动\nTab\n目标\nEsc\n菜单\n互动列表\nE · 互动\n进入 3D 探索（西埠货场）"
+    "stageDecisionInput": null,
+    "wgGenerating": false,
+    "bodyText": "雾港·长夜\n· 返回首页\n记忆回廊\n世界\n雾港·长夜\n第 0 回合\n文本\n舞台\n\n此回合未能完成\n\n没有填写 DeepSeek 的 API 密钥，请在模型设置中填写。\n查看详情\n\n剧情、插件、压缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
   }
 }

@@ -1,0 +1,27 @@
+{
+  "nonPrefix": "other-world-repro-123",
+  "c1": {
+    "url": "http://127.0.0.1:17836/session",
+    "bodyHead": "游戏设置\n\n临州 · 1937 年冬\n\n雾港·长夜\n\n一张去向不明的旧船票，把一宗失踪案引向雾里的码头。你将以记者的身份，循着目击者留下的线索，查清那晚发生了什么。\n\n开始调查\n继续调查",
+    "eventSources": [],
+    "viewFetches": [],
+    "eventsFetch": [],
+    "allFetches": [
+      "/api/config/info",
+      "/api/config/server-settings",
+      "/api/health",
+      "/api/presets",
+      "/api/plugins",
+      "/api/worlds",
+      "/api/llm-config",
+      "/api/sessions/other-world-repro-123"
+    ]
+  },
+  "c2": {
+    "beforeClick": 8,
+    "generatingAfterClick": true,
+    "fetches": [],
+    "viewFetches": [],
+    "generatingNow": true
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "sid": "wugang-changye-40d4fc96",
+  "e4": {
+    "trigger": {
+      "clicked": true,
+      "text": "__TEXT__"
+    },
+    "samples": [
+      {
+        "at": 1796810556138,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810556554,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810556967,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810557371,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "已发送：【E4】对照：走直发兜底",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n已发送：【E4】对照：走直发兜底\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810557780,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "回应已完成，可以继续行动。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n回应已完成，可以继续行动。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810558188,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "回应已完成，可以继续行动。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n回应已完成，可以继续行动。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810558593,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "回应已完成，可以继续行动。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n回应已完成，可以继续行动。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810558998,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "回应已完成，可以继续行动。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n回应已完成，可以继续行动。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810559404,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "回应已完成，可以继续行动。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n回应已完成，可以继续行动。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810559810,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "回应已完成，可以继续行动。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n回应已完成，可以继续行动。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810560214,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "回应已完成，可以继续行动。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n回应已完成，可以继续行动。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810560631,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E4】对照：走直发兜底 · 等待回应 0s…",
+        "notice": "回应已完成，可以继续行动。",
+        "stageDecisionInput": {
+          "disabled": false,
+          "value": "【E4】对照：走直发兜底"
+        },
+        "actionPosts": 1,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n回应已完成，可以继续行动。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      }
+    ],
+    "pausedExceptions": []
+  }
+}

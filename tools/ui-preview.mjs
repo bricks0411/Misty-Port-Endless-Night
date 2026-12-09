@@ -53,6 +53,7 @@ const MOCK_STUCK = args.includes("--mock-stuck");
 const MOCK_STAGE_STUCK = args.includes("--mock-stage-stuck");
 const MOCK_VIEW_POLL = args.includes("--mock-view-poll");
 const MOCK_AUTH = args.includes("--mock-auth");
+const MOCK_PENDING_STALE = args.includes("--mock-pending-stale");
 const MOCK_KEYCAPTURE = args.includes("--mock-keycapture");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
@@ -385,6 +386,48 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_PENDING_STALE) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          window.__clicks = 0;
+          const input = document.createElement('textarea');
+          input.setAttribute('data-testid', 'stage-decision-input');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = '发送';
+          button.addEventListener('click', () => {
+            window.__clicks += 1;
+            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+            setter.call(input, '');
+          });
+          stage.append(input, button);
+          // 模拟残留的等待态（pending 很旧）
+          document.querySelector('.wg-story')?.setAttribute('data-pending', '1');
+          const composer = document.querySelector('.wg-composer-input');
+          const sendButton = document.querySelector('.wg-composer-send');
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+          setter.call(composer, '残留等待态下的发送');
+          composer.dispatchEvent(new Event('input', { bubbles: true }));
+          sendButton.click();
+          await new Promise((r) => setTimeout(r, 2400));
+          return {
+            clicks: window.__clicks,
+            composerValue: composer.value,
+            pending: document.querySelector('.wg-story')?.dataset.pending ?? null,
+          };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("残留等待态测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_AUTH) {

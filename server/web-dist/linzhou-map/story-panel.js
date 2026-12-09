@@ -203,7 +203,16 @@ export function createStoryPanel({ host, onChoose }) {
 
   async function send(text) {
     const value = typeof text === "string" ? text.trim() : "";
-    if (!value || root.dataset.pending) return false;
+    if (!value) return false;
+    // 等待态只在"刚刚发出"的 20 秒内阻止重复发送；
+    // 超过 20 秒说明是残留的等待态，必须允许再次发送，否则会永久静默卡死。
+    if (root.dataset.pending) {
+      if (Date.now() - pendingStartedAt < 20000) {
+        updateStatusTip();
+        return false;
+      }
+      clearPending();
+    }
     if (document.documentElement.classList.contains("wg-generating")) {
       // 不再因为"状态机认为在生成"就拦截：舞台侧应用可能已经把输入框卸载，
       // 这时应该让 send 走服务端状态判定/直发兜底，而不是直接把玩家挡在门外。

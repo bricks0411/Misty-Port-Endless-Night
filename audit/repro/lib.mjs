@@ -9,6 +9,8 @@ import { dirname } from "node:path";
 
 export const BASE = process.env.WG_BASE ?? "http://127.0.0.1:17836";
 export const CHROME = process.env.WG_CHROME ?? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+export const CDP_PORT = Number(process.env.WG_CDP_PORT ?? 9333);
+export const cdpPort = () => Number(process.env.WG_CDP_PORT ?? 9333);
 export const OUT_DIR = "audit/repro";
 export const LOG_DIR = "audit/repro/logs";
 

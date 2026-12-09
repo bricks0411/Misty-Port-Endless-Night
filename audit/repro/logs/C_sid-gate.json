@@ -1,0 +1,25 @@
+{
+  "nonPrefix": {
+    "eventSourceCount": 0,
+    "mapSubscribeComposerState": "no",
+    "viewFetchBeforeSend": 0,
+    "viewFetchAfterSyntheticSend": 0,
+    "viewFetchStacks": [],
+    "generatingAfterClick": true
+  },
+  "prefix": {
+    "eventSourceCount": 2,
+    "eventSourceUrls": [
+      "/api/events/stream?sessionId=wugang-changye-91826f10&topics=plugin%2Csystem%2Cgame%2Cruntime%2Cjob%2Cstate",
+      "/api/events/stream?sessionId=wugang-changye-91826f10&topics=plugin%2Csystem%2Cgame%2Cruntime%2Cjob%2Cstate"
+    ],
+    "viewFetchByMapJs": 1,
+    "viewFetchByApp": 0,
+    "appPollsView": false
+  },
+  "verdict": {
+    "sseGatedByPrefix": true,
+    "viewPollingNotFullyGated": false,
+    "note": "非前缀 sid 页面里 map.js 启动时不建 EventSource；但点击发送把 composerState 置 generating 后，syncComposerFromServer 仍会轮询该 sid 的 /view（sceneState.session 被 mount() 无条件写成 URL sid）。"
+  }
+}

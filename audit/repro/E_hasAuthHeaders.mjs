@@ -14,7 +14,7 @@
  *
  * 用法：runtime\node.exe audit\repro\E_hasAuthHeaders.mjs
  */
-import { CDP, createApi, postAction, saveJson, sleep } from "./lib.mjs";
+import { CDP, cdpPort, createApi, postAction, saveJson, sleep } from "./lib.mjs";
 
 const api = createApi();
 const session = await api.createSession();
@@ -31,7 +31,7 @@ for (let i = 0; i < 60; i += 1) {
 }
 console.log("起始 /view:", JSON.stringify((await api.getView(sid)).execution));
 
-const cdp = await CDP.connect(9333);
+const cdp = await CDP.connect(cdpPort());
 await cdp.setDeviceMetrics(1440, 960);
 const [name, ...rest] = api.cookie.split("=");
 await cdp.setCookie({ name, value: rest.join("="), url: "http://127.0.0.1:17836/api" });
@@ -175,7 +175,7 @@ const e2Setup = await cdp.evaluate(`(() => {
 await sleep(600);
 const e2Trigger = await triggerStorySend("【E2】对照：声明全局后");
 const e2Samples = [];
-for (let i = 0; i < 10; i += 1) {
+for (let i = 0; i < 18; i += 1) {
   await sleep(500);
   e2Samples.push(await snapshot());
 }

@@ -1,0 +1,231 @@
+{
+  "sid": "wugang-changye-40d4fc96",
+  "e2": {
+    "setup": {
+      "hasAuthHeaders": false
+    },
+    "trigger": {
+      "clicked": true,
+      "text": "__TEXT__"
+    },
+    "samples": [
+      {
+        "at": 1796810542047,
+        "generating": true,
+        "storyPending": true,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n已发送：【E2】对照：声明全局后 · 等待回应 0s…\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810542560,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810543073,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810543578,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810544091,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810544600,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810545116,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810545619,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810546130,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810546645,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810547160,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "本存档为剧情模式：保留选项与输入框。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810547667,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810548171,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810548683,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810549193,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810549707,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810550223,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      },
+      {
+        "at": 1796810550738,
+        "generating": false,
+        "storyPending": false,
+        "pendingText": "已发送：【E2】对照：声明全局后 · 等待回应 0s…",
+        "notice": "应用对话栏还没出来，请稍等再点一次发送。",
+        "stageDecisionInput": null,
+        "actionPosts": 0,
+        "errors": [],
+        "unhandled": [],
+        "bodyTail": "取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n应用对话栏还没出来，请稍等再点一次发送。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项"
+      }
+    ],
+    "pausedExceptions": []
+  }
+}

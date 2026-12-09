@@ -413,6 +413,23 @@ during=true、after=false、clicks=1；原有 mock-state 仍为 generating→idl
 验证：鉴权头捕获（captured=true）与回放路径测试；单次运行 mock-submit 两轮
 clicks=1/2、mock-state generating→idle、卡关提示正常；p0-verify 88 passed。
 
+### 1.27 点击发送没有任何网络请求：残留等待态静默拦截（第 28 轮）
+
+反馈：舞台侧第二轮点击发送，Network 里完全没有 `/api/actions` 请求。
+
+原因：右栏 `send()` 用 `root.dataset.pending` 做了无提示的硬拦截。上一轮的等待态如果
+没有被清除（服务端状态轮询只在 generating 时跑、内容也没更新），第二次点击就直接
+`return false`，既不提示也不发请求，看起来像"按钮没反应"。
+
+修法：
+
+- 等待态只在**刚发出后的 20 秒内**阻止重复发送；超过 20 秒视为残留，自动清除并继续发送；
+- 发送失败/无输入框时给出明确提示并复位状态，不再静默返回；
+- 没有鉴权头时等待输入框从 45 秒降为 6 秒，然后提示重试。
+
+验证：`--mock-pending-stale`（人为设置残留 pending）→ clicks=1、composer 清空、pending 清除；
+`--mock-submit` 两轮 clicks=1/2；p0-verify 88 passed。
+
 ---
 
 ## 2. 怎么验证的

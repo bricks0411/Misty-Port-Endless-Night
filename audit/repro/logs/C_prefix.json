@@ -1,0 +1,32 @@
+{
+  "sid": "wugang-changye-91826f10",
+  "c3": {
+    "eventSources": [
+      {
+        "at": 1796810604012,
+        "url": "/api/events/stream?sessionId=wugang-changye-91826f10&topics=plugin%2Csystem%2Cgame%2Cruntime%2Cjob%2Cstate"
+      },
+      {
+        "at": 1796810604215,
+        "url": "/api/events/stream?sessionId=wugang-changye-91826f10&topics=plugin%2Csystem%2Cgame%2Cruntime%2Cjob%2Cstate"
+      }
+    ],
+    "viewFetches": [
+      {
+        "at": 1796810604378,
+        "url": "/api/sessions/wugang-changye-91826f10/view",
+        "method": "GET",
+        "stack": "    at window.fetch (<anonymous>:18:95) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:177:12) |     at Am (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46224) |     at async Y (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46723) |     at async Hy (http://127.0.0.1:17836/assets/button--156iSXv.js:2015:5287)"
+      }
+    ],
+    "eventsFetches": [
+      {
+        "at": 1796810604128,
+        "url": "/api/events/stream?sessionId=wugang-changye-91826f10&topics=plugin%2Csystem%2Cgame%2Cruntime%2Cjob%2Cstate",
+        "method": "GET",
+        "stack": "    at window.fetch (<anonymous>:18:95) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:177:12) |     at Am (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46224) |     at async w (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:53672)"
+      }
+    ],
+    "stageView": true
+  }
+}
