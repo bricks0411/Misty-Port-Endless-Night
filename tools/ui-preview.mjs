@@ -51,6 +51,7 @@ const MOCK_STATE = args.includes("--mock-state");
 const MOCK_HINTS = args.includes("--mock-hints");
 const MOCK_STUCK = args.includes("--mock-stuck");
 const MOCK_STAGE_STUCK = args.includes("--mock-stage-stuck");
+const MOCK_VIEW_POLL = args.includes("--mock-view-poll");
 const MOCK_KEYCAPTURE = args.includes("--mock-keycapture");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
@@ -383,6 +384,47 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_VIEW_POLL) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          window.__clicks = 0;
+          const input = document.createElement('textarea');
+          input.setAttribute('data-testid', 'stage-decision-input');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = '发送';
+          button.addEventListener('click', () => {
+            window.__clicks += 1;
+            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+            setter.call(input, '');
+          });
+          stage.append(input, button);
+          const composer = document.querySelector('.wg-composer-input');
+          const sendButton = document.querySelector('.wg-composer-send');
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+          setter.call(composer, '服务端状态轮询测试');
+          composer.dispatchEvent(new Event('input', { bubbles: true }));
+          sendButton.click();
+          await new Promise((r) => setTimeout(r, 1200));
+          const during = document.documentElement.classList.contains('wg-generating');
+          // 输入框整块消失，DOM 无法判断；只能靠服务端 view.execution.state
+          input.remove();
+          button.remove();
+          await new Promise((r) => setTimeout(r, 5200));
+          return { during, after: document.documentElement.classList.contains('wg-generating'), clicks: window.__clicks };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("服务端状态轮询测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_STAGE_STUCK) {

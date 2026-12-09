@@ -239,6 +239,37 @@ function subscribeComposerState(session) {
 }
 
 /** 从应用输入框反推状态（文本/舞台两个输入框都看）。 */
+let executionPollBusy = false;
+/** 直接问服务端本回合状态：这是最权威的"生成结束"信号。 */
+async function syncComposerFromServer() {
+  if (!isGenerating() || executionPollBusy || !sceneState.session) return;
+  executionPollBusy = true;
+  try {
+    const response = await fetch(
+      "/api/sessions/" + encodeURIComponent(sceneState.session) + "/view",
+      { cache: "no-store" },
+    );
+    if (response.ok) {
+      const data = await response.json();
+      const state = String(data?.execution?.state ?? "");
+      if (
+        state === "idle" ||
+        state === "completed" ||
+        state === "failed" ||
+        state === "interrupted" ||
+        state === "cancelled"
+      ) {
+        composerSawBusy = false;
+        setComposerState("idle", "server-" + state);
+      }
+    }
+  } catch {
+    // 忽略，下一轮再试
+  } finally {
+    executionPollBusy = false;
+  }
+}
+
 function syncComposerFromDom() {
   const input = document.querySelector(
     '[data-testid="stage-decision-input"], [data-testid="game-composer-input"]',
@@ -285,12 +316,14 @@ document.addEventListener("wg:reset-generating", () => {
   if (isGenerating()) setComposerState("idle", "manual-reset");
 });
 window.setInterval(syncComposerFromDom, 1500);
+window.setInterval(syncComposerFromServer, 1500);
 
 // 页面一打开就订阅：文本模式没有舞台，也要有状态机。
 try {
   const bootSession =
     new URL(location.href).searchParams.get("sid") ?? "";
   if (bootSession.startsWith("wugang-changye-")) {
+    if (!sceneState.session) sceneState.session = bootSession;
     subscribeComposerState(bootSession);
   }
 } catch {
