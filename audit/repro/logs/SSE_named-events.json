@@ -1,0 +1,226 @@
+{
+  "sessionId": "wugang-changye-1c0a454a",
+  "status": 200,
+  "frameCount": 31,
+  "namedCount": 31,
+  "unnamedCount": 0,
+  "namedEventNames": [
+    "system.connected",
+    "turn.started",
+    "runtime.started",
+    "runtime.completed",
+    "runtime.failed"
+  ],
+  "frameTypes": [
+    "turn.started",
+    "runtime.started",
+    "runtime.completed",
+    "runtime.failed"
+  ],
+  "samples": [
+    {
+      "at": 1796810134848,
+      "named": "system.connected",
+      "type": null,
+      "frame": "event: system.connected\ndata: {\"sessionId\":\"wugang-changye-1c0a454a\",\"topics\":[\"plugin\",\"system\",\"game\",\"runtime\",\"job\",\"state\"],\"cursor\":\"f0e8c81d-34:117\",\"timestamp\":\"2026-12-09T09:55:34.847Z\"}"
+    },
+    {
+      "at": 1796810136500,
+      "named": "turn.started",
+      "type": "turn.started",
+      "frame": "event: turn.started\ndata: {\"id\":\"f0e8c81d-34:118\",\"topic\":\"game\",\"type\":\"turn.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.082Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"turnId\":\"666fd086-a0d0-45bd-ad78-285"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:121\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.104Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"core-quest/voca"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:122\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.108Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"inventory/vocab"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:123\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.113Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"scene-stage/cas"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:124\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.117Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"scene-stage/con"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:125\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.121Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-init/dime"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:126\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.126Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-time/cont"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:138\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.176Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-init/"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:139\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.180Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"core-quest/"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:140\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.180Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"inventory/v"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:141\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.188Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"scene-stage"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:142\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.188Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"scene-stage"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:144\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.197Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-time/"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:145\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.201Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"core-quest/inve"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:148\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.215Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"core-quest/"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:149\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.220Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"chat-mode-narra"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.failed",
+      "type": "runtime.failed",
+      "frame": "event: runtime.failed\ndata: {\"id\":\"f0e8c81d-34:168\",\"topic\":\"runtime\",\"type\":\"runtime.failed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.324Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"chat-mode-narrato"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:169\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.329Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"char-creato"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:170\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.334Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"branch-reply\",\""
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:173\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.346Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"branch-repl"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:174\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.351Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-time/"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:175\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.355Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-ir\",\""
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:176\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.363Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-init/"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:177\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.364Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"inventory/l"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:178\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.368Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"core-quest/log\""
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:181\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.380Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"core-quest/"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.started",
+      "type": "runtime.started",
+      "frame": "event: runtime.started\ndata: {\"id\":\"f0e8c81d-34:182\",\"topic\":\"runtime\",\"type\":\"runtime.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.385Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-init/dime"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:185\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.397Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"world-init/"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:186\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.402Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"guide\",\"plu"
+    },
+    {
+      "at": 1796810136500,
+      "named": "runtime.completed",
+      "type": "runtime.completed",
+      "frame": "event: runtime.completed\ndata: {\"id\":\"f0e8c81d-34:187\",\"topic\":\"runtime\",\"type\":\"runtime.completed\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.406Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"runtimeId\":\"core-quest/"
+    }
+  ],
+  "rawChunks": [
+    {
+      "at": 1796810134848,
+      "length": 197,
+      "preview": "event: system.connected\ndata: {\"sessionId\":\"wugang-changye-1c0a454a\",\"topics\":[\"plugin\",\"system\",\"game\",\"runtime\",\"job\",\"state\"],\"cursor\":\"f0e8c81d-34:117\",\"timestamp\":\"2026-12-09T09:55:34.847Z\"}\n\n"
+    },
+    {
+      "at": 1796810136500,
+      "length": 14685,
+      "preview": "event: turn.started\ndata: {\"id\":\"f0e8c81d-34:118\",\"topic\":\"game\",\"type\":\"turn.started\",\"sessionId\":\"wugang-changye-1c0a454a\",\"timestamp\":\"2026-12-09T09:55:36.082Z\",\"sessionIncarnation\":\"477bed3a9e075dac113b8cf52f5ef15c536214ae3f49d6a0ab6606d9ab2faea5\",\"payload\":{\"turnId\":\"666fd086-a0d0-45bd-ad78-285cc64e4907\",\"sessionId\":\"wugang-changye-1c0a454a\"}}\nid: f0e8c81d-34:118\n\nevent: runtime.started\ndata:"
+    }
+  ],
+  "mapJsListener": "server/web-dist/linzhou-map/map.js:214 source.addEventListener(\"message\", ...) —— 只监听默认 message 事件",
+  "verdict": {
+    "serverUsesNamedEvents": true,
+    "anyUnnamedMessageFrame": false,
+    "mapJsMessageListenerWouldFire": false
+  }
+}

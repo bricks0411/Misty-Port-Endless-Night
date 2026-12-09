@@ -1,0 +1,60 @@
+{
+  "sid": "wugang-changye-3fd0653f",
+  "events": [
+    "execution.started",
+    "runtime.started",
+    "runtime.started",
+    "runtime.started",
+    "runtime.started",
+    "runtime.started",
+    "runtime.started",
+    "runtime.completed",
+    "runtime.completed",
+    "runtime.completed",
+    "runtime.completed",
+    "runtime.completed",
+    "runtime.completed",
+    "runtime.started",
+    "runtime.completed",
+    "runtime.started",
+    "hook.fired",
+    "hook.fired",
+    "hook.fired",
+    "hook.fired",
+    "hook.fired",
+    "llm.calling",
+    "llm.responded",
+    "runtime.failed",
+    "runtime.skipped",
+    "runtime.started",
+    "runtime.skipped",
+    "runtime.skipped",
+    "runtime.skipped",
+    "runtime.skipped",
+    "runtime.skipped",
+    "runtime.started",
+    "runtime.completed",
+    "runtime.started",
+    "runtime.completed",
+    "runtime.skipped",
+    "runtime.skipped",
+    "hook.fired",
+    "execution.completed"
+  ],
+  "view": {
+    "status": 200,
+    "execution": {
+      "turnId": "3dd29d04-aa60-4247-8531-48e52adbb1cf",
+      "startedAt": "2026-12-09T09:56:57.882Z",
+      "origin": "player",
+      "requestId": "6f7e41f7-0cf0-43e1-b272-de9fef579421",
+      "state": "failed",
+      "retry": {
+        "type": "start_session",
+        "payload": {}
+      }
+    },
+    "phase": "playing",
+    "messageCount": 1
+  }
+}

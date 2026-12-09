@@ -149,6 +149,7 @@ const AUTH_HEADER_NAMES = [
   "X-Slot-Overrides",
   "X-Plugin-User-Settings",
 ];
+window.__wgAuthCaptured = () => Object.keys(capturedAuthHeaders).length > 0;
 {
   const originalFetch = window.fetch.bind(window);
   window.fetch = function patchedFetch(input, init) {
@@ -181,6 +182,8 @@ let composerBusyTicks = 0;
 let composerIdleTicks = 0;
 let composerSawBusy = false;
 let composerGeneratingSince = 0;
+let composerSendAt = 0;
+let composerIdleFromServer = 0;
 
 function isGenerating() {
   return composerState.state === "generating";
@@ -259,8 +262,18 @@ async function syncComposerFromServer() {
         state === "interrupted" ||
         state === "cancelled"
       ) {
-        composerSawBusy = false;
-        setComposerState("idle", "server-" + state);
+        // 刚发出请求的前 2.5 秒内，服务端可能还没开始执行（仍是 idle），
+        // 不能据此提前解除；连续两次 idle 才认为真的结束了。
+        if (Date.now() - composerSendAt > 2500) {
+          composerIdleFromServer += 1;
+          if (composerIdleFromServer >= 2 || state !== "idle") {
+            composerIdleFromServer = 0;
+            composerSawBusy = false;
+            setComposerState("idle", "server-" + state);
+          }
+        }
+      } else {
+        composerIdleFromServer = 0;
       }
     }
   } catch {

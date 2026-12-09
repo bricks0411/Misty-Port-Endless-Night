@@ -1,0 +1,24 @@
+{
+  "capturedAt": "2026-12-09T09:57:25.735Z",
+  "gitHead": "90f69039cd36cc431ca2f3554756dceceeb62c55",
+  "gitHeadSummary": "90f69039cd36cc431ca2f3554756dceceeb62c55 2026-12-09 17:48:21 +0800 fix(ui): 用服务端 execution.state 兜底结算状态机，修复多轮后不同步",
+  "gitStatus": " M server/web-dist/linzhou-map/map.js\n M server/web-dist/linzhou-map/story-panel.js\n M tools/ui-preview.mjs\n?? audit/\n",
+  "files": {
+    "server/web-dist/linzhou-map/map.js": {
+      "sha256": "787d22e8ff4e4c5e22f1e347365459e150b1b53b116e9dd196014d70f186d23f",
+      "bytes": 80451,
+      "mtime": "2026-12-09T09:56:52.232Z"
+    },
+    "server/web-dist/linzhou-map/story-panel.js": {
+      "sha256": "372acf899f5cfbc8bc47a9a10d71cd10adbe8f509ac1fe8bcac58d48cb7cb6d8",
+      "bytes": 13090,
+      "mtime": "2026-12-09T09:54:47.210Z"
+    },
+    "server/web-dist/index.html": {
+      "sha256": "f7865472d1b5cf680bc5f156016af755da0573beea4bbacf9e51eb6bd965ec51",
+      "bytes": 1815,
+      "mtime": "2026-11-18T10:11:09.945Z"
+    }
+  },
+  "bootId": "1095fe03-c4a8-4690-ba70-4df6f0b9847e"
+}

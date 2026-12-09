@@ -52,6 +52,7 @@ const MOCK_HINTS = args.includes("--mock-hints");
 const MOCK_STUCK = args.includes("--mock-stuck");
 const MOCK_STAGE_STUCK = args.includes("--mock-stage-stuck");
 const MOCK_VIEW_POLL = args.includes("--mock-view-poll");
+const MOCK_AUTH = args.includes("--mock-auth");
 const MOCK_KEYCAPTURE = args.includes("--mock-keycapture");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
@@ -384,6 +385,49 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_AUTH) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          try {
+            await fetch('/api/health', {
+              headers: { 'X-Provider-Keys': 'test-keys-123' },
+            }).catch(() => {});
+            const captured = typeof window.__wgAuthCaptured === 'function' ? window.__wgAuthCaptured() : null;
+            const recorded = [];
+            const real = window.fetch;
+            window.fetch = async (url, init) => {
+              if (String(url).includes('/api/actions')) {
+                recorded.push(init?.headers ?? null);
+                return new Response('data: {"type":"execution.completed"}\\n\\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+              }
+              return real(url, init);
+            };
+            const composer = document.querySelector('.wg-composer-input');
+            const sendButton = document.querySelector('.wg-composer-send');
+            if (!composer || !sendButton) return { error: 'composer missing' };
+            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+            setter.call(composer, '鉴权头测试');
+            composer.dispatchEvent(new Event('input', { bubbles: true }));
+            sendButton.click();
+            await new Promise((r) => setTimeout(r, 6500));
+            const headers = recorded[0] ?? {};
+            const keyName = Object.keys(headers).find((k) => k.toLowerCase() === 'x-provider-keys');
+            return { captured, calls: recorded.length, hasKey: Boolean(keyName), value: keyName ? headers[keyName] : null, composerValue: composer.value, notice: document.querySelector('.wg-map-tools output')?.textContent ?? '', pending: document.querySelector('.wg-story')?.dataset.pending ?? null };
+          } catch (error) {
+            return { error: String(error && error.stack ? error.stack : error) };
+          }
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("鉴权头测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_VIEW_POLL) {

@@ -1,0 +1,204 @@
+{
+  "sid": "wugang-changye-ebef6de9",
+  "b2": {
+    "log": [
+      {
+        "at": 1796810178814,
+        "generating": false,
+        "disabled": false,
+        "injectedViews": 0
+      },
+      {
+        "at": 1796810179071,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 0
+      },
+      {
+        "at": 1796810179321,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 0
+      },
+      {
+        "at": 1796810179571,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 0
+      },
+      {
+        "at": 1796810179821,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 1
+      },
+      {
+        "at": 1796810180071,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 1
+      },
+      {
+        "at": 1796810180318,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 1
+      },
+      {
+        "at": 1796810180571,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 1
+      },
+      {
+        "at": 1796810180814,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 1
+      },
+      {
+        "at": 1796810181066,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 1
+      },
+      {
+        "at": 1796810181321,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 2
+      },
+      {
+        "at": 1796810181571,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 2
+      },
+      {
+        "at": 1796810181821,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 2
+      },
+      {
+        "at": 1796810182070,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 2
+      },
+      {
+        "at": 1796810182318,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 2
+      },
+      {
+        "at": 1796810182564,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 2
+      },
+      {
+        "at": 1796810182816,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810183072,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810183321,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810183571,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810183821,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810184071,
+        "generating": true,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810184321,
+        "generating": false,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810184571,
+        "generating": false,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810184818,
+        "generating": false,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810185066,
+        "generating": false,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810185321,
+        "generating": false,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810185571,
+        "generating": false,
+        "disabled": false,
+        "injectedViews": 3
+      },
+      {
+        "at": 1796810185821,
+        "generating": false,
+        "disabled": false,
+        "injectedViews": 3
+      }
+    ],
+    "t0": 1796810178814,
+    "after": {
+      "at": 1796810185821,
+      "generating": false,
+      "disabled": false,
+      "injectedViews": 3
+    },
+    "injectedViews": [
+      {
+        "at": 1796810179669,
+        "state": "running"
+      },
+      {
+        "at": 1796810181166,
+        "state": "running"
+      },
+      {
+        "at": 1796810182671,
+        "state": "running"
+      }
+    ],
+    "resetAt": 1796810153198,
+    "inputDisabled": false
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "sid": "wugang-changye-ebef6de9",
+  "b3": {
+    "log": [
+      {
+        "at": 1796810186305,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810186554,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810186804,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810187055,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810187305,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810187553,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810187805,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810188053,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810188305,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810188555,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810188804,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810189054,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810189304,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810189555,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810189804,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810190053,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810190304,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810190555,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810190804,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810191054,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810191303,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810191554,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810191805,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810192053,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810192304,
+        "generating": true,
+        "disabled": true
+      },
+      {
+        "at": 1796810192554,
+        "generating": true,
+        "disabled": true
+      }
+    ],
+    "t0": 1796810186051,
+    "injectedViewPolls": 4
+  }
+}

@@ -1,0 +1,1930 @@
+{
+  "sid": "wugang-changye-ebef6de9",
+  "rounds": [
+    {
+      "log": [
+        {
+          "at": 1796810161826,
+          "generating": false,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810161919,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810161998,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162072,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162153,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162239,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162322,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162403,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162472,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162555,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162636,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162712,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162804,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162872,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810162956,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163037,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163114,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163193,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163272,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163355,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163439,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163515,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163592,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163672,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163756,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163839,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163918,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810163996,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164073,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164155,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164238,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164322,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164399,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164472,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164553,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164639,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164722,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164802,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164872,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810164955,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165034,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165121,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165202,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165272,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165355,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165433,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165522,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165603,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165672,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165755,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165837,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810165915,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810166005,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810166072,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810166155,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810166239,
+          "generating": false,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810166318,
+          "generating": false,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810166334,
+          "generating": false,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        }
+      ],
+      "viewResponses": [
+        {
+          "at": 1796810153143,
+          "issuedAt": 1796810153118,
+          "state": "failed",
+          "turnId": "ded0a4c8-3efb-4f43-9eab-95b115640238",
+          "requestId": "4bdd2710-f3dc-4959-b7aa-141cc40c173f",
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at Am (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46224) |     at async Y (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46723) |     at async Hy (http://127.0.0.1:17836/assets/button--156iSXv.js:2015:5287)"
+        },
+        {
+          "at": 1796810163167,
+          "issuedAt": 1796810163162,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810164666,
+          "issuedAt": 1796810164663,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        }
+      ],
+      "esEvents": [],
+      "sends": [
+        {
+          "at": 1796810161855,
+          "body": "{\"requestId\":\"c10742cd-4dd2-4fa0-b549-39ec10799233\",\"sessionId\":\"wugang-changye-ebef6de9\",\"type\":\"send_message\",\"payload\":{\"content\":\"【复现B】我检查一下化妆镜边的抽屉。\",\"inputMessageId\":\"67186e40-35d7-40e5-9bd6-55da78f8ea94\"}}"
+        }
+      ],
+      "classMutations": [],
+      "resets": [
+        {
+          "at": 1796810153198,
+          "generatingBefore": true
+        }
+      ]
+    },
+    {
+      "log": [
+        {
+          "at": 1796810167667,
+          "generating": false,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810167761,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810167838,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810167916,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810167995,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168072,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168155,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168239,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168322,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168399,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168477,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168554,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168632,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168721,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168803,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168872,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810168952,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169037,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169113,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169205,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169272,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169355,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169436,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169513,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169605,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169673,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169754,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169839,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169918,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810169998,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170071,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170153,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170238,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170322,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170400,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170472,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170555,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170633,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170723,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170802,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170880,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810170955,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171034,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171113,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171206,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171285,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171355,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171438,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171519,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171598,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171675,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171754,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171833,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810171912,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810172003,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810172081,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810172155,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810172178,
+          "generating": false,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        }
+      ],
+      "viewResponses": [
+        {
+          "at": 1796810153143,
+          "issuedAt": 1796810153118,
+          "state": "failed",
+          "turnId": "ded0a4c8-3efb-4f43-9eab-95b115640238",
+          "requestId": "4bdd2710-f3dc-4959-b7aa-141cc40c173f",
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at Am (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46224) |     at async Y (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46723) |     at async Hy (http://127.0.0.1:17836/assets/button--156iSXv.js:2015:5287)"
+        },
+        {
+          "at": 1796810163167,
+          "issuedAt": 1796810163162,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810164666,
+          "issuedAt": 1796810164663,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810169179,
+          "issuedAt": 1796810169173,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810170676,
+          "issuedAt": 1796810170664,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        }
+      ],
+      "esEvents": [],
+      "sends": [
+        {
+          "at": 1796810161855,
+          "body": "{\"requestId\":\"c10742cd-4dd2-4fa0-b549-39ec10799233\",\"sessionId\":\"wugang-changye-ebef6de9\",\"type\":\"send_message\",\"payload\":{\"content\":\"【复现B】我检查一下化妆镜边的抽屉。\",\"inputMessageId\":\"67186e40-35d7-40e5-9bd6-55da78f8ea94\"}}"
+        },
+        {
+          "at": 1796810167689,
+          "body": "{\"requestId\":\"465f24ef-d3af-4dfb-99a0-ee3671d6121b\",\"sessionId\":\"wugang-changye-ebef6de9\",\"type\":\"send_message\",\"payload\":{\"content\":\"【复现B】我检查一下化妆镜边的抽屉。\",\"inputMessageId\":\"04a4a558-c72b-4d4c-b4bf-e60f2c05475e\"}}"
+        }
+      ],
+      "classMutations": [],
+      "resets": [
+        {
+          "at": 1796810153198,
+          "generatingBefore": true
+        }
+      ]
+    },
+    {
+      "log": [
+        {
+          "at": 1796810173509,
+          "generating": false,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810173602,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810173688,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810173773,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810173852,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810173921,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174004,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174083,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174172,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174253,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174321,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174405,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174485,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174562,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174655,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174722,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174805,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174887,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810174966,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175042,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175121,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175205,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175288,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175367,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175445,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175522,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175605,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175688,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175771,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175849,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810175921,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176003,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176088,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176171,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176251,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176322,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176405,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176482,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176571,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176653,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176722,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176805,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176885,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810176964,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177042,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177121,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177204,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177288,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177369,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177446,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177522,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177602,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177687,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177771,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177852,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810177921,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810178005,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        },
+        {
+          "at": 1796810178023,
+          "generating": true,
+          "exists": true,
+          "disabled": false,
+          "inputDataExecuting": null,
+          "composerDataExecuting": "false",
+          "composerBlocked": "false",
+          "sendDisabled": true
+        }
+      ],
+      "viewResponses": [
+        {
+          "at": 1796810153143,
+          "issuedAt": 1796810153118,
+          "state": "failed",
+          "turnId": "ded0a4c8-3efb-4f43-9eab-95b115640238",
+          "requestId": "4bdd2710-f3dc-4959-b7aa-141cc40c173f",
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at Am (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46224) |     at async Y (http://127.0.0.1:17836/assets/button--156iSXv.js:2013:46723) |     at async Hy (http://127.0.0.1:17836/assets/button--156iSXv.js:2015:5287)"
+        },
+        {
+          "at": 1796810163167,
+          "issuedAt": 1796810163162,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810164666,
+          "issuedAt": 1796810164663,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810169179,
+          "issuedAt": 1796810169173,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810170676,
+          "issuedAt": 1796810170664,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810173671,
+          "issuedAt": 1796810173666,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810175171,
+          "issuedAt": 1796810175166,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        },
+        {
+          "at": 1796810176672,
+          "issuedAt": 1796810176668,
+          "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+        }
+      ],
+      "esEvents": [],
+      "sends": [
+        {
+          "at": 1796810161855,
+          "body": "{\"requestId\":\"c10742cd-4dd2-4fa0-b549-39ec10799233\",\"sessionId\":\"wugang-changye-ebef6de9\",\"type\":\"send_message\",\"payload\":{\"content\":\"【复现B】我检查一下化妆镜边的抽屉。\",\"inputMessageId\":\"67186e40-35d7-40e5-9bd6-55da78f8ea94\"}}"
+        },
+        {
+          "at": 1796810167689,
+          "body": "{\"requestId\":\"465f24ef-d3af-4dfb-99a0-ee3671d6121b\",\"sessionId\":\"wugang-changye-ebef6de9\",\"type\":\"send_message\",\"payload\":{\"content\":\"【复现B】我检查一下化妆镜边的抽屉。\",\"inputMessageId\":\"04a4a558-c72b-4d4c-b4bf-e60f2c05475e\"}}"
+        },
+        {
+          "at": 1796810173547,
+          "body": "{\"requestId\":\"9f64e1bb-fed3-4840-b213-a0518a531e4e\",\"sessionId\":\"wugang-changye-ebef6de9\",\"type\":\"send_message\",\"payload\":{\"content\":\"【复现B】我检查一下化妆镜边的抽屉。\",\"inputMessageId\":\"f6acf0e1-cd7f-431c-a660-352c81f54087\"}}"
+        }
+      ],
+      "classMutations": [],
+      "resets": [
+        {
+          "at": 1796810153198,
+          "generatingBefore": true
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "esEvents": [],
+    "classMutations": [],
+    "viewStacks": [
+      {
+        "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+      },
+      {
+        "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+      },
+      {
+        "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+      },
+      {
+        "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+      },
+      {
+        "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+      },
+      {
+        "stack": "    at window.fetch (<anonymous>:6:82) |     at patchedFetch (http://127.0.0.1:17836/linzhou-map/map.js:176:12) |     at syncComposerFromServer (http://127.0.0.1:17836/linzhou-map/map.js:250:28)"
+      }
+    ]
+  }
+}

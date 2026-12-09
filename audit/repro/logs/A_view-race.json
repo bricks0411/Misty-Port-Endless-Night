@@ -1,0 +1,272 @@
+{
+  "sessionId": "wugang-changye-c1713c13",
+  "version": {
+    "before": {
+      "at": "2026-12-09T09:58:56.625Z",
+      "gitHead": "90f69039cd36cc431ca2f3554756dceceeb62c55",
+      "gitStatus": "M server/web-dist/linzhou-map/map.js\n M server/web-dist/linzhou-map/story-panel.js\n M tools/ui-preview.mjs\n?? audit/",
+      "files": {
+        "server/web-dist/linzhou-map/map.js": {
+          "sha256": "787d22e8ff4e4c5e22f1e347365459e150b1b53b116e9dd196014d70f186d23f",
+          "bytes": 80451,
+          "mtime": "2026-12-09T09:56:52.232Z"
+        },
+        "server/web-dist/linzhou-map/story-panel.js": {
+          "sha256": "372acf899f5cfbc8bc47a9a10d71cd10adbe8f509ac1fe8bcac58d48cb7cb6d8",
+          "bytes": 13090,
+          "mtime": "2026-12-09T09:54:47.210Z"
+        },
+        "server/web-dist/index.html": {
+          "sha256": "f7865472d1b5cf680bc5f156016af755da0573beea4bbacf9e51eb6bd965ec51",
+          "bytes": 1815,
+          "mtime": "2026-11-18T10:11:09.945Z"
+        }
+      }
+    },
+    "after": {
+      "at": "2026-12-09T09:59:02.387Z",
+      "gitHead": "90f69039cd36cc431ca2f3554756dceceeb62c55",
+      "gitStatus": "M server/web-dist/linzhou-map/map.js\n M server/web-dist/linzhou-map/story-panel.js\n M tools/ui-preview.mjs\n?? audit/",
+      "files": {
+        "server/web-dist/linzhou-map/map.js": {
+          "sha256": "787d22e8ff4e4c5e22f1e347365459e150b1b53b116e9dd196014d70f186d23f",
+          "bytes": 80451,
+          "mtime": "2026-12-09T09:56:52.232Z"
+        },
+        "server/web-dist/linzhou-map/story-panel.js": {
+          "sha256": "372acf899f5cfbc8bc47a9a10d71cd10adbe8f509ac1fe8bcac58d48cb7cb6d8",
+          "bytes": 13090,
+          "mtime": "2026-12-09T09:54:47.210Z"
+        },
+        "server/web-dist/index.html": {
+          "sha256": "f7865472d1b5cf680bc5f156016af755da0573beea4bbacf9e51eb6bd965ec51",
+          "bytes": 1815,
+          "mtime": "2026-11-18T10:11:09.945Z"
+        }
+      }
+    }
+  },
+  "previousTerminalState": {
+    "turnId": "e7d85582-ff37-4693-b8cd-8377f5337fa6",
+    "startedAt": "2026-12-09T09:58:57.367Z",
+    "origin": "continuation",
+    "requestId": "e3c36131-3bd7-48de-9e88-821e471bdbb9",
+    "state": "failed",
+    "retry": {
+      "type": "retry_turn",
+      "payload": {}
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "t0": 1796810337872,
+      "previousTerminalState": "failed",
+      "previousTurnId": "e7d85582-ff37-4693-b8cd-8377f5337fa6",
+      "actionSSE": {
+        "status": 200,
+        "headersAt": 1796810337889,
+        "eventCount": 39,
+        "firstExecutionStartedAt": 1796810338325,
+        "lastEventAt": 1796810338325
+      },
+      "newTurnStartedAt": "2026-12-09T09:58:57.909Z",
+      "newTurnStartedAtMs": 1796810337909,
+      "clientWindowMs": 37,
+      "pollCount": 8,
+      "staleHits": 1,
+      "staleSamples": [
+        {
+          "issuedAt": 1796810337872,
+          "at": 1796810337887,
+          "state": "failed",
+          "turnId": "e7d85582-ff37-4693-b8cd-8377f5337fa6",
+          "requestId": "e3c36131-3bd7-48de-9e88-821e471bdbb9"
+        }
+      ],
+      "finalState": "failed",
+      "finalTurnId": "afd4abd9-5ab7-46e5-89f1-95b034feb2a7"
+    },
+    {
+      "round": 2,
+      "t0": 1796810338412,
+      "previousTerminalState": "failed",
+      "previousTurnId": "afd4abd9-5ab7-46e5-89f1-95b034feb2a7",
+      "actionSSE": {
+        "status": 200,
+        "headersAt": 1796810338422,
+        "eventCount": 39,
+        "firstExecutionStartedAt": 1796810338856,
+        "lastEventAt": 1796810338856
+      },
+      "newTurnStartedAt": "2026-12-09T09:58:58.440Z",
+      "newTurnStartedAtMs": 1796810338440,
+      "clientWindowMs": 28,
+      "pollCount": 7,
+      "staleHits": 0,
+      "staleSamples": [],
+      "finalState": "failed",
+      "finalTurnId": "ab035f47-01d8-4c33-b37f-01c8face9aff"
+    },
+    {
+      "round": 3,
+      "t0": 1796810338956,
+      "previousTerminalState": "failed",
+      "previousTurnId": "ab035f47-01d8-4c33-b37f-01c8face9aff",
+      "actionSSE": {
+        "status": 200,
+        "headersAt": 1796810338966,
+        "eventCount": 39,
+        "firstExecutionStartedAt": 1796810339388,
+        "lastEventAt": 1796810339388
+      },
+      "newTurnStartedAt": "2026-12-09T09:58:58.986Z",
+      "newTurnStartedAtMs": 1796810338986,
+      "clientWindowMs": 30,
+      "pollCount": 7,
+      "staleHits": 0,
+      "staleSamples": [],
+      "finalState": "failed",
+      "finalTurnId": "4219f4d2-a4d9-453c-908d-31c1b7c7d8fe"
+    },
+    {
+      "round": 4,
+      "t0": 1796810339509,
+      "previousTerminalState": "failed",
+      "previousTurnId": "4219f4d2-a4d9-453c-908d-31c1b7c7d8fe",
+      "actionSSE": {
+        "status": 200,
+        "headersAt": 1796810339546,
+        "eventCount": 39,
+        "firstExecutionStartedAt": 1796810340000,
+        "lastEventAt": 1796810340000
+      },
+      "newTurnStartedAt": "2026-12-09T09:58:59.565Z",
+      "newTurnStartedAtMs": 1796810339565,
+      "clientWindowMs": 56,
+      "pollCount": 7,
+      "staleHits": 1,
+      "staleSamples": [
+        {
+          "issuedAt": 1796810339509,
+          "at": 1796810339544,
+          "state": "failed",
+          "turnId": "4219f4d2-a4d9-453c-908d-31c1b7c7d8fe",
+          "requestId": "4f790d7d-dcb6-4200-8216-287ae7664069"
+        }
+      ],
+      "finalState": "failed",
+      "finalTurnId": "65705bc0-be1b-4d33-8f18-421200c46d27"
+    },
+    {
+      "round": 5,
+      "t0": 1796810340120,
+      "previousTerminalState": "failed",
+      "previousTurnId": "65705bc0-be1b-4d33-8f18-421200c46d27",
+      "actionSSE": {
+        "status": 200,
+        "headersAt": 1796810340141,
+        "eventCount": 39,
+        "firstExecutionStartedAt": 1796810340542,
+        "lastEventAt": 1796810340542
+      },
+      "newTurnStartedAt": "2026-12-09T09:59:00.159Z",
+      "newTurnStartedAtMs": 1796810340159,
+      "clientWindowMs": 39,
+      "pollCount": 6,
+      "staleHits": 0,
+      "staleSamples": [],
+      "finalState": "failed",
+      "finalTurnId": "49448558-e1a9-4dc5-944f-98dbc7d53687"
+    },
+    {
+      "round": 6,
+      "t0": 1796810340680,
+      "previousTerminalState": "failed",
+      "previousTurnId": "49448558-e1a9-4dc5-944f-98dbc7d53687",
+      "actionSSE": {
+        "status": 200,
+        "headersAt": 1796810340702,
+        "eventCount": 39,
+        "firstExecutionStartedAt": 1796810341102,
+        "lastEventAt": 1796810341102
+      },
+      "newTurnStartedAt": "2026-12-09T09:59:00.720Z",
+      "newTurnStartedAtMs": 1796810340720,
+      "clientWindowMs": 40,
+      "pollCount": 6,
+      "staleHits": 0,
+      "staleSamples": [],
+      "finalState": "failed",
+      "finalTurnId": "c104aeaa-10cc-4217-bfa4-9d8029e9a2df"
+    },
+    {
+      "round": 7,
+      "t0": 1796810341230,
+      "previousTerminalState": "failed",
+      "previousTurnId": "c104aeaa-10cc-4217-bfa4-9d8029e9a2df",
+      "actionSSE": {
+        "status": 200,
+        "headersAt": 1796810341258,
+        "eventCount": 39,
+        "firstExecutionStartedAt": 1796810341698,
+        "lastEventAt": 1796810341699
+      },
+      "newTurnStartedAt": "2026-12-09T09:59:01.280Z",
+      "newTurnStartedAtMs": 1796810341280,
+      "clientWindowMs": 50,
+      "pollCount": 7,
+      "staleHits": 1,
+      "staleSamples": [
+        {
+          "issuedAt": 1796810341230,
+          "at": 1796810341257,
+          "state": "failed",
+          "turnId": "c104aeaa-10cc-4217-bfa4-9d8029e9a2df",
+          "requestId": "b9caa6c2-b87e-406f-9705-d5b0e7a03367"
+        }
+      ],
+      "finalState": "failed",
+      "finalTurnId": "553c6d57-621e-4942-8c11-95c9d3a599d2"
+    },
+    {
+      "round": 8,
+      "t0": 1796810341838,
+      "previousTerminalState": "failed",
+      "previousTurnId": "553c6d57-621e-4942-8c11-95c9d3a599d2",
+      "actionSSE": {
+        "status": 200,
+        "headersAt": 1796810341867,
+        "eventCount": 39,
+        "firstExecutionStartedAt": 1796810342287,
+        "lastEventAt": 1796810342288
+      },
+      "newTurnStartedAt": "2026-12-09T09:59:01.887Z",
+      "newTurnStartedAtMs": 1796810341887,
+      "clientWindowMs": 49,
+      "pollCount": 6,
+      "staleHits": 0,
+      "staleSamples": [],
+      "finalState": "failed",
+      "finalTurnId": "215b626f-2a59-4833-acf0-8214fd9ab8ed"
+    }
+  ],
+  "aggregate": {
+    "rounds": 8,
+    "totalStaleHits": 3,
+    "roundsWithStale": 3,
+    "windowMs": {
+      "min": 28,
+      "max": 56,
+      "avg": 41
+    },
+    "pollIntervalMs": 1500,
+    "hitProbabilityPerSend": 0.0373
+  },
+  "verdict": {
+    "staleTerminalStateObserved": true,
+    "provesServerReturnsPreviousTurnStateBeforeNewTurnStarts": true,
+    "clientWouldResetGeneratingToIdle": true,
+    "note": "无模型 key，无法构造 completed 终态；本轮用 failed。map.js:255-263 对 completed/failed/interrupted/idle 走同一置 idle 分支。"
+  }
+}

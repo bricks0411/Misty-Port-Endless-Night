@@ -1,0 +1,38 @@
+{
+  "sid": "wugang-changye-3b34cd1c",
+  "probe": {
+    "url": "http://127.0.0.1:17836/session?sid=wugang-changye-3b34cd1c",
+    "bodyHead": "雾港·长夜\n· 返回首页\n记忆回廊\n世界\n雾港·长夜\n第 0 回合\n文本\n舞台\n\n此回合未能完成\n\n没有填写 DeepSeek 的 API 密钥，请在模型设置中填写。\n查看详情\n\n剧情、插件、压缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项",
+    "stageView": true,
+    "gameComposerInput": null,
+    "gameComposer": null,
+    "stageDecisionInput": null,
+    "tabs": [
+      {
+        "text": "场景舞台",
+        "pressed": null,
+        "cls": "flex-1 flex items-center gap-2 px-2.5 py-2 text-left min-w-0"
+      },
+      {
+        "text": "文本",
+        "pressed": "false",
+        "cls": "inline-flex items-center justify-center font-medium ring-offset-background trans"
+      },
+      {
+        "text": "舞台",
+        "pressed": "true",
+        "cls": "inline-flex items-center justify-center font-medium ring-offset-background trans"
+      }
+    ],
+    "sendButtons": [
+      {
+        "label": null,
+        "text": "发送",
+        "disabled": false,
+        "testid": null
+      }
+    ],
+    "wgGenerating": false,
+    "viewMode": "stage"
+  }
+}

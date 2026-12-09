@@ -205,15 +205,15 @@ export function createStoryPanel({ host, onChoose }) {
     const value = typeof text === "string" ? text.trim() : "";
     if (!value || root.dataset.pending) return false;
     if (document.documentElement.classList.contains("wg-generating")) {
-      // 自救：如果应用输入框其实可用，说明状态机卡住了，主动恢复后再发。
+      // 不再因为"状态机认为在生成"就拦截：舞台侧应用可能已经把输入框卸载，
+      // 这时应该让 send 走服务端状态判定/直发兜底，而不是直接把玩家挡在门外。
+      // 如果应用输入框可用，顺手把可能卡住的状态复位。
       const appInput = document.querySelector(
         '[data-testid="stage-decision-input"], [data-testid="game-composer-input"]',
       );
-      if (!appInput || appInput.disabled) {
-        updateStatusTip();
-        return false;
+      if (appInput && !appInput.disabled) {
+        document.dispatchEvent(new CustomEvent("wg:reset-generating"));
       }
-      document.dispatchEvent(new CustomEvent("wg:reset-generating"));
     }
     // 先进入等待态：直发路径可能在 onChoose 返回前就收到"完成"事件，
     // 后置 setPending 会把刚解除的等待又挂回去。

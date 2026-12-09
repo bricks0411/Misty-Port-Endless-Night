@@ -1,0 +1,15 @@
+{
+  "sid": "wugang-changye-ebef6de9",
+  "before": {
+    "stageView": false,
+    "input": {
+      "disabled": false,
+      "dataExecuting": null,
+      "placeholder": "输入动作或命令..."
+    },
+    "composer": {
+      "dataExecuting": "false",
+      "dataBlocked": "false"
+    }
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "url": "http://127.0.0.1:17836/session?sid=wugang-changye-d136ee4f",
+  "bodyText": "雾港·长夜\n· 返回首页\n记忆回廊\n§ STUDIO\n工作室配置\n当前会话\n进行中 · 第 0 回合\n\nwugang-changye-d136ee4f\n\n活跃模型\n\nstory\n\ndeepseek-v4-flash\n\n加载的插件\n17/25\n自定义插件与高级设置\n角色创建\n开局准备\n场景舞台\n跑团规则\n世界维度\n任务日志\n骰子判定\n行囊\n关系图谱\n隐藏事件\n世界时间\n对话叙事\n叙事\n好感度\n回复变体\n设定图鉴\n行动建议\n故事记忆\n世界事实提取\n角色资料\n配乐\n历史压缩\n世界规则\n雾港记忆回廊\n雾港离线回顾\n设置\n新建会话\n当前目标\n把旧船票出示给沈曼\n寻找周砚生\n0 / 10\n行囊\n旧船票\n世界\n雾港·长夜\n准备中\n文本\n舞台\n§ 故事开场\ninvestigation\nmystery\nvisual-novel\n雾港·长夜\n\n1937 年冬，临州港一名理货员失踪。你是来访的报社记者，手里唯一的凭据是一张被剪了两次的旧船票。\n\n开始冒险\n⏎\n发送\n世界\n角色\n世界时间\n时间规则\n立绘\n规则\n场景\n任务\n行囊\n记忆\n雾港·长夜\n\n1937 年冬，临州是一座虚构的沿江商埠。河雾贴着西埠的木桩往上爬，末班渡轮的汽笛传到城里时，往往已经过了点。临州晚报夜里仍在排字，百乐门的乐队则要到十一点才散。\n\n开场\n\n你是刚到临州的报社记者。两天前，临州晚报收到理货员周砚生寄来的短笺，只有一句「要是我误了交班，去百乐门找沈曼」。信里夹着一张旧船票。昨晚，周砚生没有到西埠交班。你把短笺交给值夜编辑，抄下一份并带着旧船票来到百乐门。\n\n乐队在返场。你从侧门走进百乐门后台，化妆镜边的灯泡暖得发黄。歌手沈曼卸去一边的耳坠，抬眼打量你湿透的衣袖。\n\n「还没散场。您找谁？」\n\n可以打听的人\n沈曼在百乐门唱歌。她认识码头上的人，说话慢，回答问题之前常先问对方为什么想知道。\n顾行舟是巡捕房探长，接过码头的报失材料。他记时间、编号和在场的人，口头传闻很难说服他。\n阿鬼在西埠替渡工传递口信。他熟悉夜里的路和谁会上哪班船，接活会先确认自己能否平安脱身。\n界面设置",
+  "stageView": false,
+  "gameComposer": {
+    "tag": "DIV",
+    "testid": "game-composer",
+    "disabled": null,
+    "dataExecuting": "false",
+    "value": "",
+    "cls": "ui-composer border-t border-(--rule-color) shrink-0 px-3 md:px-4 py-4 md:py-5 bg",
+    "visible": true
+  },
+  "gameComposerInput": {
+    "tag": "INPUT",
+    "testid": "game-composer-input",
+    "disabled": true,
+    "dataExecuting": null,
+    "value": "",
+    "cls": "flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-base outline-none disabled:opac",
+    "visible": true
+  },
+  "stageDecisionInput": null,
+  "testids": [
+    "game-layout",
+    "left-panel",
+    "_r_19_",
+    "center-panel",
+    "stage-backdrop",
+    "game-composer",
+    "game-composer-input",
+    "_r_1b_",
+    "right-panel"
+  ],
+  "textareas": [],
+  "buttons": [
+    {
+      "label": null,
+      "text": "雾港·长夜 · 返回首页",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "记忆回廊",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "角色创建",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "角色创建: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "开局准备",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "开局准备: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "场景舞台",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "场景舞台: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "跑团规则",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "跑团规则: 开启插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "世界维度",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "世界维度: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "任务日志",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "任务日志: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "骰子判定",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "骰子判定: 开启插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "行囊",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "行囊: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "关系图谱",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "关系图谱: 开启插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "隐藏事件",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "隐藏事件: 开启插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "世界时间",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "世界时间: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "对话叙事",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "对话叙事: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "叙事",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "叙事: 开启插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "好感度",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "好感度: 开启插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "回复变体",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "回复变体: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "设定图鉴",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "设定图鉴: 开启插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "行动建议",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "行动建议: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": null,
+      "text": "故事记忆",
+      "disabled": false,
+      "testid": null
+    },
+    {
+      "label": "故事记忆: 关闭插件",
+      "text": "",
+      "disabled": false,
+      "testid": null
+    }
+  ],
+  "wgGenerating": false,
+  "repro": {
+    "eventsources": [
+      {
+        "at": 1796809901926,
+        "url": "/api/events/stream?sessionId=wugang-changye-d136ee4f&topics=plugin%2Csystem%2Cgame%2Cruntime%2Cjob%2Cstate"
+      }
+    ],
+    "fetches": [
+      {
+        "at": 1796809901913,
+        "url": "/api/config/info",
+        "method": "GET"
+      },
+      {
+        "at": 1796809901932,
+        "url": "/api/config/server-settings",
+        "method": "GET"
+      },
+      {
+        "at": 1796809901937,
+        "url": "/api/health",
+        "method": "GET"
+      },
+      {
+        "at": 1796809901973,
+        "url": "/api/presets",
+        "method": "GET"
+      },
+      {
+        "at": 1796809901973,
+        "url": "/api/plugins",
+        "method": "GET"
+      },
+      {
+        "at": 1796809901973,
+        "url": "/api/worlds",
+        "method": "GET"
+      },
+      {
+        "at": 1796809901973,
+        "url": "/api/llm-config",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902139,
+        "url": "/api/sessions/wugang-changye-d136ee4f",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902152,
+        "url": "/api/sessions/wugang-changye-d136ee4f",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902162,
+        "url": "/api/sessions/wugang-changye-d136ee4f/execution",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902172,
+        "url": "/api/ui-specs?sessionId=wugang-changye-d136ee4f",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902172,
+        "url": "/api/events/stream?sessionId=wugang-changye-d136ee4f&topics=plugin%2Csystem%2Cgame%2Cruntime%2Cjob%2Cstate",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902180,
+        "url": "/api/sessions/wugang-changye-d136ee4f",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902184,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/char-creator",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902184,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/character-blueprint",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902184,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/core-quest",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902184,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/inventory",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902185,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/living-world-rules",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902185,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/memory",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902185,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/scene-stage",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902185,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/world-init",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902185,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/world-time",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902185,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/branch-reply/message",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902185,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/guide/message",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902195,
+        "url": "/api/sessions/wugang-changye-d136ee4f",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902270,
+        "url": "/api/worlds/wugang-changye",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902270,
+        "url": "/api/health",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902283,
+        "url": "/api/sessions/wugang-changye-d136ee4f/ui-slots",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902288,
+        "url": "/api/sessions/wugang-changye-d136ee4f/memory-index",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902288,
+        "url": "/api/sessions/wugang-changye-d136ee4f/media/image-flow",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902288,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugins",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902288,
+        "url": "/api/ui-specs?sessionId=wugang-changye-d136ee4f",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902349,
+        "url": "/api/sessions/wugang-changye-d136ee4f/media/image-flow",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902350,
+        "url": "/api/ui-specs?sessionId=wugang-changye-d136ee4f",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902350,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902425,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/char-creator",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902426,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/character-blueprint",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902426,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/core-quest",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902426,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/inventory",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902426,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/living-world-rules",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902427,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/memory",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902427,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/scene-stage",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902427,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/world-init",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902427,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/world-time",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902427,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/branch-reply/message",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902427,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugin-data/guide/message",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902428,
+        "url": "/api/sessions/wugang-changye-d136ee4f/plugins",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902428,
+        "url": "/api/sessions/wugang-changye-d136ee4f/suspensions",
+        "method": "GET"
+      },
+      {
+        "at": 1796809902430,
+        "url": "/api/sessions/wugang-changye-d136ee4f/wugang-recap",
+        "method": "POST"
+      },
+      {
+        "at": 1796809902498,
+        "url": "/api/sessions/wugang-changye-d136ee4f/media/image-flow",
+        "method": "GET"
+      },
+      {
+        "at": 1796809903439,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809904944,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809906429,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809907929,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      }
+    ],
+    "actions": []
+  }
+}

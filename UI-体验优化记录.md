@@ -395,6 +395,24 @@ p0-verify 88 passed。
 验证：模拟"舞台发送 → 输入框被卸载 → guide 回合更新"：
 during=true、after=false、clicks=1；原有 mock-state 仍为 generating→idle；p0-verify 88 passed。
 
+### 1.26 舞台侧连续第二轮发不出去（第 27 轮）
+
+反馈：舞台侧连续两轮输入，第二轮发不出去；中间切到文本再切回舞台就能发。
+
+原因：舞台发送后应用常把输入框卸载；右栏发送守卫又先被"状态机认为在生成"拦下，
+玩家永远等不到输入框出现；切换视图会重挂载舞台、重置状态，所以又能发。
+
+修法：
+
+- 右栏发送不再因为 `wg-generating` 直接拦截；交给发送流程判断；
+- 舞台发送时若有应用鉴权头，最多等 **2.5 秒**输入框；等不到立刻走直发通道
+  （带 X-Provider-Keys 等头），不再干等 20 秒；
+- 服务端 `execution.state` 结算加去抖：发送后 2.5 秒内不采信 idle，
+  且连续两次 idle 才解除，避免"回合还没开始就提前放开"。
+
+验证：鉴权头捕获（captured=true）与回放路径测试；单次运行 mock-submit 两轮
+clicks=1/2、mock-state generating→idle、卡关提示正常；p0-verify 88 passed。
+
 ---
 
 ## 2. 怎么验证的

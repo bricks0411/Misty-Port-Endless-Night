@@ -1,0 +1,49 @@
+{
+  "sid": "wugang-changye-d136ee4f",
+  "polled": {
+    "fetches": [
+      {
+        "at": 1796809902350,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809903439,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809904944,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809906429,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809907929,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809909432,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      },
+      {
+        "at": 1796809910954,
+        "url": "/api/sessions/wugang-changye-d136ee4f/view",
+        "method": "GET"
+      }
+    ],
+    "eventsources": [
+      {
+        "at": 1796809901926,
+        "url": "/api/events/stream?sessionId=wugang-changye-d136ee4f&topics=plugin%2Csystem%2Cgame%2Cruntime%2Cjob%2Cstate"
+      }
+    ],
+    "generating": false
+  }
+}
