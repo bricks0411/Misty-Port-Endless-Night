@@ -89,6 +89,7 @@ export function createStoryPanel({ host, onChoose }) {
     pendingNotice.textContent = `已发送：${pendingLabel.slice(0, 24)} · 等待回应 ${seconds}s…`;
   }
   function setPending(text) {
+
     pendingSignature = lastSignature;
     pendingStartedAt = Date.now();
     pendingLabel = text;
@@ -99,9 +100,10 @@ export function createStoryPanel({ host, onChoose }) {
     window.clearInterval(pendingTick);
     pendingTick = window.setInterval(renderPending, 1000);
     window.clearTimeout(pendingTimer);
-    pendingTimer = window.setTimeout(clearPending, 180000);
+    pendingTimer = window.setTimeout(clearPending, 90000);
   }
   function clearPending() {
+
     window.clearTimeout(pendingTimer);
     window.clearInterval(pendingTick);
     pendingTimer = 0;
@@ -186,10 +188,20 @@ export function createStoryPanel({ host, onChoose }) {
   async function send(text) {
     const value = typeof text === "string" ? text.trim() : "";
     if (!value || root.dataset.pending) return false;
-    const result = await onChoose(value);
-    if (result === false) return false;
-    composerInput.value = "";
+    // 先进入等待态：直发路径可能在 onChoose 返回前就收到"完成"事件，
+    // 后置 setPending 会把刚解除的等待又挂回去。
     setPending(value);
+    let result = false;
+    try {
+      result = await onChoose(value);
+    } catch {
+      result = false;
+    }
+    if (result === false) {
+      clearPending();
+      return false;
+    }
+    composerInput.value = "";
     return true;
   }
 

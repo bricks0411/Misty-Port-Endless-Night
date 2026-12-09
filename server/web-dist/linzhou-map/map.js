@@ -629,6 +629,14 @@ function openSettings() {
 }
 
 
+/** 本回合结束后解除等待（直发路径没有输入框可观察，只能靠 SSE 事件）。 */
+function settlePending(message) {
+
+  if (storyPanel?.isPending()) storyPanel.clearPending();
+  if (message) updateNotice(message);
+  refresh();
+}
+
 /** 直接走应用同一条行动接口（不依赖舞台 DOM 是否挂载）。 */
 async function postActionDirect(sessionId, text) {
   try {
@@ -646,19 +654,54 @@ async function postActionDirect(sessionId, text) {
       const body = await response.json().catch(() => null);
       const message = body?.error?.message ?? body?.error ?? response.status;
       updateNotice("发送失败：" + message);
+      if (storyPanel?.isPending()) storyPanel.clearPending();
       return false;
     }
-    // 响应是 SSE 流；后台读干净，避免连接堆积。
+    // 响应是 SSE 流：顺带解析回合事件，失败/完成时解除等待并提示。
     void (async () => {
       try {
         const reader = response.body?.getReader();
         if (!reader) return;
+        const decoder = new TextDecoder();
+        let buffer = "";
         for (;;) {
-          const { done } = await reader.read();
+          const { done, value } = await reader.read();
           if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          let index = buffer.indexOf("\n\n");
+          while (index >= 0) {
+            const chunk = buffer.slice(0, index);
+            buffer = buffer.slice(index + 2);
+            index = buffer.indexOf("\n\n");
+            const data = chunk
+              .split("\n")
+              .filter((line) => line.startsWith("data:"))
+              .map((line) => line.slice(5).trim())
+              .join("\n");
+            if (!data) continue;
+            let envelope = null;
+            try {
+              envelope = JSON.parse(data);
+            } catch {
+              continue;
+            }
+            const type = String(envelope?.type ?? envelope?.event ?? "");
+
+            const payload = envelope?.payload ?? envelope;
+            if (type === "execution.completed") {
+              settlePending("回应已完成，可以继续行动。");
+            } else if (/failed|error/i.test(type)) {
+              const detail =
+                payload?.message ??
+                payload?.error?.message ??
+                payload?.error ??
+                "未知错误";
+              settlePending("本回合失败：" + String(detail));
+            }
+          }
         }
       } catch {
-        // 流被中断不影响行动本身
+        // 流中断不影响行动本身
       }
     })();
     return true;
@@ -667,7 +710,6 @@ async function postActionDirect(sessionId, text) {
     return false;
   }
 }
-
 async function submitAction(text) {
   const findInput = () =>
     document.querySelector('[data-testid="stage-decision-input"]');

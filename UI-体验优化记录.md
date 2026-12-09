@@ -276,6 +276,27 @@ p0-verify 88 passed。
 验证：mock-direct（页面上没有输入框、拦截 fetch）确认请求体正确、输入框清空、进入等待态；
 mock-submit / mock-gap 确认 DOM 路径仍然优先；p0-verify 88 passed。
 
+### 1.20 回合失败/完成由 SSE 通知，等待不再挂死（第 21 轮）
+
+反馈：一次回应等了 139 秒仍未结束。
+
+排查：查 `turn_results` 发现该回合 `commit_status=failed`，`chat-mode-narrator` 报
+`No API key for DeepSeek`——回合其实立刻失败了，但前端没有任何信号：
+直发路径只发起请求就返回，等待条只能靠"输入框可用/剧情更新"，失败时两者都不会发生，
+于是挂到超时。同时发现一个竞态：直发时 SSE 的"完成"事件可能早于 `setPending`，
+刚解除的等待又被挂回去。
+
+修法：
+
+- 直发路径解析 `/api/actions` 的 SSE 事件：`execution.completed` 或 `*.failed`
+  立即解除等待，失败时显示服务端错误；DOM 路径仍靠输入框就绪判定；
+- 等待态改为**先 setPending 再发**，避免"完成事件早于 setPending"的竞态；
+- 等待上限 180 秒 → 90 秒，兜底不会无限挂。
+- 说明：本机失败原因是模型未配 Key（DeepSeek），需在「游戏设置」里配置。
+
+验证：mock-direct（SSE 返回 execution.completed）→ pending 设置后被清除；
+mock-choice 仍然等待条显示→输入框恢复后解除；p0-verify 88 passed。
+
 ---
 
 ## 2. 怎么验证的

@@ -390,7 +390,7 @@ async function screenshot(url, outPath, cookies) {
           window.fetch = async (url, init) => {
             if (String(url).includes('/api/actions')) {
               calls.push(JSON.parse(init.body));
-              return new Response('event: done\\ndata: {}\\n\\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+              return new Response('data: {"type":"execution.completed","payload":{}}\\n\\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
             }
             return realFetch(url, init);
           };
@@ -406,6 +406,7 @@ async function screenshot(url, outPath, cookies) {
             composerValue: composer.value,
             notice: document.querySelector('.wg-map-tools output')?.textContent ?? '',
             pending: document.querySelector('.wg-story')?.dataset.pending ?? null,
+
           };
         })()`,
         returnByValue: true,
