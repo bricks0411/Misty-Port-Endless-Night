@@ -46,6 +46,7 @@ const MOCK_SUBMIT = argOf("--mock-submit", "");
 const MOCK_CHOICE = args.includes("--mock-choice");
 const MOCK_GAP = args.includes("--mock-gap");
 const MOCK_DIRECT = args.includes("--mock-direct");
+const MOCK_HIDDEN = args.includes("--mock-hidden");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -377,6 +378,50 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_HIDDEN) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          window.__clicks = 0;
+          window.__actionPosts = 0;
+          const realFetch = window.fetch;
+          window.fetch = async (url, init) => {
+            if (String(url).includes('/api/actions')) window.__actionPosts += 1;
+            return realFetch(url, init);
+          };
+          const input = document.createElement('textarea');
+          input.setAttribute('data-testid', 'stage-decision-input');
+          input.style.display = 'none';
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = '发送';
+          button.style.display = 'none';
+          button.addEventListener('click', () => {
+            window.__clicks += 1;
+            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+            setter.call(input, '');
+          });
+          stage.append(input, button);
+          const composer = document.querySelector('.wg-composer-input');
+          const sendButton = document.querySelector('.wg-composer-send');
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+          setter.call(composer, '隐藏发送键测试');
+          composer.dispatchEvent(new Event('input', { bubbles: true }));
+          sendButton.click();
+          await new Promise((r) => setTimeout(r, 2400));
+          return { clicks: window.__clicks, actionPosts: window.__actionPosts, composerValue: composer.value };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("隐藏键测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_DIRECT) {

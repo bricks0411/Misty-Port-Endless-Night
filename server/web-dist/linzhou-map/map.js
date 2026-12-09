@@ -762,10 +762,10 @@ async function submitAction(text) {
     await new Promise((resolve) => setTimeout(resolve, 120));
   }
 
-  const visible = (button) =>
-    button instanceof HTMLButtonElement &&
-    !button.disabled &&
-    (button.offsetParent !== null || button.getClientRects().length > 0);
+  // 应用自带的发送键被我们的沉浸样式隐藏了（display:none），但点击仍然有效，
+  // 而且它才会带上 X-Provider-Keys 等鉴权头。所以"隐藏但可用"也要点。
+  const usable = (button) =>
+    button instanceof HTMLButtonElement && !button.disabled;
   const pickSend = () => {
     const candidates = [];
     if (liveInput.nextElementSibling instanceof HTMLButtonElement) {
@@ -779,7 +779,7 @@ async function submitAction(text) {
     const parent = liveInput.parentElement;
     if (parent) candidates.push(...parent.querySelectorAll("button"));
     const scoreOf = (button) => {
-      if (!visible(button)) return -1;
+      if (!usable(button)) return -1;
       let score = 0;
       if (button === liveInput.nextElementSibling) score += 6;
       if (button === liveInput.previousElementSibling) score += 3;
@@ -787,6 +787,10 @@ async function submitAction(text) {
       if (/发送|提交|send|submit/i.test(label)) score += 3;
       if (button.type === "submit") score += 2;
       if (button.parentElement === liveInput.parentElement) score += 2;
+      // 可见的优先，但隐藏的（被我们 CSS 藏起来的应用发送键）仍可点。
+      if (button.offsetParent === null && button.getClientRects().length === 0) {
+        score -= 1;
+      }
       return score;
     };
     return candidates

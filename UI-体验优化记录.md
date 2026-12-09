@@ -297,6 +297,25 @@ mock-submit / mock-gap 确认 DOM 路径仍然优先；p0-verify 88 passed。
 验证：mock-direct（SSE 返回 execution.completed）→ pending 设置后被清除；
 mock-choice 仍然等待条显示→输入框恢复后解除；p0-verify 88 passed。
 
+### 1.21 舞台与文本不同步：直发路径漏了模型的鉴权头（第 22 轮)
+
+反馈：文本框对话正常且快；舞台对话框输入后又出现"没回应/一直等"。
+
+排查：应用把玩家配置的模型 Key 存在浏览器里，每次请求通过 `X-Provider-Keys`
+请求头带给服务端（服务端 `serverKeyConfigured=false` 也能用）。文本模式走应用自己的
+fetch，天然带上；我们的直发兜底直接 `POST /api/actions`，头没带，服务端就报
+`No API key for DeepSeek`，回合立刻失败——所以只有舞台出问题。
+
+修法：
+
+- 发送键改为"**隐藏但可用也点**"：应用自带的发送键被我们沉浸样式 `display:none`，
+  但程序化点击仍有效，而且会带上 `X-Provider-Keys`；这是首选路径；
+- 只有真的找不到发送键/输入框时才走直发兜底（不带头，可能因 Key 失败）；
+- 隐藏发送键测试：clicks=1 且没有触发直发。
+
+说明：应用没有把 Key 交给服务端持久化，而是浏览器随请求携带，所以任何绕过应用
+fetch 的发送方式都要自己带上这个头，否则一定报缺 Key。
+
 ---
 
 ## 2. 怎么验证的
