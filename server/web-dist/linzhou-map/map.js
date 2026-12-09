@@ -629,27 +629,67 @@ function openSettings() {
 }
 
 
+/** 直接走应用同一条行动接口（不依赖舞台 DOM 是否挂载）。 */
+async function postActionDirect(sessionId, text) {
+  try {
+    const response = await fetch("/api/actions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        requestId: crypto.randomUUID(),
+        type: "send_message",
+        sessionId,
+        payload: { content: text },
+      }),
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => null);
+      const message = body?.error?.message ?? body?.error ?? response.status;
+      updateNotice("发送失败：" + message);
+      return false;
+    }
+    // 响应是 SSE 流；后台读干净，避免连接堆积。
+    void (async () => {
+      try {
+        const reader = response.body?.getReader();
+        if (!reader) return;
+        for (;;) {
+          const { done } = await reader.read();
+          if (done) break;
+        }
+      } catch {
+        // 流被中断不影响行动本身
+      }
+    })();
+    return true;
+  } catch (error) {
+    updateNotice("发送失败：" + (error?.message ?? "网络错误"));
+    return false;
+  }
+}
+
 async function submitAction(text) {
   const findInput = () =>
     document.querySelector('[data-testid="stage-decision-input"]');
+  const sessionId = sceneState.session;
+  // 回合收尾时应用会短暂卸载输入框；等一小会儿，等不到就直接走 API，
+  // 不再让玩家看到"对话栏还没就绪"这种死路提示。
   let input = findInput();
-  // 回合收尾时应用会短暂卸载再重建输入框；此时点击发送不能立刻判失败，
-  // 要等它出现/重新可用（最多 20 秒），否则会出现"按钮已高亮但说未就绪"。
-  const deadline = Date.now() + 20000;
+  const readyDeadline = Date.now() + 6000;
   while (
     (!input || input.disabled || input.readOnly || !input.isConnected) &&
-    Date.now() < deadline
+    Date.now() < readyDeadline
   ) {
     await new Promise((resolve) => setTimeout(resolve, 200));
     input = findInput();
   }
   if (!input || input.disabled || input.readOnly) {
-    updateNotice("对话栏还没就绪（已等 20 秒），请稍后再试。");
-    return false;
+    updateNotice("应用对话栏未出现，改为直接提交行动…");
+    return postActionDirect(sessionId, text);
   }
-  // 写值：优先模拟真实输入。应用的输入框是 React 受控组件，
-  // execCommand('insertText') 会触发完整的 beforeinput/input 事件链，
-  // React 才能把内部状态同步过去、让发送键解除 disabled。
+
+  // 写值：优先模拟真实输入（React 受控组件能收到 beforeinput/input），
+  // 失败再退回原生 setter + input 事件。
   const forceSet = (target) => {
     const setter = Object.getOwnPropertyDescriptor(
       HTMLTextAreaElement.prototype,
@@ -660,8 +700,6 @@ async function submitAction(text) {
     target.dispatchEvent(new Event("change", { bubbles: true }));
   };
   const write = (target) => {
-    // 输入框被 `.wg-playing-field` 隐藏时无法聚焦，execCommand 会失败；
-    // 这种情况下直接走 setter + input 事件（React 同样能收到）。
     try {
       target.focus();
       target.select?.();
@@ -688,7 +726,6 @@ async function submitAction(text) {
     (button.offsetParent !== null || button.getClientRects().length > 0);
   const pickSend = () => {
     const candidates = [];
-    // 应用的发送键就在输入框旁边，优先相邻兄弟，再退到 form / 父容器。
     if (liveInput.nextElementSibling instanceof HTMLButtonElement) {
       candidates.push(liveInput.nextElementSibling);
     }
@@ -715,7 +752,6 @@ async function submitAction(text) {
       .sort((a, b) => scoreOf(b) - scoreOf(a))[0];
   };
 
-  // React 状态更新需要一帧：最多等 1.5 秒让发送键解除 disabled。
   let send = null;
   const sendDeadline = Date.now() + 1500;
   while (Date.now() < sendDeadline) {
@@ -724,15 +760,17 @@ async function submitAction(text) {
     if (send) break;
     await new Promise((resolve) => setTimeout(resolve, 80));
   }
-  if (send) send.click();
+  if (!send) {
+    updateNotice("应用发送键不可用，改为直接提交行动…");
+    return postActionDirect(sessionId, text);
+  }
+  send.click();
 
-  // 判断这一击是否被接受：输入框被清空/禁用，说明应用开始处理了。
   await new Promise((resolve) => setTimeout(resolve, 320));
   const after = findInput();
   const handled =
     !after || after.disabled || after.value.trim() !== text.trim();
   if (!handled) {
-    // 应用的表单可能只认回车：补一次 Enter。
     const target = after ?? liveInput;
     target.focus();
     for (const type of ["keydown", "keypress", "keyup"]) {
@@ -751,13 +789,12 @@ async function submitAction(text) {
     const okAgain =
       !settled || settled.disabled || settled.value.trim() !== text.trim();
     if (!okAgain) {
-      updateNotice("这条行动没发出去：应用可能还在生成上一轮，稍等再试。");
+      updateNotice("这条行动没发出去，请稍后再试。");
       return false;
     }
   }
   return true;
 }
-
 function sceneAction(scene) {
   // P0：不再把"是否抵达"交给叙事模型裁量。
   // 旧文案是「…请交代我是否抵达，只有真正到达时才切换当前场景。」——既把

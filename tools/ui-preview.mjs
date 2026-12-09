@@ -45,6 +45,7 @@ const SETTINGS_JSON = argOf("--settings", "");
 const MOCK_SUBMIT = argOf("--mock-submit", "");
 const MOCK_CHOICE = args.includes("--mock-choice");
 const MOCK_GAP = args.includes("--mock-gap");
+const MOCK_DIRECT = args.includes("--mock-direct");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -376,6 +377,43 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_DIRECT) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const calls = [];
+          const realFetch = window.fetch;
+          window.fetch = async (url, init) => {
+            if (String(url).includes('/api/actions')) {
+              calls.push(JSON.parse(init.body));
+              return new Response('event: done\\ndata: {}\\n\\n', { status: 200, headers: { 'content-type': 'text/event-stream' } });
+            }
+            return realFetch(url, init);
+          };
+          const composer = document.querySelector('.wg-composer-input');
+          const sendButton = document.querySelector('.wg-composer-send');
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+          setter.call(composer, '直接提交的测试行动');
+          composer.dispatchEvent(new Event('input', { bubbles: true }));
+          sendButton.click();
+          await new Promise((r) => setTimeout(r, 8200));
+          return {
+            calls,
+            composerValue: composer.value,
+            notice: document.querySelector('.wg-map-tools output')?.textContent ?? '',
+            pending: document.querySelector('.wg-story')?.dataset.pending ?? null,
+          };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("直发测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_GAP) {
