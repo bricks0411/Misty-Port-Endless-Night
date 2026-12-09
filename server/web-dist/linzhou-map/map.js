@@ -44,6 +44,8 @@ const DEFAULT_SETTINGS = Object.freeze({
   fieldFill: "contain",// 场景画面：contain=按比例居中，fill=尽量填满可用区域
   walkSpeed: 100,      // 行走速度（60–160）
   showHotspots: true,  // 靠近时高亮可互动点
+  showKeys: true,      // 舞台左下角的键位提示条
+  showChoices: true,   // 右栏每轮的剧情/提示选项
   immersive: true,     // 沉浸模式：舞台视图下隐藏应用侧栏，构图更接近单屏游戏
 });
 let mapSettings = loadSettings();
@@ -100,6 +102,13 @@ function applySettings() {
   // 同时把标记挂在 stage 自己身上：应用可能重写 <html> 的 class，
   // 用 :has() 从 stage 反向隐藏两侧栏更稳。
   stage?.classList.toggle("wg-immersive", mapSettings.immersive);
+
+  // 新增的提示类 UI 严格跟随设置：键位条、右栏提示选项都可以单独关掉。
+  field?.bar?.classList.toggle("wg-hide-bar", !mapSettings.showKeys);
+  storyPanel?.root?.classList.toggle(
+    "wg-hide-choices",
+    !mapSettings.showChoices,
+  );
 
   updateObjective();
 }
@@ -168,20 +177,38 @@ function syncStageComposition() {
   const frameEl = stage.querySelector(".wg-frame");
   if (!frameEl) return;
   const stageRect = stage.getBoundingClientRect();
-  // 画面必须同时受舞台宽高约束：上方回顾卡展开会让舞台变矮，
-  // 只按 100dvh 算宽度会让画框溢出并被裁掉。
+  const panelWidth = storyPanel?.root ? storyPanel.root.offsetWidth || 368 : 0;
+  const panelVisible = Boolean(storyPanel?.root && !storyPanel.root.hidden);
+  // 应用自己的右侧栏（关掉沉浸模式时可能出现）：右栏必须让开它。
+  const appRight = document.querySelector('[data-testid="right-panel"]');
+  const appRightRect =
+    appRight && getComputedStyle(appRight).display !== "none"
+      ? appRight.getBoundingClientRect()
+      : null;
   const fieldEl = frameEl.closest(".wg-field");
   if (fieldEl) {
     const fieldRect = fieldEl.getBoundingClientRect();
-    const availW = fieldEl.clientWidth;
+    const availW = Math.max(320, fieldEl.clientWidth);
     // 同时受「舞台内可用高度」和「视口剩余高度」约束：
     // 上方回顾卡展开后，舞台底边可能在视口之外，只按容器高度算会被裁掉。
     const viewportRoom = window.innerHeight - fieldRect.top - 44;
-    const availH = Math.max(160, Math.min(fieldEl.clientHeight - 4, viewportRoom));
-    if (availW > 0) {
-      const width = Math.floor(Math.min(availW, availH * (1586 / 992)));
-      frameEl.style.width = width + "px";
-    }
+    const availH = Math.max(
+      160,
+      Math.min(fieldEl.clientHeight - 4, viewportRoom),
+    );
+    // 右栏显示时，画框改为左对齐，并在宽度上给它留出「面板 + 间距」，
+    // 否则居中会让画框压到右栏下面。
+    const rightRoom = panelVisible
+      ? Math.max(
+          320,
+          window.innerWidth - 16 - panelWidth - 24 - (fieldRect.left + 8),
+        )
+      : availW;
+    const width = Math.floor(
+      Math.min(availW, rightRoom, availH * (1586 / 992)),
+    );
+    frameEl.style.width = width + "px";
+    frameEl.style.justifySelf = panelVisible ? "start" : "";
   }
   const frameRect = frameEl.getBoundingClientRect();
   if (questCard && frameRect.width > 0) {
@@ -192,14 +219,29 @@ function syncStageComposition() {
     // 右栏固定到视口：上方卡片展开/页面滚动时不会跟着掉出屏幕。
     const toolsRect = toolbar?.getBoundingClientRect();
     const top = Math.max(12, Math.round((toolsRect?.bottom ?? 60) + 10));
-    const panelWidth = storyPanel.root.offsetWidth || 368;
-    const right = Math.max(
+    let right = Math.max(
       16,
       Math.round(window.innerWidth - (frameRect.right + 24 + panelWidth)),
     );
+    if (appRightRect) {
+      right = Math.max(
+        right,
+        Math.round(window.innerWidth - appRightRect.left + 16),
+      );
+    }
     storyPanel.root.style.top = top + "px";
     storyPanel.root.style.right = right + "px";
     storyPanel.root.style.bottom = "12px";
+  }
+  // 键位条固定在视口左下；应用左侧栏可见时让到它右边，避免互相遮挡。
+  const bar = field?.bar;
+  if (bar) {
+    const appLeft = document.querySelector('[data-testid="left-panel"]');
+    const appLeftRect =
+      appLeft && getComputedStyle(appLeft).display !== "none"
+        ? appLeft.getBoundingClientRect()
+        : null;
+    bar.style.left = `${appLeftRect ? Math.round(appLeftRect.right + 12) : 14}px`;
   }
 }
 
@@ -511,6 +553,16 @@ function openSettings() {
     settingRow("显示当前目标", "舞台左上角的黄色目标条", checkbox("showObjective")),
     settingRow("显示操作提示", "首次进入时的那句提示", checkbox("showTips")),
     settingRow("提示自动收起", "做过一次行动后隐藏提示", checkbox("autoHideTips")),
+    settingRow(
+      "显示剧情选项",
+      "右栏每轮给出的提示选项；关掉后只保留输入框",
+      checkbox("showChoices"),
+    ),
+    settingRow(
+      "显示键位提示",
+      "舞台左下角的 WASD / E / Tab / Esc 提示条",
+      checkbox("showKeys"),
+    ),
     settingRow("场景画面填充", "画面偏小或留白太多时可以切换", fieldFill),
     settingRow("高亮可互动点", "靠近时用更亮的标记提示", checkbox("showHotspots")),
     settingRow(
@@ -550,13 +602,24 @@ function openSettings() {
 
 
 async function submitAction(text) {
-  const input = stage?.querySelector(id("stage-decision-input"));
-  if (!input || input.disabled) {
-    updateNotice("请先读完当前对白或等本回合结束，再从地图操作。");
+  const findInput = () =>
+    document.querySelector('[data-testid="stage-decision-input"]');
+  let input = findInput();
+  if (!input) {
+    updateNotice("对话栏还没就绪，请等本回合结束后再试。");
     return false;
   }
-  if (input.value.trim()) {
-    updateNotice("输入框里还有草稿，请先发送或清空。");
+  // 应用在回合执行中会禁用输入框；最多等 8 秒让它重新可用。
+  const deadline = Date.now() + 8000;
+  while (
+    (!input || input.disabled || input.readOnly || !input.isConnected) &&
+    Date.now() < deadline
+  ) {
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    input = findInput();
+  }
+  if (!input || input.disabled || input.readOnly) {
+    updateNotice("请先读完当前对白或等本回合结束，再从地图操作。");
     return false;
   }
   const setter = Object.getOwnPropertyDescriptor(
@@ -566,16 +629,65 @@ async function submitAction(text) {
   setter.call(input, text);
   input.dispatchEvent(new Event("input", { bubbles: true }));
   await new Promise((resolve) => requestAnimationFrame(resolve));
-  const send = input.nextElementSibling;
-  if (
-    input.value !== text ||
-    !(send instanceof HTMLButtonElement) ||
-    send.disabled
-  ) {
-    updateNotice("请在原来的对话栏中发送这项行动。");
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+
+  // React 可能替换节点：提交前重新查询，别点旧按钮。
+  const liveInput = findInput() ?? input;
+  const candidates = [];
+  // 优先用紧挨着输入框的按钮（应用的发送键就在旁边），
+  // 再退到 form / 父容器，避免误点舞台上的其它按钮。
+  if (liveInput.nextElementSibling instanceof HTMLButtonElement) {
+    candidates.push(liveInput.nextElementSibling);
+  }
+  if (liveInput.previousElementSibling instanceof HTMLButtonElement) {
+    candidates.push(liveInput.previousElementSibling);
+  }
+  const form = liveInput.closest("form");
+  if (form) candidates.push(...form.querySelectorAll("button"));
+  const parent = liveInput.parentElement;
+  if (parent) candidates.push(...parent.querySelectorAll("button"));
+  const visible = (button) =>
+    button instanceof HTMLButtonElement &&
+    !button.disabled &&
+    (button.offsetParent !== null || button.getClientRects().length > 0);
+  const scoreOf = (button) => {
+    if (!visible(button)) return -1;
+    let score = 0;
+    if (button === liveInput.nextElementSibling) score += 6;
+    if (button === liveInput.previousElementSibling) score += 3;
+    const label = `${button.textContent} ${button.getAttribute("aria-label") ?? ""}`;
+    if (/发送|提交|send|submit/i.test(label)) score += 3;
+    if (button.type === "submit") score += 2;
+    // 离输入框越近越可信：同一个父容器 +2。
+    if (button.parentElement === liveInput.parentElement) score += 2;
+    return score;
+  };
+  const send = candidates
+    .filter((button) => scoreOf(button) > 0)
+    .sort((a, b) => scoreOf(b) - scoreOf(a))[0];
+  if (!send) {
+    updateNotice("找不到发送按钮，请等本回合结束后再试。");
     return false;
   }
   send.click();
+
+  // 有些版本的表单只认回车：点完仍未清空就补一次 Enter。
+  await new Promise((resolve) => setTimeout(resolve, 260));
+  const after = findInput();
+  if (after && after.value.trim() === text.trim()) {
+    after.focus();
+    for (const type of ["keydown", "keypress", "keyup"]) {
+      after.dispatchEvent(
+        new KeyboardEvent(type, {
+          key: "Enter",
+          code: "Enter",
+          keyCode: 13,
+          which: 13,
+          bubbles: true,
+        }),
+      );
+    }
+  }
   return true;
 }
 
@@ -1359,6 +1471,7 @@ async function refresh() {
     updateStoryPanel();
     updateExploreButton();
     if (sceneState.explore) await applyExploreResult(sceneState.explore);
+    applySettings();
     syncStageComposition();
   } catch {
     // A refresh failure leaves the last confirmed location visible.

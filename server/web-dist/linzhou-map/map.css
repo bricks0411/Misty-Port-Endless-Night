@@ -1418,3 +1418,10 @@ html.wg-immersive [data-testid="left-panel"],
     font-size: calc(0.82rem * var(--wg-ui-scale, 1));
   }
 }
+/* 设置项：键位提示条 / 右栏提示选项可单独关闭 */
+.wg-field-bar.wg-hide-bar {
+  display: none !important;
+}
+.wg-story.wg-hide-choices .wg-story-choices {
+  display: none !important;
+}

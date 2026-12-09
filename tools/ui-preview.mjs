@@ -41,10 +41,13 @@ const NO_STORY = args.includes("--no-story");
 const SUBMIT = argOf("--submit", "");
 const INJECT_TOP = Number(argOf("--inject-top", "0"));
 const SETTLE = Number(argOf("--settle", "0"));
+const SETTINGS_JSON = argOf("--settings", "");
+const MOCK_SUBMIT = argOf("--mock-submit", "");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
   minimal: { showTips: false, showObjective: false },
+  nohints: { showChoices: false, showKeys: false },
   slow: { walkSpeed: 70 },
 };
 const CHROME = process.env.WG_CHROME ?? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
@@ -196,7 +199,9 @@ async function screenshot(url, outPath, cookies) {
     );
   }
   // 预览必须可复现：默认清掉上一轮留下的地图设置，只有显式 --preset 才写入。
-  const presetJson = PRESET && PRESETS[PRESET] ? JSON.stringify(PRESETS[PRESET]) : null;
+  const presetJson =
+    SETTINGS_JSON ||
+    (PRESET && PRESETS[PRESET] ? JSON.stringify(PRESETS[PRESET]) : null);
   await send(
     "Page.addScriptToEvaluateOnNewDocument",
     {
@@ -317,6 +322,51 @@ async function screenshot(url, outPath, cookies) {
     }
   }
 
+  if (MOCK_SUBMIT) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          window.__clicks = 0;
+          const round = (roundIndex) => {
+            document.querySelectorAll('[data-mock-input]').forEach((el) => el.remove());
+            const input = document.createElement('textarea');
+            input.setAttribute('data-testid', 'stage-decision-input');
+            input.setAttribute('data-mock-input', '1');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.setAttribute('data-mock-input', '1');
+            button.textContent = '发送';
+            button.addEventListener('click', () => { window.__clicks += 1; window.__roundClicked = roundIndex; });
+            stage.append(input, button);
+          };
+          const submit = async (text) => {
+            const composer = document.querySelector('.wg-composer-input');
+            const send = document.querySelector('.wg-composer-send');
+            if (!composer || !send) return { error: 'composer missing' };
+            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+            setter.call(composer, text);
+            composer.dispatchEvent(new Event('input', { bubbles: true }));
+            send.click();
+            await new Promise((r) => setTimeout(r, 1200));
+            return { clicks: window.__clicks, round: window.__roundClicked, composerValue: composer.value, inputValue: document.querySelector('[data-testid="stage-decision-input"]')?.value };
+          };
+          round(1);
+          const first = await submit('第一轮测试行动');
+          round(2);
+          const second = await submit('第二轮测试行动');
+          return { first, second };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
   if (SETTLE > 0) {
     console.log("等待 " + SETTLE + "ms 让状态收敛…");
     await sleep(SETTLE);
@@ -342,11 +392,15 @@ async function screenshot(url, outPath, cookies) {
           "    hudButtons: [...document.querySelectorAll('[data-testid=\"stage-hud\"] button')].map((b) => ({ label: b.getAttribute('aria-label'), title: b.getAttribute('title'), text: b.textContent.trim().slice(0, 10) })),",
           "    stageIds: [...document.querySelectorAll('[data-testid]')].map((e) => e.getAttribute('data-testid')).slice(0, 60),",
           "    fieldHtml: (() => { const f = document.querySelector('.wg-field'); return f ? f.innerHTML.slice(0, 600) : null; })(),",
+          "    choicesHtml: (() => { const el = document.querySelector('[data-testid=\"stage-choices\"]'); return el ? el.innerHTML.slice(0, 900) : null; })(),",
+          "    inputInfo: (() => { const el = document.querySelector('[data-testid=\"stage-decision-input\"]'); if (!el) return null; const next = el.nextElementSibling; const parent = el.parentElement; return { disabled: el.disabled, value: el.value, nextTag: next ? next.tagName : null, nextText: next ? next.textContent.trim().slice(0, 20) : null, parentTag: parent ? parent.tagName : null, parentButtons: parent ? [...parent.querySelectorAll('button')].map((b) => ({ text: b.textContent.trim().slice(0, 10), disabled: b.disabled, type: b.type })) : [] }; })(),",
+          "    sidebars: (() => { const r = (e) => { if (!e) return null; const b = e.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height), display: getComputedStyle(e).display }; }; return { left: r(document.querySelector('[data-testid=\"left-panel\"]')), right: r(document.querySelector('[data-testid=\"right-panel\"]')), rightInner: r(document.querySelector('[class*=right-panel]')) }; })(),",
           "    stageHtml: (() => { const s = document.querySelector('[data-testid=\"stage-view\"]'); return s ? s.innerHTML.slice(0, 2500) : null; })(),",
           "    buttonRects: toolbar ? [...toolbar.querySelectorAll('button')].map((b) => { const r = b.getBoundingClientRect(); return { text: b.textContent, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; }) : [],",
           "    dialogs: [...document.querySelectorAll('dialog')].map((d) => ({ cls: d.className, open: d.open, title: d.querySelector('h2') ? d.querySelector('h2').textContent : '' })),",
           "    dialogButtons: [...document.querySelectorAll('dialog button')].map((b) => b.textContent.trim()).slice(0, 40),",
           "    storageKeys: Object.keys(localStorage).slice(0, 40),",
+          "    settingsRaw: localStorage.getItem('wugang.map.settings.v1'),",
           "    rects: (() => { const t = document.querySelector('.wg-map-tools'); const f = document.querySelector('.wg-field'); const fr = document.querySelector('.wg-frame'); const st = document.querySelector('.wg-story'); const q = document.querySelector('.wg-quest-card'); const r = (e) => e ? e.getBoundingClientRect() : null; const cst = f ? getComputedStyle(f) : null; return { toolbar: r(t), field: r(f), frame: r(fr), story: r(st), quest: r(q), fieldInset: cst ? { top: cst.top, right: cst.right, bottom: cst.bottom, left: cst.left } : null, rootFont: getComputedStyle(document.documentElement).fontSize, viewport: { w: innerWidth, h: innerHeight } }; })(),",
           "  });",
           "})()",
