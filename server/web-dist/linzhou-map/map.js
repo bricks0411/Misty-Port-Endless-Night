@@ -622,62 +622,96 @@ async function submitAction(text) {
     updateNotice("请先读完当前对白或等本回合结束，再从地图操作。");
     return false;
   }
-  const setter = Object.getOwnPropertyDescriptor(
-    HTMLTextAreaElement.prototype,
-    "value",
-  ).set;
-  setter.call(input, text);
-  input.dispatchEvent(new Event("input", { bubbles: true }));
+  // 写值：优先模拟真实输入。应用的输入框是 React 受控组件，
+  // execCommand('insertText') 会触发完整的 beforeinput/input 事件链，
+  // React 才能把内部状态同步过去、让发送键解除 disabled。
+  const forceSet = (target) => {
+    const setter = Object.getOwnPropertyDescriptor(
+      HTMLTextAreaElement.prototype,
+      "value",
+    ).set;
+    setter.call(target, text);
+    target.dispatchEvent(new Event("input", { bubbles: true }));
+    target.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  const write = (target) => {
+    // 输入框被 `.wg-playing-field` 隐藏时无法聚焦，execCommand 会失败；
+    // 这种情况下直接走 setter + input 事件（React 同样能收到）。
+    try {
+      target.focus();
+      target.select?.();
+      if (document.execCommand("insertText", false, text)) {
+        if (target.value === text) return;
+      }
+    } catch {
+      // 忽略，走兜底
+    }
+    forceSet(target);
+  };
+  write(input);
   await new Promise((resolve) => requestAnimationFrame(resolve));
   await new Promise((resolve) => requestAnimationFrame(resolve));
+  let liveInput = findInput() ?? input;
+  if (liveInput.value.trim() !== text.trim()) {
+    forceSet(liveInput);
+    await new Promise((resolve) => setTimeout(resolve, 120));
+  }
 
-  // React 可能替换节点：提交前重新查询，别点旧按钮。
-  const liveInput = findInput() ?? input;
-  const candidates = [];
-  // 优先用紧挨着输入框的按钮（应用的发送键就在旁边），
-  // 再退到 form / 父容器，避免误点舞台上的其它按钮。
-  if (liveInput.nextElementSibling instanceof HTMLButtonElement) {
-    candidates.push(liveInput.nextElementSibling);
-  }
-  if (liveInput.previousElementSibling instanceof HTMLButtonElement) {
-    candidates.push(liveInput.previousElementSibling);
-  }
-  const form = liveInput.closest("form");
-  if (form) candidates.push(...form.querySelectorAll("button"));
-  const parent = liveInput.parentElement;
-  if (parent) candidates.push(...parent.querySelectorAll("button"));
   const visible = (button) =>
     button instanceof HTMLButtonElement &&
     !button.disabled &&
     (button.offsetParent !== null || button.getClientRects().length > 0);
-  const scoreOf = (button) => {
-    if (!visible(button)) return -1;
-    let score = 0;
-    if (button === liveInput.nextElementSibling) score += 6;
-    if (button === liveInput.previousElementSibling) score += 3;
-    const label = `${button.textContent} ${button.getAttribute("aria-label") ?? ""}`;
-    if (/发送|提交|send|submit/i.test(label)) score += 3;
-    if (button.type === "submit") score += 2;
-    // 离输入框越近越可信：同一个父容器 +2。
-    if (button.parentElement === liveInput.parentElement) score += 2;
-    return score;
+  const pickSend = () => {
+    const candidates = [];
+    // 应用的发送键就在输入框旁边，优先相邻兄弟，再退到 form / 父容器。
+    if (liveInput.nextElementSibling instanceof HTMLButtonElement) {
+      candidates.push(liveInput.nextElementSibling);
+    }
+    if (liveInput.previousElementSibling instanceof HTMLButtonElement) {
+      candidates.push(liveInput.previousElementSibling);
+    }
+    const form = liveInput.closest("form");
+    if (form) candidates.push(...form.querySelectorAll("button"));
+    const parent = liveInput.parentElement;
+    if (parent) candidates.push(...parent.querySelectorAll("button"));
+    const scoreOf = (button) => {
+      if (!visible(button)) return -1;
+      let score = 0;
+      if (button === liveInput.nextElementSibling) score += 6;
+      if (button === liveInput.previousElementSibling) score += 3;
+      const label = `${button.textContent} ${button.getAttribute("aria-label") ?? ""}`;
+      if (/发送|提交|send|submit/i.test(label)) score += 3;
+      if (button.type === "submit") score += 2;
+      if (button.parentElement === liveInput.parentElement) score += 2;
+      return score;
+    };
+    return candidates
+      .filter((button) => scoreOf(button) > 0)
+      .sort((a, b) => scoreOf(b) - scoreOf(a))[0];
   };
-  const send = candidates
-    .filter((button) => scoreOf(button) > 0)
-    .sort((a, b) => scoreOf(b) - scoreOf(a))[0];
-  if (!send) {
-    updateNotice("找不到发送按钮，请等本回合结束后再试。");
-    return false;
-  }
-  send.click();
 
-  // 有些版本的表单只认回车：点完仍未清空就补一次 Enter。
-  await new Promise((resolve) => setTimeout(resolve, 260));
+  // React 状态更新需要一帧：最多等 1.5 秒让发送键解除 disabled。
+  let send = null;
+  const sendDeadline = Date.now() + 1500;
+  while (Date.now() < sendDeadline) {
+    liveInput = findInput() ?? liveInput;
+    send = pickSend();
+    if (send) break;
+    await new Promise((resolve) => setTimeout(resolve, 80));
+  }
+  if (send) send.click();
+
+  // 判断这一击是否被接受：输入框被清空/禁用，说明应用开始处理了。
+  await new Promise((resolve) => setTimeout(resolve, 320));
   const after = findInput();
-  if (after && after.value.trim() === text.trim()) {
-    after.focus();
+  const handled =
+    !after || after.disabled || after.value.trim() !== text.trim();
+  if (!handled) {
+    // 应用的表单可能只认回车：补一次 Enter。
+    const target = after ?? liveInput;
+    target.focus();
     for (const type of ["keydown", "keypress", "keyup"]) {
-      after.dispatchEvent(
+      target.dispatchEvent(
         new KeyboardEvent(type, {
           key: "Enter",
           code: "Enter",
@@ -686,6 +720,14 @@ async function submitAction(text) {
           bubbles: true,
         }),
       );
+    }
+    await new Promise((resolve) => setTimeout(resolve, 320));
+    const settled = findInput();
+    const okAgain =
+      !settled || settled.disabled || settled.value.trim() !== text.trim();
+    if (!okAgain) {
+      updateNotice("这条行动没发出去：应用可能还在生成上一轮，稍等再试。");
+      return false;
     }
   }
   return true;

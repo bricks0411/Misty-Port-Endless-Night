@@ -339,7 +339,7 @@ async function screenshot(url, outPath, cookies) {
             button.type = 'button';
             button.setAttribute('data-mock-input', '1');
             button.textContent = '发送';
-            button.addEventListener('click', () => { window.__clicks += 1; window.__roundClicked = roundIndex; });
+            button.addEventListener('click', () => { window.__clicks += 1; window.__roundClicked = roundIndex; const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; setter.call(input, ''); });
             stage.append(input, button);
           };
           const submit = async (text) => {
