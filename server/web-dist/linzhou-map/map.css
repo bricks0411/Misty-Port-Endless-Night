@@ -1394,7 +1394,7 @@ html.wg-immersive [data-testid="left-panel"],
 .wg-explore-btn {
   position: fixed;
   left: 50%;
-  bottom: 0.8rem;
+  bottom: 3.4rem;
   transform: translateX(-50%);
   z-index: 58;
   padding: 0.6rem 1.4rem;
@@ -1447,4 +1447,9 @@ html.wg-immersive [data-testid="left-panel"],
 }
 .wg-story[data-pending="1"] .wg-composer-send:disabled {
   opacity: 0.6;
+}
+/* 「侧栏」按钮：强制显示应用自带的状态侧栏 */
+html.wg-show-app-panel [data-testid="right-panel"],
+html.wg-show-app-panel [data-testid="left-panel"] {
+  display: flex !important;
 }

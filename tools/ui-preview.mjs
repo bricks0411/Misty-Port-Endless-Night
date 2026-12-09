@@ -43,11 +43,13 @@ const INJECT_TOP = Number(argOf("--inject-top", "0"));
 const SETTLE = Number(argOf("--settle", "0"));
 const SETTINGS_JSON = argOf("--settings", "");
 const MOCK_SUBMIT = argOf("--mock-submit", "");
+const MOCK_CHOICE = args.includes("--mock-choice");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
   minimal: { showTips: false, showObjective: false },
   nohints: { showChoices: false, showKeys: false },
+  apppanel: { showAppPanel: true },
   slow: { walkSpeed: 70 },
 };
 const CHROME = process.env.WG_CHROME ?? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
@@ -373,6 +375,56 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_CHOICE) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          // 预览会话没有应用自带的输入框，这里造一个，模拟真实舞台
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          const mockInput = document.createElement('textarea');
+          mockInput.setAttribute('data-testid', 'stage-decision-input');
+          const mockSend = document.createElement('button');
+          mockSend.type = 'button';
+          mockSend.textContent = '发送';
+          mockSend.addEventListener('click', () => {
+            const setter2 = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+            setter2.call(mockInput, '');
+          });
+          stage.append(mockInput, mockSend);
+          const story = document.querySelector('.wg-story');
+          const firstChoice = document.querySelector('.wg-story-choices .wg-choice');
+          if (!story || !firstChoice) return { error: 'choice missing' };
+          firstChoice.click();
+          await new Promise((r) => setTimeout(r, 1400));
+          const pendingAfterChoice = story.dataset.pending === '1';
+          const pendingText = story.querySelector('.wg-story-pending')?.textContent ?? '';
+          const sid = new URLSearchParams(location.search).get('sid');
+          await fetch('/api/sessions/' + encodeURIComponent(sid) + '/plugin-data/guide/message/__turnId', {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ value: 'mock-turn-choice' }),
+          });
+          await new Promise((r) => setTimeout(r, 2600));
+          const pendingAfterTurn = story.dataset.pending === '1';
+          const composer = document.querySelector('.wg-composer-input');
+          const sendButton = document.querySelector('.wg-composer-send');
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+          setter.call(composer, '点选项之后的第二轮');
+          composer.dispatchEvent(new Event('input', { bubbles: true }));
+          sendButton.click();
+          await new Promise((r) => setTimeout(r, 1200));
+          return { pendingAfterChoice, pendingText, pendingAfterTurn, composerValue: composer.value };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("选项测试:", JSON.stringify(run.result?.value));
   }
 
   if (SETTLE > 0) {

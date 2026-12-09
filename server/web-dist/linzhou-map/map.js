@@ -47,6 +47,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   showKeys: true,      // 舞台左下角的键位提示条
   showChoices: true,   // 右栏每轮的剧情/提示选项
   showStory: true,     // 右侧「现场记录」面板
+  showAppPanel: false, // 显示应用自带的状态侧栏（世界/角色/时间线）
   immersive: true,     // 沉浸模式：舞台视图下隐藏应用侧栏，构图更接近单屏游戏
 });
 let mapSettings = loadSettings();
@@ -96,13 +97,12 @@ function applySettings() {
     toolbar.classList.toggle("wg-hide-tips", !mapSettings.showTips);
   }
   if (objectiveEl && !mapSettings.showObjective) objectiveEl.hidden = true;
-  document.documentElement.classList.toggle(
-    "wg-immersive",
-    Boolean(stage) && mapSettings.immersive,
-  );
+  // 打开「侧栏」时自动退出沉浸模式，让应用自带的状态侧栏显示出来。
+  const immersive = Boolean(stage) && mapSettings.immersive && !mapSettings.showAppPanel;
+  document.documentElement.classList.toggle("wg-immersive", immersive);
   // 同时把标记挂在 stage 自己身上：应用可能重写 <html> 的 class，
   // 用 :has() 从 stage 反向隐藏两侧栏更稳。
-  stage?.classList.toggle("wg-immersive", mapSettings.immersive);
+  stage?.classList.toggle("wg-immersive", immersive);
 
   // 新增的提示类 UI 严格跟随设置：键位条、右栏提示选项都可以单独关掉。
   field?.bar?.classList.toggle("wg-hide-bar", !mapSettings.showKeys);
@@ -110,6 +110,10 @@ function applySettings() {
     storyPanel.root.hidden = !mapSettings.showStory;
     storyPanel.root.classList.toggle("wg-hide-choices", !mapSettings.showChoices);
   }
+  document.documentElement.classList.toggle(
+    "wg-show-app-panel",
+    Boolean(mapSettings.showAppPanel),
+  );
 
   updateObjective();
 }
@@ -199,11 +203,12 @@ function syncStageComposition() {
     );
     // 右栏显示时，画框改为左对齐，并在宽度上给它留出「面板 + 间距」，
     // 否则居中会让画框压到右栏下面。
+    const panelLeftEdge = panelVisible
+      ? (appRightRect ? appRightRect.left - 16 : window.innerWidth - 16) -
+        panelWidth
+      : window.innerWidth - 16;
     const rightRoom = panelVisible
-      ? Math.max(
-          320,
-          window.innerWidth - 16 - panelWidth - 24 - (fieldRect.left + 8),
-        )
+      ? Math.max(320, panelLeftEdge - 24 - (fieldRect.left + 8))
       : availW;
     const width = Math.floor(
       Math.min(availW, rightRoom, availH * (1586 / 992)),
@@ -233,6 +238,12 @@ function syncStageComposition() {
     storyPanel.root.style.top = top + "px";
     storyPanel.root.style.right = right + "px";
     storyPanel.root.style.bottom = "12px";
+  }
+  // 3D 探索按钮：居中在画框下方，而不是整个视口中央
+  // （打开应用侧栏后视口中心会压到右栏）。
+  if (exploreButton && !exploreButton.hidden && frameRect.width > 0) {
+    exploreButton.style.left =
+      Math.round((frameRect.left + frameRect.right) / 2) + "px";
   }
   // 键位条固定在视口左下；应用左侧栏可见时让到它右边，避免互相遮挡。
   const bar = field?.bar;
@@ -1596,7 +1607,24 @@ function mount() {
   const settingsButton = button("设置", openSettings);
   settingsButton.title = "字号、画面填充、提示与行走速度";
   settingsButton.className = "wg-tool-secondary";
-  toolbar.append(mapButton, helpButton, settingsButton, objectiveEl, notice);
+  const appPanelButton = button("侧栏", () => {
+    mapSettings.showAppPanel = !mapSettings.showAppPanel;
+    saveSettings();
+    applySettings();
+    syncStageComposition();
+    updateNotice(
+      mapSettings.showAppPanel ? "已显示应用侧栏。" : "已收起应用侧栏。",
+    );
+  });
+  appPanelButton.title = "显示/隐藏应用自带的状态侧栏（世界、角色、时间线）";
+  toolbar.append(
+    mapButton,
+    helpButton,
+    settingsButton,
+    appPanelButton,
+    objectiveEl,
+    notice,
+  );
   stage.append(toolbar);
   // 左上「主线」任务卡（参考稿的任务板样式）
   questCard = el("aside", "wg-quest-card");

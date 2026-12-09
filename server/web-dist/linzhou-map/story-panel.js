@@ -102,18 +102,11 @@ export function createStoryPanel({ host, onChoose }) {
     const text = composerInput.value.trim();
     if (!text) return;
     composerSend.disabled = true;
-    let ok = false;
     try {
-      ok = await onChoose(text);
-    } catch {
-      ok = false;
+      await send(text);
+    } finally {
+      if (!root.dataset.pending) composerSend.disabled = false;
     }
-    if (ok === false) {
-      composerSend.disabled = false;
-      return;
-    }
-    composerInput.value = "";
-    setPending(text);
   });
   composerInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -176,6 +169,16 @@ export function createStoryPanel({ host, onChoose }) {
     });
   }
 
+  async function send(text) {
+    const value = typeof text === "string" ? text.trim() : "";
+    if (!value || root.dataset.pending) return false;
+    const result = await onChoose(value);
+    if (result === false) return false;
+    composerInput.value = "";
+    setPending(value);
+    return true;
+  }
+
   function renderChoices(prompts) {
     choices.replaceChildren();
     for (const prompt of prompts) {
@@ -188,7 +191,7 @@ export function createStoryPanel({ host, onChoose }) {
       const label = labelOf(prompt.label);
       if (label) button.append(el("span", "wg-choice-label", label));
       button.append(el("span", "wg-choice-text", text));
-      button.addEventListener("click", () => onChoose(text));
+      button.addEventListener("click", () => { void send(text); });
       item.append(button);
       choices.append(item);
     }
