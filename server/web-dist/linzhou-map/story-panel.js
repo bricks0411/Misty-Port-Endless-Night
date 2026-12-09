@@ -205,8 +205,15 @@ export function createStoryPanel({ host, onChoose }) {
     const value = typeof text === "string" ? text.trim() : "";
     if (!value || root.dataset.pending) return false;
     if (document.documentElement.classList.contains("wg-generating")) {
-      updateStatusTip();
-      return false;
+      // 自救：如果应用输入框其实可用，说明状态机卡住了，主动恢复后再发。
+      const appInput = document.querySelector(
+        '[data-testid="stage-decision-input"], [data-testid="game-composer-input"]',
+      );
+      if (!appInput || appInput.disabled) {
+        updateStatusTip();
+        return false;
+      }
+      document.dispatchEvent(new CustomEvent("wg:reset-generating"));
     }
     // 先进入等待态：直发路径可能在 onChoose 返回前就收到"完成"事件，
     // 后置 setPending 会把刚解除的等待又挂回去。
@@ -289,8 +296,11 @@ export function createStoryPanel({ host, onChoose }) {
         : null,
     });
     if (signature === lastSignature) return;
-    // 有新的内容（新回合的叙述/选项）就说明应用已经回应，解除等待态。
-    if (root.dataset.pending && signature !== pendingSignature) clearPending();
+    // 有新的内容（新回合的叙述/选项）就说明应用已经回应：
+    // 解除等待态，并通知全局状态机回到 idle。
+    // 舞台侧输入框可能整块卸载/长时间不恢复，不能只靠它判断。
+    if (signature !== pendingSignature) clearPending();
+    document.dispatchEvent(new CustomEvent("wg:reset-generating"));
     lastSignature = signature;
     const guideTurn = typeof guide?.__turnId === "string" ? guide.__turnId : "";
     const prompts = [];

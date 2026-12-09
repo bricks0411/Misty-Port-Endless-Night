@@ -144,6 +144,7 @@ let composerEvents;
 let composerBusyTicks = 0;
 let composerIdleTicks = 0;
 let composerSawBusy = false;
+let composerGeneratingSince = 0;
 
 function isGenerating() {
   return composerState.state === "generating";
@@ -153,6 +154,7 @@ function setComposerState(next, reason = "") {
   if (composerState.state === next) return;
   composerState.state = next;
   composerState.reason = reason;
+  if (next === "generating") composerGeneratingSince = Date.now();
   document.documentElement.classList.toggle("wg-generating", next === "generating");
   if (next === "idle") {
     storyPanel?.clearPending();
@@ -211,16 +213,41 @@ function syncComposerFromDom() {
     composerIdleTicks = 0;
     composerSawBusy = true;
     setComposerState("generating", "dom-busy");
-  } else if (isGenerating() && composerSawBusy) {
-    composerIdleTicks += 1;
-    if (composerIdleTicks >= 1) {
-      composerSawBusy = false;
-      setComposerState("idle", "dom-idle");
-      composerIdleTicks = 0;
-      composerBusyTicks = 0;
-    }
+    return;
+  }
+  if (!isGenerating()) return;
+  // 输入框可用就是"不忙"：即使没观察到禁用（应用可能没禁用它），
+  // 或者 SSE 断线，也不能永远卡在 generating。
+  composerIdleTicks += 1;
+  const waited = Date.now() - composerGeneratingSince;
+  const ready =
+    composerSawBusy ? composerIdleTicks >= 1 : waited > 4000 && composerIdleTicks >= 2;
+  if (ready) {
+    composerSawBusy = false;
+    composerIdleTicks = 0;
+    composerBusyTicks = 0;
+    setComposerState("idle", "dom-idle");
   }
 }
+
+// 看门狗：超过 2 分钟还停在 generating 且输入框可用，强制恢复，
+// 避免状态机卡死后整局都不能发送。
+window.setInterval(() => {
+  if (!isGenerating()) return;
+  if (Date.now() - composerGeneratingSince < 120000) return;
+  const input = document.querySelector(
+    '[data-testid="stage-decision-input"], [data-testid="game-composer-input"]',
+  );
+  if (input && !input.disabled) {
+    setComposerState("idle", "watchdog");
+    updateNotice("长时间没有检测到生成状态，已恢复可发送。");
+  }
+}, 5000);
+
+// 面板侧发现"应用其实空闲"时，可以主动请求解除卡住的 generating。
+document.addEventListener("wg:reset-generating", () => {
+  if (isGenerating()) setComposerState("idle", "manual-reset");
+});
 window.setInterval(syncComposerFromDom, 1500);
 
 // 页面一打开就订阅：文本模式没有舞台，也要有状态机。

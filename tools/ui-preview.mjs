@@ -49,6 +49,8 @@ const MOCK_DIRECT = args.includes("--mock-direct");
 const MOCK_HIDDEN = args.includes("--mock-hidden");
 const MOCK_STATE = args.includes("--mock-state");
 const MOCK_HINTS = args.includes("--mock-hints");
+const MOCK_STUCK = args.includes("--mock-stuck");
+const MOCK_STAGE_STUCK = args.includes("--mock-stage-stuck");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -380,6 +382,95 @@ async function screenshot(url, outPath, cookies) {
       sessionId,
     );
     console.log("提交测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_STAGE_STUCK) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          window.__clicks = 0;
+          const input = document.createElement('textarea');
+          input.setAttribute('data-testid', 'stage-decision-input');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = '发送';
+          button.addEventListener('click', () => {
+            window.__clicks += 1;
+            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+            setter.call(input, '');
+          });
+          stage.append(input, button);
+          const composer = document.querySelector('.wg-composer-input');
+          const sendButton = document.querySelector('.wg-composer-send');
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+          setter.call(composer, '舞台发送后输入框消失');
+          composer.dispatchEvent(new Event('input', { bubbles: true }));
+          sendButton.click();
+          await new Promise((r) => setTimeout(r, 1500));
+          const during = document.documentElement.classList.contains('wg-generating');
+          // 模拟舞台输入框被整块卸载
+          input.remove();
+          button.remove();
+          // 模拟回合已提交：更新 guide __turnId，右栏内容签名变化
+          const sid = new URLSearchParams(location.search).get('sid');
+          await fetch('/api/sessions/' + encodeURIComponent(sid) + '/plugin-data/guide/message/__turnId', {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ value: 'mock-turn-after-stage' }),
+          });
+          await new Promise((r) => setTimeout(r, 4500));
+          return { during, after: document.documentElement.classList.contains('wg-generating'), clicks: window.__clicks };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("舞台卡死恢复测试:", JSON.stringify(run.result?.value));
+  }
+
+  if (MOCK_STUCK) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          window.__clicks = 0;
+          document.documentElement.classList.add('wg-generating');
+          const input = document.createElement('textarea');
+          input.setAttribute('data-testid', 'stage-decision-input');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = '发送';
+          button.addEventListener('click', () => {
+            window.__clicks += 1;
+            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+            setter.call(input, '');
+          });
+          stage.append(input, button);
+          const composer = document.querySelector('.wg-composer-input');
+          const sendButton = document.querySelector('.wg-composer-send');
+          const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set;
+          setter.call(composer, '状态机卡住后的自救发送');
+          composer.dispatchEvent(new Event('input', { bubbles: true }));
+          sendButton.click();
+          await new Promise((r) => setTimeout(r, 2600));
+          return {
+            clicks: window.__clicks,
+            composerValue: composer.value,
+            tip: document.querySelector('.wg-story-pending')?.textContent ?? '',
+          };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("卡死自救测试:", JSON.stringify(run.result?.value));
   }
 
   if (MOCK_HINTS) {
