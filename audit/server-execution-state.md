@@ -3,12 +3,12 @@
 > **审计版本**：`HEAD 1f4aeb2`（"残留等待态不再静默拦截发送"；服务端源码未变）。客户端 `server/web-dist/linzhou-map/map.js`、`story-panel.js` 已包含 90f6903 / 6a16167 / 1f4aeb2 的改动（/view 1.5s 轮询、2.5s 防抖、去掉发送前拦截）。
 > **版本漂移备注**：审计收尾时客户端工作树又被外部改动（`story-panel.js` 删除"残留 pending 20s 放行"、`map.css` 微调；`map.js` 未变）。文中 `story-panel.js` 行号以 `HEAD 1f4aeb2` 为准，相关漂移已在 F-01/F-06/存疑 6 单独标注；服务端文件（`server/src/**`、`server/plugins/**`）在全程未被改动。
 > **运行实例**：`http://127.0.0.1:17836`，sqlite 后端、单进程 in-process session lock（`server/src/app.js:163-168`）。审计为只读：源码阅读 + `runtime/node.exe`（node:sqlite）只读查 `玩家数据/data/covel.db` + 只读 HTTP（`GET /view`、`GET /execution`、回放 `/api/events/stream` 内存 ring buffer）。未发送任何动作、未重启/杀进程、未写库。
-> **证据约定**：`文件:行` 均为 `HEAD 1f4aeb2` 行号（服务端文件在审计期间未变）；标「实测」的为本次运行实例的真实输出，标「推断」的为代码路径推导。
+> **证据约定**：`文件:行` 均为 `HEAD 1f4aeb2` 行号（服务端文件在审计期间未变）；标「实测」的为本次运行实例的真实输出，标「实测（repro-runner 提供）」的为 task-3 队友用真实 API 抓取的产物（脚本与原始 JSON 在 `audit/repro/`），标「推断」的为代码路径推导。
 
 ## 结论摘要（不超过 8 行）
 
 1. `/view` 的 `execution` 只有 `running / completed / failed / interrupted / idle` 五个可达状态（`unknown` 仅 Postgres 锁池耗尽可出，`cancelled` 服务端永不产生），**没有"请求已被接受、回合尚未开始"的状态**；`registerActionRequest` 只把请求放进 `waitingRequests`，`/view` 完全不看它。
-2. 从 POST 被接受到 `turn.started` 落库之间存在**无锁等待窗口**：空闲时实测仅 22ms（§7），但每回合结束后的 `memory/extract` settle job 会让下一个动作在拿到 sessionLock 之前等待——真实存档里"player 回合 commit → memory/extract commit"间隔实测 **1.7–5.5s（中位 ~3.4s，n=62）**，settle 预算上限 30s/120s；该窗口内 `/view` 返回上一回合的 `completed/failed`（实测 `/view` 在 09:53:56 对 e87f5071 返回 `state:"completed"`，其 `turnId` 是 09:53:05 那一回合）。
+2. 从 POST 被接受到 `turn.started` 落库之间存在**无锁等待窗口**：空闲时实测仅 22ms（§7），但每回合结束后的 `memory/extract` settle job 会让下一个动作在拿到 sessionLock 之前等待——真实存档里"player 回合 commit → memory/extract commit"间隔实测 **1.7–5.5s（中位 ~3.4s，n=62）**，settle 预算上限 30s/120s；该窗口内 `/view` 返回上一回合的 `completed/failed`（实测 `/view` 在 09:53:56 对 e87f5071 返回 `state:"completed"`，其 `turnId` 是 09:53:05 那一回合）。**repro-runner 随后用 8 轮真实 POST 直接抓到 3 次「POST 已发出、`/view` 仍返回上一回合 failed + 旧 turnId/requestId」的样本**（短窗口 28–56ms 变体，§7）。
 3. 客户端 `/view` 1.5s 轮询据此把 `generating` 复位成 `idle`；1f4aeb2 的 2.5s 防抖因 `composerSendAt` **只声明、从未赋值**（`map.js:185,267`）而恒为真；即使修好，1.7–5.5s 的实测窗口仍会击穿 2.5s。
 4. `/api/events/stream` 上**没有任何 `execution.*`**：`execution.started/completed` 只由 `actions.js` 直接写 `POST /api/actions` 的响应流；失败/中止回合在总线上**完全静默**（`commit-execution.js:42-44` 未 committed 时直接 return，不发 `turn.completed`；`turn.failed`、`error.occurred` 从不进总线）。实测回放 1000 帧总线事件：`turn.started` 11 个，其中 5 个 player、6 个是 background job 回合，而这 6 个 background 回合没有任何 `turn.completed`。
 5. `map.js` 订阅用的是 `EventSource` + `addEventListener("message")`，而服务端所有订阅帧都是 `event: <type>` 命名帧（`subscribe.js:60-62,146-155`）→ **SSE 分支一条也收不到**，`sse-started/sse-done` 是死代码；`/failed$/`、`/^error$/` 也与服务端真实类型对不上（会误吃 `runtime.failed`，而 `execution.*` 不存在）。
@@ -100,6 +100,8 @@
   - `state/dimensions.settlement.changed`：`finalize-execution.js:385-397`；
   - `session/state.snapshot.created`：`snapshots.js:96-111`；`system/world.dimensions.changed`：`world-file-watcher.js:156-169`；`system/session.invalidated`：`session-events.js:33-42`。
 - **从不上总线**：`execution.started`（`actions.js:462`）、`execution.completed`（`actions.js:836`）、`error.occurred`（`actions.js:892`）、`turn.failed`（`actions.js:858-869` 只写 trace）、`narrative.delta`、`interaction.submitted`、`proposal.failed`（均在 action 流）。`actions.js:209-218` 的转发器只把 `FORWARDED_EVENT_TYPES` 的**事件总线事件**抄一份到 action 流，方向是单向的。
+- **类型表本身也印证这一点**：`node_modules/@covel/shared/src/types/protocol.js:10,18,38` 把 `execution.started`、`execution.completed`、`error.occurred` 标为 `forwardToActionStream: false`，并在 `:12-14,32-36` 注明"由 action 路由直接写入 / 该 flag 只管 eventBus→action-stream 的转发"。也就是说协议层就没有为这些状态机信号安排总线通道；问题不在 topics 过滤，而在**根本没有对应的总线事件**。
+- **实测（repro-runner 提供）**：脚本 `audit/repro/SSE_named-events.mjs` 抓真实 `/api/events/stream` 得到 **31 帧全部是 `event:` 命名帧、0 个无名 message 帧**；命名集合 = `[system.connected, turn.started, runtime.started, runtime.completed, runtime.failed]`，`data.type` 同集合，**无 `execution.*`、无 `error.occurred`、无 `turn.failed`**（日志 `audit/repro/logs/SSE_named-events.json`）。同时运行期 `map.js` 的 `message` 事件计数为 **0**。
 - 实测回放（e87f5071 的 1000 帧 ring buffer，脚本 `玩家数据/tmp/replay-events.js` + `玩家数据/tmp/analyze-replay2.js`）：
   `runtime.started 99, runtime.completed 111, plugin-data.changed 113, turn.completed 6, ui.slot.cleared 6, job-status.updated 30, runtime.deferred 6, turn.started 11, ui.slot.changed 22, ui.slot.preview 10, state.snapshot.created 2`；**无任何 `execution.*`、`error.occurred`、`turn.failed`**。
   11 个 `turn.started` 里 5 个是 player 回合、6 个是 background job 回合；5 个 player 回合都有 `turn.completed`，6 个 background 回合**全部没有**（与 `commit-execution.js:102` 的 detached 判定一致）。
@@ -114,6 +116,14 @@
 - 该回合的 `memory/extract` background 结果：`10:01:31.351` → **player commit 后 3.93s**。即若下一条动作在 `10:01:27.29`–`10:01:31.35` 之间到达，就会在拿到 sessionLock 之前等 ~4s，期间 `/view` 仍是上一回合的 `completed`（这就是 F-01 的实测下界来源）。
 - 另一个细节：`running` 时 `/view` 的 `startedAt=10:01:15.583`（来自 `activeTurns`，请求接受时刻）；转为 `completed` 后同一字段变成 `10:01:15.605`（来自 trace `turn.started.createdAt`）。**同一个 `startedAt` 字段在两种状态下有两个来源**，客户端不能把它当作稳定的"开始时间"。
 - continuation 双回合实测（`40d4fc96`）：player `turn.started 10:02:02.054` → `turn.completed 10:02:02.178` → continuation `turn.started 10:02:02.199` → `turn.completed 10:02:02.590`（committed:false）。两回合之间 `/view` 仍为 `running`（`activeTurns` 未释放），符合 §3。
+
+**补充实测（repro-runner 提供，脚本 `audit/repro/A_view-race.mjs`，JSON `audit/repro/logs/A_view-race.json`；无模型 key 的临时会话，回合在 `execution.started` 后约 0.4s failed）：**
+
+- 8 轮真实 POST 的「客户端 fetch 开始 t0 → DB `turn.started.created_at`」= `37/28/30/56/39/40/50/49` ms（均值 41ms）。窗口内未抓到 `running`（`beginTurn` 前 `getActiveTurn` 为空、sessionLock 基本空闲）。
+- 同窗口内高频轮询 `GET /view`：**3/8 轮直接抓到"仍返回上一回合终态"**。样本（round 1）：`{"issuedAt":1796810337872,"at":1796810337887,"state":"failed","turnId":"e7d85582-ff37-4693-b8cd-8377f5337fa6","requestId":"e3c36131-3bd7-48de-9e88-821e471bdbb9"}`——该 `turnId/requestId` 就是本轮 POST 之前的上一回合（`previousTerminalState`），而新回合 `turn.started` 在 1796810337909 才落库。round 4/7 同型（见 JSON `rounds[].staleSamples`）。
+- 该 JSON 的 `aggregate`：`windowMs {min:28, max:56, avg:41}`、`hitProbabilityPerSend: 0.0373`（按 1.5s 客户端轮询折算）。注意这是**无 background job 的短窗口变体**；若换成 F-01 的 settle 窗口（1.7–5.5s），按 1.5s 轮询基本每轮都会命中。
+- 该环境的上一回合终态是 `failed`（无 key）；`map.js:258-273` 对 `completed/failed/interrupted/idle` 走同一个置 idle 分支，所以对状态机的影响与 `completed` 等价。
+- action 流时序（**客户端观测**，服务端写入时刻无法从客户端区分）：`actionSSE` 的 `firstExecutionStartedAt - headersAt` ≈ 436–448ms（round 1：`headersAt=1796810337889`，`firstExecutionStartedAt=lastEventAt=1796810338325`），且该批事件到达时 `execution.completed` 已发生——即浏览器侧 `postAction` 观察到 `execution.started` 与终态"合帧/延迟"到达。因此 action 流上的"开始执行"信号不能当作实时的"开始生成"依据（按客户端观测表述，不代表服务端 `writeEvent` 的调用时刻）。
 
 ### 8. 服务端自身的其它状态机消费者
 
@@ -135,6 +145,7 @@
   - 本产品每回合后必有一个 `memory/extract` detached job（`server/plugins/memory/runtimes/extract/RUNTIME.md:4-12`，`settle:true, maxSettleWaitMs:30000`），因此下一个动作很容易撞上 settle 等待。
 - 事实证据（实测）：
   - 真实存档 e87f5071 的 18 个 "player 回合 commit → background(memory/extract) commit" 间隔：`1882, 2477, 2604, 3001, 3059, 3179, 3285, 3298, 3323, 3365, 3366, 3381, 3430, 3452, 3525, 3598, 3885, 4073` ms；四个会话合计 n=62，min≈1738ms，median≈3.4s，max≈5.53s（`玩家数据/tmp/db-probe10.js` 输出）。这是"下一条动作在拿到锁之前要等"的实测下界；settle 预算上界为 30s（单 job）/120s（全局 cap）。
+  - **直接样本（实测（repro-runner 提供），`audit/repro/logs/A_view-race.json`）**：8 轮真实 POST 里 3 轮抓到「POST 已发出、`/view` 仍返回上一回合终态」。round 1：`issuedAt=1796810337872`、`at=1796810337887` 的 `/view` 返回 `state:"failed"`、`turnId:"e7d85582…"`、`requestId:"e3c36131…"`，而它们正是本轮之前的那一回合（`previousTerminalState`），新回合的 `turn.started` 在 `1796810337909` 才落库。8 轮窗口 28–56ms（均值 41ms）、按 1.5s 轮询折算命中率 0.0373；该环境是"无 background job"的短窗口变体，settle 窗口（1.7–5.5s）下命中率会显著更高（推断）。
   - 无 settle 待办时窗口很小：实测 10:01:15 / 10:03:22 的回合 accepted→`turn.started` 落库仅 **22ms / 38ms**（§7）。因此该窗口是变量：**空闲时 ~20ms，上一回合结束后 ~30s 内发送则 1.7–5.5s（实测）到 30s（settle 预算）**。客户端 1.5s 轮询 + 2.5s 防抖只在"空闲时"安全。
   - `GET /view` 在 e87f5071 空闲时返回 `{"state":"completed","turnId":"16e7bd53…","startedAt":"2026-12-09T09:53:05.891Z"}`（`玩家数据/tmp/poll-view-e87f5071.log` 第 1 行，75s 内只有这一个状态）。即"上一条已完成的终态"会一直挂着，直到下一条 `turn.started` 落库。
   - `/view` 的 `running` 里 `startedAt` = HTTP 接受时刻（`turn-control.js:8`），`completed` 里 `startedAt` = trace 的 `turn.started.createdAt`（`execution-recovery.js:71`）；两者口径不同（实测相差 22ms，§7），该字段不能当"回合开始时间"用。
@@ -153,6 +164,7 @@
   - `committed:false` 的终态只以 trace `turn.completed` 存在（`actions.js:781-793`），而 trace 事件的 `topic="trace"` 被客户端 topics 排除，且 **trace 事件不进 ring buffer**（`event-bus.js:216-223`）。
   - `turn.failed` 由 `actions.js:858-869` 直接 `store.addTraceEvent` 写入，**不经过 eventBus**；`error.occurred`（`actions.js:892-902`）与 `execution.completed`（`actions.js:836-850`）只写当前 POST 的 action 流。
   - 实测回放：1000 帧里 `turn.started` 11、`turn.completed` 6，且 `turn.completed` 只对应 5 个 player 回合 + 上一边界回合；**没有任何 `turn.failed`/`error.occurred`**。会话 9afbc759/3b34cd1c 在 DB 中明确是 `commit_status=failed`，但总线上不会出现对应终态。
+  - 实测（repro-runner 提供）：真实 `/api/events/stream` 31 帧的命名集合 = `[system.connected, turn.started, runtime.started, runtime.completed, runtime.failed]`，**无 `execution.*`、无 `error.occurred`、无 `turn.failed`**（`audit/repro/logs/SSE_named-events.json`）；失败回合只能从 `runtime.failed` 间接猜"某个 runtime 挂了"，而那不是回合终态。
 - 触发条件：任何回合失败（模型未配置、story runtime failed、proposal commit 失败、form validator 失败、ActionRejected、锁超时、玩家 abort）以及 abort-before-start。
 - 影响：只消费 `/api/events/stream` 的舞台侧（`map.js`）**没有任何服务端终止信号可等**：`error.occurred`、锁忙、`ActionRejected`、abort 全都不可达（详见 F-04 的"可依赖终止信号"清单）。它只能靠 `input.disabled`（DOM 反推）与 `/view` 轮询；一旦两者都失效（应用卸载输入框、轮询命中 stale 终态后不再轮询），状态机就没有"服务端已结束"的依据。反方向，若客户端改为监听 `turn.completed`，失败回合仍然静默。
 - 建议修法：在 `sessionEventBus` 上对**每个**回合发统一的终态事件（如 `game/turn.ended`，payload `{turnId, committed, abortReason, error, requestId}`），成功/失败/中止都发；`turn.failed`、`error.occurred` 也进总线；为 0-output 的 abort-before-start 写一条带 `turnId` 的终态 trace，使 `/view` 与总线一致。
@@ -164,6 +176,7 @@
   - 服务端写帧：`stream.writeSSE({ id, event: deriveSseEventName(event), data })`（`subscribe.js:150-154`），`deriveSseEventName(event) = event.type`（`subscribe.js:60-62`）；`event.type` 来自 `buildSubscriptionEvent` 的 `_subType ?? topic`（`event-bus.js:14-28`）。实测回放帧名见 §6（`event:runtime.started` 等），`system.connected`/`system.heartbeat` 也是命名帧（`subscribe.js:230-241,284-292`）。
   - 客户端：`source.addEventListener("message", …)`（`map.js:217`）。按 EventSource 语义，只有**没有** `event:` 字段的帧才派发给 `message`；服务端不存在这种业务帧 → `sse-started`/`sse-done` 永不执行。
   - 参照：内置前端 bundle 用自定义流解析器并按 `event.type` 分发、还处理 `system.reset`/`system.connected`（`server/web-dist/assets/button-*.js` 内 `function dh(...)`），说明服务端契约本身可用，`map.js` 是唯一用错监听方式的客户端。
+  - 实测（repro-runner 提供）：真实流 31 帧全部是 `event:` 命名帧、0 个无名帧；运行期在 `map.js` 上观察到的 `message` 事件计数为 **0**（`audit/repro/logs/SSE_named-events.json`）。即 `subscribeComposerState` 的事件回调在任何情况下都不会被调用。
 - 触发条件：恒常（任何环境）。
 - 影响：`map.js:141` 注释宣称"2→1：服务端 SSE 的 execution.completed / *.failed"驱动状态机——该路径不存在；舞台侧只剩 1.5s 的 DOM/轮询兜底（`map.js:331-332`），这也解释了为什么每次都要靠补丁"兜底"。
 - 建议修法：客户端改为 `source.addEventListener("game", …)` 逐类型监听，或统一走 `message`（服务端把 `event:` 去掉改为 `data:` + `type` 字段）。同时按 F-04 修正类型集合。
@@ -173,7 +186,7 @@
 - 位置：`server/web-dist/linzhou-map/map.js:224-237`；服务端真实类型见 §6。
 - 事实证据：
   - 客户端只认 `type === "execution.started"`、`type === "execution.completed"`、`/failed$/i`、`/^error$/i`。服务端订阅通道从不发送 `execution.*`（F-服务端-02），`error.occurred` 也不在总线。
-  - `/failed$/i` 会命中 `runtime.failed`（单 runtime 失败，不代表回合结束）与 `proposal.failed`（提案失败，回合仍可能 commit）；`/^error$/i` 在服务端没有对应类型（实际叫 `error.occurred`）。
+  - `/failed$/i` 会命中 `runtime.failed`（单 runtime 失败，不代表回合结束）与 `proposal.failed`（提案失败，回合仍可能 commit）；`/^error$/i` 在服务端没有对应类型（实际叫 `error.occurred`）。repro-runner 抓到的真实帧集合里就包含 `runtime.failed`（`audit/repro/logs/SSE_named-events.json`）——一旦把 `message` 监听修成按类型监听，单 runtime 失败会在回合仍进行时被当成"回合失败"提前置 idle。
   - **"error.occurred / 锁忙 / ActionRejected / abort 之后客户端到底能依赖什么"**：
     - `/api/events/stream`：**什么都不发**（本页 F-02/F-05）。流本身只会在 `system.reset`（epoch 变化/回放 gap）或 `session.invalidated` 时关闭/重置；正常失败回合没有帧。
     - `GET /view`：下一次轮询才会反映（`failed`/`idle`/上一回合终态），且有 F-01 的 stale 窗口。
@@ -264,8 +277,8 @@
 
 ## 存疑/未验证项
 
-1. **"accepted 之后仍返回旧终态"的直接样本尚未抓到**：本次高频观察（`玩家数据/tmp/watch-execution.js`，200ms）观察到的两次真实回合 accepted→`turn.started` 只有 22ms/38ms，窗口太短落在采样间隙里；要在真实环境捕获该窗口，需要在"玩家在上一回合结束后 ~1–5s 内再次发送"时采样，或用受控 POST（会写 DB，审计未做）。本报告用「settle 等待窗口 1.7–5.5s（实测，n=62）」+「accepted 之后 /view 的终态来源是上一回合 trace」两条独立事实推导 F-01；已请 repro-runner 做 POST 时序补强，拿到后应把 F-01 升级为端到端实测。
-2. **EventSource 命名帧行为**：按 WHATWG 规范（只有无 `event:` 的帧派发给 `message`）与内置前端 bundle 的反证推导；未在 headless Chrome 里实测 `map.js` 的监听器是否真的一次都不触发（repro-runner 的 C 项可补）。
+1. **"accepted 之后仍返回旧终态"已获直接样本（短窗口变体），但 settle 拉长版窗口仍未直接抓到**：repro-runner 的 `audit/repro/logs/A_view-race.json` 在 8 轮真实 POST 中 3 轮抓到 `/view` 返回上一回合 `failed` + 旧 turnId/requestId（窗口 28–56ms，均值 41ms；按 1.5s 轮询命中率 0.0373）。该环境无 background job（`job_status` 0 行），所以没测到 1.7–5.5s 的 settle 变体；该变体由「player 回合 commit → memory/extract commit 间隔实测 n=62」+「settle 等待发生在 sessionLock 之外」两条证据支撑，属机制推断。另注：repro 的上一回合终态是 `failed`（无模型 key），`map.js` 对 `failed` 与 `completed` 走同一置 idle 分支，因此等价。
+2. **EventSource 命名帧行为**：按 WHATWG 规范（只有无 `event:` 的帧派发给 `message`）推导；repro-runner 已在运行期佐证 `map.js` 的 `message` 事件计数为 0（`audit/repro/logs/SSE_named-events.json`），但未在 headless Chrome 里做"按类型监听会收到"的正向对照。
 3. **Postgres 部署**：`unknown` 状态、跨 pod transport 下 `turn.completed` 的顺序/重复、锁池耗尽时的 `/view` 语义均未实测；本次运行实例是 sqlite + in-process lock。
 4. **失败回合 `ui.slot.preview` 的实际残留**：F-10 是静态推导（总线无终态事件），未实机观察失败回合后舞台预览槽的具体残留时长/内容。
 5. **`/view` 与快照的非原子性**：`view-route.js:19-24` 先算 execution 再 buildSnapshot，快照中的消息/状态与 execution 字段可能来自不同瞬间；未构造并发场景实测其可见影响。

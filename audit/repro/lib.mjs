@@ -315,7 +315,13 @@ export class CDP {
   }
 
   call(method, params = {}) {
-    return this._send(method, params, this.sessionId);
+    const timeoutMs = Number(process.env.WG_CDP_TIMEOUT_MS ?? 20000);
+    const sendPromise = this._send(method, params, this.sessionId);
+    if (!timeoutMs) return sendPromise;
+    return Promise.race([
+      sendPromise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error(`CDP ${method} 超时 ${timeoutMs}ms`)), timeoutMs)),
+    ]);
   }
 
   async addInitScript(source) {

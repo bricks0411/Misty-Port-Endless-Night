@@ -1,13 +1,13 @@
 {
-  "sid": "wugang-changye-1c2da030",
+  "sid": "wugang-changye-117e1097",
   "injected": true,
-  "writeAt": 1796810707858,
+  "writeAt": 1796811072594,
   "t0": {
-    "t0": 1796810705241,
+    "t0": 1796811069987,
     "generating": true
   },
   "beforeWrite": {
-    "at": 1796810707857,
+    "at": 1796811072594,
     "generating": true,
     "injectedViews": 2,
     "injectedViewStates": [
@@ -16,7 +16,7 @@
     ],
     "resets": 0
   },
-  "guideTurnValue": "d-repro-turn-1796810707858",
+  "guideTurnValue": "d-repro-turn-1796811072594",
   "writes": [
     {
       "path": "guide/message/__turnId",
@@ -32,104 +32,119 @@
     }
   ],
   "page": {
-    "stageView": false,
-    "storyPanel": false,
-    "storyTitle": null,
-    "storyChoices": 0
+    "url": "http://127.0.0.1:17836/session?sid=wugang-changye-117e1097",
+    "stageView": true,
+    "storyPanel": true,
+    "storyTitle": "现场",
+    "storyChoices": 0,
+    "bodyHead": "雾港·长夜\n· 返回首页\n记忆回廊\n世界\n雾港·长夜\n第 0 回合\n文本\n舞台\n\n此回合未能完成\n\n没有填写 DeepSeek 的 API 密钥，请在模型设置中填写。\n查看详情\n\n剧情、插件、压缩历史和记忆提取，共 4 个用途都在用 DeepSeek，修好密钥对它们都生效。\n\n模型设置\n重试未完成回合\n检查状态\n临州地图\n玩法\n设置\n世界\n本存档为剧情模式：保留选项与输入框。\n主线 · 寻找周砚生\n☐\n把旧船票出示给沈曼\n☐\n查明票边三角孔所指的仓号\n☐\n选择先查三号仓的底单或先问西埠的阿鬼\n☐\n取得可以核对的装船底单\n现场记录\n现场\n\n这一回合还没有可读的记录，写完行动后等待回应。\n\nEsc 菜单 · Tab 目标 · 点击选项直接发送\n\n发送\n本轮失败，未提交 · 执行 · 18 个运行任务\n#2\n失败 1 项",
+    "viewTabs": [
+      {
+        "text": "文本",
+        "pressed": "false"
+      },
+      {
+        "text": "舞台",
+        "pressed": "true"
+      }
+    ]
   },
   "firstGuideFetchAt": null,
-  "firstResetAt": null,
+  "firstResetAt": {
+    "at": 1796811074068,
+    "generating": true
+  },
   "firstIdleMutationAt": null,
-  "injectedViewPolls": 6,
-  "resetCount": 0,
+  "injectedViewPolls": 3,
+  "resetCount": 1,
   "timeline": [
     {
-      "at": 1796810708138,
+      "at": 1796811072951,
       "generating": true,
       "resets": 0,
       "views": 2,
       "choices": 0
     },
     {
-      "at": 1796810708666,
+      "at": 1796811073479,
       "generating": true,
       "resets": 0,
       "views": 2,
       "choices": 0
     },
     {
-      "at": 1796810709198,
+      "at": 1796811074005,
       "generating": true,
       "resets": 0,
       "views": 3,
       "choices": 0
     },
     {
-      "at": 1796810709726,
-      "generating": true,
-      "resets": 0,
+      "at": 1796811074531,
+      "generating": false,
+      "resets": 1,
       "views": 3,
-      "choices": 0
+      "choices": 1
     },
     {
-      "at": 1796810710255,
-      "generating": true,
-      "resets": 0,
+      "at": 1796811075059,
+      "generating": false,
+      "resets": 1,
       "views": 3,
-      "choices": 0
+      "choices": 1
     },
     {
-      "at": 1796810710782,
-      "generating": true,
-      "resets": 0,
-      "views": 4,
-      "choices": 0
+      "at": 1796811075588,
+      "generating": false,
+      "resets": 1,
+      "views": 3,
+      "choices": 1
     },
     {
-      "at": 1796810711307,
-      "generating": true,
-      "resets": 0,
-      "views": 4,
-      "choices": 0
+      "at": 1796811076115,
+      "generating": false,
+      "resets": 1,
+      "views": 3,
+      "choices": 1
     },
     {
-      "at": 1796810711835,
-      "generating": true,
-      "resets": 0,
-      "views": 4,
-      "choices": 0
+      "at": 1796811076642,
+      "generating": false,
+      "resets": 1,
+      "views": 3,
+      "choices": 1
     },
     {
-      "at": 1796810712366,
-      "generating": true,
-      "resets": 0,
-      "views": 5,
-      "choices": 0
+      "at": 1796811077166,
+      "generating": false,
+      "resets": 1,
+      "views": 3,
+      "choices": 1
     },
     {
-      "at": 1796810712896,
-      "generating": true,
-      "resets": 0,
-      "views": 5,
-      "choices": 0
+      "at": 1796811077698,
+      "generating": false,
+      "resets": 1,
+      "views": 3,
+      "choices": 1
     },
     {
-      "at": 1796810713422,
-      "generating": true,
-      "resets": 0,
-      "views": 6,
-      "choices": 0
+      "at": 1796811078224,
+      "generating": false,
+      "resets": 1,
+      "views": 3,
+      "choices": 1
     },
     {
-      "at": 1796810713940,
-      "generating": true,
-      "resets": 0,
-      "views": 6,
-      "choices": 0
+      "at": 1796811078754,
+      "generating": false,
+      "resets": 1,
+      "views": 3,
+      "choices": 1
     }
   ],
   "verdict": {
-    "resetFiredWhileServerRunning": false,
+    "resetFiredWhileServerRunning": true,
     "idleWhileServerRunning": false,
     "delayFromWriteToResetMs": null,
     "note": "/view 被注入冻结为 running；guide 写入是真实插件数据 API。reset 由 story-panel.js:303 无条件 dispatch 触发。"

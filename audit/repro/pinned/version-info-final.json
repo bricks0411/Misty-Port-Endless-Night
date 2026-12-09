@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-09T10:13:10.229Z",
+  "gitHead": "1e5d9ec4283ed46b557e4d465cd6b420d92644b8",
+  "gitStatus": "M audit/repro/D_story-panel-reset.png\n M audit/repro/lib.mjs\n M audit/repro/logs/D_story-panel-reset.json\n?? audit/repro-results.md\n?? audit/repro/logs/D_console.txt\n?? audit/repro/pinned/map-1e5d9ec.js\n?? audit/repro/pinned/story-panel-1e5d9ec.js\n?? \"\\350\\210\\236\\345\\217\\260\\344\\270\\216\\346\\226\\207\\346\\234\\254\\347\\212\\266\\346\\200\\201\\346\\234\\272\\345\\220\\214\\346\\255\\245-Bug\\346\\243\\200\\346\\237\\245\\346\\212\\245\\345\\221\\212.md\"",
+  "files": {
+    "server/web-dist/linzhou-map/map.js": {
+      "sha256": "2a70a25d0bdca5a85ef2c5fed48fe39c02667c5184b5306e5ebb394c6281cb50",
+      "bytes": 80957,
+      "mtime": "2026-12-09T10:07:54.288Z"
+    },
+    "server/web-dist/linzhou-map/story-panel.js": {
+      "sha256": "53876d082a367bd63d11ad5fffabe36e5c9ab8238d6dd260f6d5ca2ab53fc613",
+      "bytes": 13005,
+      "mtime": "2026-12-09T10:06:36.045Z"
+    },
+    "server/web-dist/index.html": {
+      "sha256": "f7865472d1b5cf680bc5f156016af755da0573beea4bbacf9e51eb6bd965ec51",
+      "bytes": 1815,
+      "mtime": "2026-11-18T10:11:09.945Z"
+    }
+  },
+  "note": "审计收尾时（约 18:12）的当前版本快照；C/D 最终实验运行期间约为该版本。",
+  "headHistory": [
+    {
+      "head": "90f6903",
+      "at": "2026-12-09T17:48:21+08:00",
+      "note": "审计开始时的 HEAD（A/B/E 首轮）"
+    },
+    {
+      "head": "6a16167",
+      "at": "2026-12-09T18:00:23+08:00",
+      "note": "外部改动：舞台第二轮发送不被状态机拦住"
+    },
+    {
+      "head": "1f4aeb2",
+      "at": "2026-12-09T18:04:09+08:00",
+      "note": "外部改动：残留等待态不再静默拦截发送（Lead 提到的基线）"
+    },
+    {
+      "head": "1e5d9ec",
+      "at": "2026-12-09T18:08:40+08:00",
+      "note": "外部改动：捕获鉴权头后一律走 /api/actions；当前 HEAD"
+    }
+  ],
+  "hashes": {
+    "audit/repro/pinned/map.js": "787d22e8ff4e4c5e22f1e347365459e150b1b53b116e9dd196014d70f186d23f",
+    "audit/repro/pinned/story-panel.js": "372acf899f5cfbc8bc47a9a10d71cd10adbe8f509ac1fe8bcac58d48cb7cb6d8",
+    "audit/repro/pinned/map-1e5d9ec.js": "2a70a25d0bdca5a85ef2c5fed48fe39c02667c5184b5306e5ebb394c6281cb50",
+    "audit/repro/pinned/story-panel-1e5d9ec.js": "53876d082a367bd63d11ad5fffabe36e5c9ab8238d6dd260f6d5ca2ab53fc613"
+  }
+}
