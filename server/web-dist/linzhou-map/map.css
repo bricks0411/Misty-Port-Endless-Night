@@ -1494,3 +1494,14 @@ html.wg-show-app-panel [data-testid="left-panel"] {
   font-size: calc(0.8rem * var(--wg-ui-scale, 1));
   line-height: 1.6;
 }
+/* 文本/舞台共用的发送状态机：生成中两侧发送键一起置灰 */
+html.wg-generating .wg-composer-send,
+html.wg-generating .wg-choice {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+}
+html.wg-generating [data-testid="game-composer"] button[aria-label="发送"],
+html.wg-generating [data-testid="game-composer"] button[aria-label="Send"] {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+}

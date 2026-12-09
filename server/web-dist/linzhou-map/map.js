@@ -132,6 +132,120 @@ const exploreApplied = new Set();
 let modeDialog;
 let modeResolved = false;
 let pendingSawBusy = false;
+
+// ── 文本/舞台共用的发送状态机 ─────────────────────────────────────
+// idle = 等待玩家输入（两侧发送键都可点）；generating = 内核生成剧情（两侧都置灰）。
+// 1→2：玩家在任意一侧按下发送；2→1：服务端 SSE 的 execution.completed / *.failed。
+const composerState = { state: "idle", reason: "" };
+let composerEvents;
+let composerBusyTicks = 0;
+let composerIdleTicks = 0;
+let composerSawBusy = false;
+
+function isGenerating() {
+  return composerState.state === "generating";
+}
+
+function setComposerState(next, reason = "") {
+  if (composerState.state === next) return;
+  composerState.state = next;
+  composerState.reason = reason;
+  document.documentElement.classList.toggle("wg-generating", next === "generating");
+  if (next === "idle") {
+    storyPanel?.clearPending();
+  }
+}
+
+/** 订阅会话事件，用服务端的"开始/完成/失败"来驱动状态机。 */
+function subscribeComposerState(session) {
+  composerEvents?.close?.();
+  composerEvents = undefined;
+  if (typeof EventSource !== "function" || !session) return;
+
+  const topics = encodeURIComponent("plugin,system,game,runtime,job,state");
+  try {
+    const source = new EventSource(
+      "/api/events/stream?sessionId=" + encodeURIComponent(session) + "&topics=" + topics,
+    );
+    composerEvents = source;
+
+
+    source.addEventListener("message", (event) => {
+      let envelope = null;
+      try {
+        envelope = JSON.parse(event.data);
+      } catch {
+        return;
+      }
+      const type = String(
+        envelope?.type ?? envelope?.event ?? envelope?.eventType ?? "",
+      );
+
+      if (!type) return;
+      if (type === "execution.started") {
+        setComposerState("generating", "sse-started");
+      } else if (
+        type === "execution.completed" ||
+        /failed$/i.test(type) ||
+        /^error$/i.test(type)
+      ) {
+        setComposerState("idle", "sse-done");
+      }
+    });
+  } catch {
+    // EventSource 不可用时退回轮询兜底（下面的 pending 就绪判定）
+  }
+}
+
+/** 从应用输入框反推状态（文本/舞台两个输入框都看）。 */
+function syncComposerFromDom() {
+  const input = document.querySelector(
+    '[data-testid="stage-decision-input"], [data-testid="game-composer-input"]',
+  );
+  if (!input) return;
+  if (input.disabled) {
+    composerBusyTicks += 1;
+    composerIdleTicks = 0;
+    composerSawBusy = true;
+    setComposerState("generating", "dom-busy");
+  } else if (isGenerating() && composerSawBusy) {
+    composerIdleTicks += 1;
+    if (composerIdleTicks >= 1) {
+      composerSawBusy = false;
+      setComposerState("idle", "dom-idle");
+      composerIdleTicks = 0;
+      composerBusyTicks = 0;
+    }
+  }
+}
+window.setInterval(syncComposerFromDom, 1500);
+
+// 页面一打开就订阅：文本模式没有舞台，也要有状态机。
+try {
+  const bootSession =
+    new URL(location.href).searchParams.get("sid") ?? "";
+  if (bootSession.startsWith("wugang-changye-")) {
+    subscribeComposerState(bootSession);
+  }
+} catch {
+  // 非会话页
+}
+
+// 文本模式点发送：[data-testid="game-composer"] 里的发送键（aria-label 发送/Send）。
+document.addEventListener(
+  "click",
+  (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest(
+      'button[aria-label="发送"], button[aria-label="Send"]',
+    );
+    if (!button) return;
+    if (!button.closest('[data-testid="game-composer"]')) return;
+    setComposerState("generating", "text-send");
+  },
+  true,
+);
 let toolbarResize;
 let stageResize;
 let field;
@@ -711,6 +825,7 @@ async function postActionDirect(sessionId, text) {
   }
 }
 async function submitAction(text) {
+  setComposerState("generating", "stage-send");
   const findInput = () =>
     document.querySelector('[data-testid="stage-decision-input"]');
   const sessionId = sceneState.session;
@@ -727,7 +842,9 @@ async function submitAction(text) {
   }
   if (!input || input.disabled || input.readOnly) {
     updateNotice("应用对话栏未出现，改为直接提交行动…");
-    return postActionDirect(sessionId, text);
+    const sent = await postActionDirect(sessionId, text);
+    if (!sent) setComposerState("idle", "send-failed");
+    return sent;
   }
 
   // 写值：优先模拟真实输入（React 受控组件能收到 beforeinput/input），
@@ -1731,6 +1848,7 @@ async function refresh() {
       else openModeDialog();
       modeResolved = true;
     }
+
     if (storyPanel?.isPending()) {
       const appInput = document.querySelector(
         '[data-testid="stage-decision-input"]',
@@ -1788,6 +1906,10 @@ function mount() {
     modeResolved = false;
     sceneState.mode = null;
     document.documentElement.classList.remove("wg-mode-explore");
+    composerEvents?.close?.();
+    composerEvents = undefined;
+    composerState.state = "idle";
+    document.documentElement.classList.remove("wg-generating");
     sceneState.session = session;
     sceneState.location = "";
     sceneState.completed = new Set();
@@ -1867,7 +1989,8 @@ function mount() {
   questCard.append(questKicker, questList);
   stage.append(questCard);
   // 工具栏换行/字体加载后高度会变，用 ResizeObserver 重新计算画面让位。
-  // 应用自带的「切换故事侧栏」按钮在舞台模式下原本被我们的沉浸样式挡住；
+  subscribeComposerState(sceneState.session);
+  // 应用自带的「切换故事侧栏」按钮在舞台模式下原本被我们沉浸样式挡住；
   // 劫持它的点击，改为开关我们的「现场记录」面板，避免"点了没反应"。
   for (const toggle of document.querySelectorAll(
     'button[aria-label="切换故事侧栏"], button[aria-label="Toggle story sidebar"]',

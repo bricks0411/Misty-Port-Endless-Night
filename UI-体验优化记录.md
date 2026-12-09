@@ -316,6 +316,26 @@ fetch，天然带上；我们的直发兜底直接 `POST /api/actions`，头没�
 说明：应用没有把 Key 交给服务端持久化，而是浏览器随请求携带，所以任何绕过应用
 fetch 的发送方式都要自己带上这个头，否则一定报缺 Key。
 
+### 1.22 文本/舞台共用发送状态机（第 23 轮）
+
+需求：维护一个状态机，文本侧与舞台侧的发送键一起变；1→2 用户按发送，2→1 后台任务完成。
+
+实现（`map.js`）：
+
+- 两态：`idle`（等待输入，两侧发送键可点） / `generating`（内核生成，两侧置灰）；
+- 1→2 触发：舞台输入框提交、舞台选项点击、文本模式 `game-composer` 发送键点击
+  （document 捕获阶段监听），先乐观置为 generating；
+- 2→1 触发：
+  1. 服务端 SSE `/api/events/stream` 的 `execution.started` / `execution.completed` / `*.failed`；
+  2. DOM 兜底：轮询应用输入框（舞台 `stage-decision-input`、文本 `game-composer-input`），
+     观察到禁用→恢复后回到 idle（SSE 断线/代理时仍能工作）。
+- CSS：`html.wg-generating` 同时把 `.wg-composer-send`、`.wg-choice` 与应用
+  `[data-testid="game-composer"]` 的发送键置灰并禁用点击；
+- 舞台等待条也随状态机解除；文本模式同样在模块初始化时订阅，不依赖舞台是否挂载。
+
+验证：mock-state（模拟文本侧点击发送 → 模拟应用输入框禁用再恢复）记录到
+`generating → idle`；p0-verify 88 passed。
+
 ---
 
 ## 2. 怎么验证的

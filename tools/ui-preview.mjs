@@ -47,6 +47,7 @@ const MOCK_CHOICE = args.includes("--mock-choice");
 const MOCK_GAP = args.includes("--mock-gap");
 const MOCK_DIRECT = args.includes("--mock-direct");
 const MOCK_HIDDEN = args.includes("--mock-hidden");
+const MOCK_STATE = args.includes("--mock-state");
 const PRESETS = {
   fill: { fieldFill: "fill", uiScale: 110 },
   large: { uiScale: 125, markerScale: 125 },
@@ -380,6 +381,44 @@ async function screenshot(url, outPath, cookies) {
     console.log("提交测试:", JSON.stringify(run.result?.value));
   }
 
+  if (MOCK_STATE) {
+    await send("Runtime.enable", {}, sessionId);
+    const run = await send(
+      "Runtime.evaluate",
+      {
+        expression: `(async () => {
+          const log = [];
+          const read = () => document.documentElement.classList.contains('wg-generating') ? 'generating' : 'idle';
+          new MutationObserver(() => log.push(read())).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+          // 模拟文本模式点发送
+          const wrap = document.createElement('div');
+          wrap.setAttribute('data-testid', 'game-composer');
+          const button = document.createElement('button');
+          button.setAttribute('aria-label', '发送');
+          wrap.append(button);
+          document.body.append(wrap);
+          button.click();
+          const afterSend = read();
+          // 模拟应用开始生成：舞台输入框禁用
+          const stage = document.querySelector('[data-testid="stage-view"]');
+          const input = document.createElement('textarea');
+          input.setAttribute('data-testid', 'stage-decision-input');
+          input.disabled = true;
+          stage.append(input);
+          await new Promise((r) => setTimeout(r, 2600));
+          // 模拟生成结束：输入框恢复
+          input.disabled = false;
+          await new Promise((r) => setTimeout(r, 4200));
+          return { afterSend, log, final: read() };
+        })()`,
+        returnByValue: true,
+        awaitPromise: true,
+      },
+      sessionId,
+    );
+    console.log("状态机测试:", JSON.stringify(run.result?.value));
+  }
+
   if (MOCK_HIDDEN) {
     await send("Runtime.enable", {}, sessionId);
     const run = await send(
@@ -576,7 +615,9 @@ async function screenshot(url, outPath, cookies) {
           "    debug: window.__wgDebug ?? null,",
           "    rightPanelDisplay: (() => { const e = document.querySelector('[data-testid=\"right-panel\"]'); return e ? getComputedStyle(e).display : null; })(),",
           "    hudButtons: [...document.querySelectorAll('[data-testid=\"stage-hud\"] button')].map((b) => ({ label: b.getAttribute('aria-label'), title: b.getAttribute('title'), text: b.textContent.trim().slice(0, 10) })),",
-          "    stageIds: [...document.querySelectorAll('[data-testid]')].map((e) => e.getAttribute('data-testid')).slice(0, 60),",
+                "    composerTestids: [...document.querySelectorAll('[data-testid*=\"composer\"], [data-testid*=\"chat\"], [data-testid*=\"input\"]')].map((e) => ({ id: e.getAttribute('data-testid'), tag: e.tagName, disabled: e.disabled ?? null })),",
+          "    sendButtons: [...document.querySelectorAll('button')].filter((b) => /发送|send|submit/i.test((b.getAttribute('aria-label') ?? '') + ' ' + b.textContent)).map((b) => ({ label: b.getAttribute('aria-label'), testid: b.getAttribute('data-testid'), disabled: b.disabled })).slice(0, 12),",
+    "    stageIds: [...document.querySelectorAll('[data-testid]')].map((e) => e.getAttribute('data-testid')).slice(0, 60),",
           "    fieldHtml: (() => { const f = document.querySelector('.wg-field'); return f ? f.innerHTML.slice(0, 600) : null; })(),",
           "    choicesHtml: (() => { const el = document.querySelector('[data-testid=\"stage-choices\"]'); return el ? el.innerHTML.slice(0, 900) : null; })(),",
           "    inputInfo: (() => { const el = document.querySelector('[data-testid=\"stage-decision-input\"]'); if (!el) return null; const next = el.nextElementSibling; const parent = el.parentElement; return { disabled: el.disabled, value: el.value, nextTag: next ? next.tagName : null, nextText: next ? next.textContent.trim().slice(0, 20) : null, parentTag: parent ? parent.tagName : null, parentButtons: parent ? [...parent.querySelectorAll('button')].map((b) => ({ text: b.textContent.trim().slice(0, 10), disabled: b.disabled, type: b.type })) : [] }; })(),",

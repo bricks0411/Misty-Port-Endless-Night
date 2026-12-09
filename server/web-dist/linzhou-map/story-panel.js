@@ -78,6 +78,16 @@ export function createStoryPanel({ host, onChoose }) {
   const composerSend = el("button", "wg-composer-send", "发送");
   composerSend.type = "submit";
   composer.append(composerInput, composerSend);
+  function updateStatusTip() {
+    if (root.dataset.pending) return;
+    pendingNotice.hidden = false;
+    pendingNotice.textContent = "内核正在生成剧情，请稍候…";
+    window.clearTimeout(pendingTimer);
+    pendingTimer = window.setTimeout(() => {
+      if (!root.dataset.pending) pendingNotice.hidden = true;
+    }, 2500);
+  }
+
   let pendingTimer = 0;
   let pendingTick = 0;
   let pendingSignature = "";
@@ -188,6 +198,10 @@ export function createStoryPanel({ host, onChoose }) {
   async function send(text) {
     const value = typeof text === "string" ? text.trim() : "";
     if (!value || root.dataset.pending) return false;
+    if (document.documentElement.classList.contains("wg-generating")) {
+      updateStatusTip();
+      return false;
+    }
     // 先进入等待态：直发路径可能在 onChoose 返回前就收到"完成"事件，
     // 后置 setPending 会把刚解除的等待又挂回去。
     setPending(value);
