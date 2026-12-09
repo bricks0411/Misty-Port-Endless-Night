@@ -1,4 +1,4 @@
-﻿import { randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
 import { z } from "zod";
@@ -114,7 +114,9 @@ async function readWugangChoices(store, session) {
   const storedLimit = settings.find(
     ({ key }) => key === WUGANG_GUIDANCE_SERVER_SETTING.key
   )?.value;
-  const turnLimit = WUGANG_GUIDANCE_SERVER_SETTING.schema.safeParse(storedLimit).data ?? STALLED_TURNS_DEFAULT;
+  const turnLimit =
+    WUGANG_GUIDANCE_SERVER_SETTING.schema.safeParse(storedLimit).data ??
+    WUGANG_GUIDANCE_SERVER_SETTING.default;
   if (session.completedPlayerTurns < turnLimit) return [];
   const quest = questSchema.safeParse(questRow?.value).data;
   const stage = stageSchema.safeParse(stageRow?.value).data;
@@ -187,7 +189,9 @@ async function prepareWugangGuidance(store, session, worldsDirs) {
     store.listServerSettings()
   ]);
   const storedLimit = settings.find(({ key }) => key === WUGANG_GUIDANCE_SERVER_SETTING.key)?.value;
-  const turnLimit = WUGANG_GUIDANCE_SERVER_SETTING.schema.safeParse(storedLimit).data ?? STALLED_TURNS_DEFAULT;
+  const turnLimit =
+    WUGANG_GUIDANCE_SERVER_SETTING.schema.safeParse(storedLimit).data ??
+    WUGANG_GUIDANCE_SERVER_SETTING.default;
   const needsPacingConfig = pacingRow?.value?.turnLimit !== turnLimit;
   const oldQuest = questSchema.safeParse(row?.value).data;
   const needsObjectives = oldQuest?.guidanceVersion !== guidanceVersion;
