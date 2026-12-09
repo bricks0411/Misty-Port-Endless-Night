@@ -4,6 +4,8 @@
 
 ## 获取（组员统一方式）
 
+> 完整导入步骤（含目录、配置、验证、常见问题）见 [3d-playtest/README.md](../3d-playtest/README.md)。
+
 ```powershell
 # 下载 + 解压到固定位置 玩家数据/3d/
 # 可选代理：$env:HTTPS_PROXY='http://127.0.0.1:7890'
